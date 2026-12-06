@@ -1,0 +1,691 @@
+{
+  "currentVersion": 10.71,
+  "cimVersion": "2.4.0",
+  "id": 1,
+  "name": "Communities |  التجمعات الفلسطينية",
+  "type": "Feature Layer",
+  "description": "",
+  "geometryType": "esriGeometryPoint",
+  "sourceSpatialReference": {
+    "wkid": 28191,
+    "latestWkid": 28191,
+    "xyTolerance": 0.001,
+    "zTolerance": 0.001,
+    "mTolerance": 0.001,
+    "falseX": -4839400,
+    "falseY": -13387400,
+    "xyUnits": 10000,
+    "falseZ": -100000,
+    "zUnits": 10000,
+    "falseM": -100000,
+    "mUnits": 10000
+  },
+  "copyrightText": "",
+  "parentLayer": null,
+  "subLayers": [],
+  "minScale": 0,
+  "maxScale": 0,
+  "drawingInfo": {
+    "renderer": {
+      "type": "simple",
+      "symbol": {
+        "type": "esriPMS",
+        "url": "db2e74a0281c997751a6d94d44729ea5",
+        "imageData": "iVBORw0KGgoAAAANSUhEUgAAABcAAAAXCAYAAADgKtSgAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABdklEQVRIid3VPWjTQRgH4OeNFTvUKqKDiIuK3bVQQxUUQVGoUgoOgpOjjk4iDq5CRwURnVzVxaGgdLBJqGZyiW4OgiAOraDYoXkdohCi+eg/dPG33QfPvXccdyM2MSP/L54Wx9h6BhPETnwh6nxaCpfWC+GpvoOft4jrGO0cZd/ntHSH6QchmgPjqXqItRfE4R6F7SXuUz2XFi6Hs9/74qm6i1zAgR5wey4w9iTlbIjsV/n8BuA/uUjlKh52xVPlIHllg/DvxO2Uj9rPv7PyOZSK4fZTO4ZqFzyOtm5C0TSP9MBz9xAySnvaW534KjEE3lzpgUcDs8XxUqMH7jluFpS/sbLYFQ/Tb1PlFU4XwOfD+bWueCt5jXiD8cHdfMfo3c7ev/Bw/EOqzdF8iu0DyO8xEyZ/9MVbC5RfptoUeY882QVdx2O23QiTq/+a0PXJDeUGTqXXU5RmMIFx8ivqbHkWyh97banvZxFOLGO537xC+DDZVPwXW/9hATYqc8oAAAAASUVORK5CYII=",
+        "contentType": "image/png",
+        "width": 17,
+        "height": 17,
+        "angle": 0,
+        "xoffset": 0,
+        "yoffset": 0
+      }
+    },
+    "scaleSymbols": true,
+    "transparency": 0,
+    "labelingInfo": [
+      {
+        "labelExpression": "[CommunityName_Arabic] CONCAT  NEWLINE  CONCAT [CommunityName_English]",
+        "labelPlacement": "esriServerPointLabelPlacementAboveRight",
+        "deconflictionStrategy": "dynamic",
+        "stackLabel": false,
+        "removeDuplicates": "none",
+        "useCodedValues": true,
+        "maxScale": 0,
+        "minScale": 125000,
+        "name": "Default",
+        "priority": 3,
+        "symbol": {
+          "type": "esriTS",
+          "color": [
+            255,
+            0,
+            197,
+            255
+          ],
+          "backgroundColor": null,
+          "borderLineColor": null,
+          "borderLineSize": null,
+          "verticalAlignment": "baseline",
+          "horizontalAlignment": "left",
+          "rightToLeft": false,
+          "angle": 0,
+          "xoffset": 0,
+          "yoffset": 0,
+          "kerning": true,
+          "haloColor": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "haloSize": 2,
+          "font": {
+            "family": "Arial",
+            "size": 16,
+            "style": "normal",
+            "weight": "normal",
+            "decoration": "none"
+          }
+        }
+      }
+    ]
+  },
+  "defaultVisibility": true,
+  "extent": {
+    "xmin": 75865.12480000034,
+    "ymin": 73856.3618999999,
+    "xmax": 201885.82239999995,
+    "ymax": 216829.3083999995,
+    "spatialReference": {
+      "wkid": 28191,
+      "latestWkid": 28191,
+      "xyTolerance": 0.001,
+      "zTolerance": 2,
+      "mTolerance": 0.001,
+      "falseX": -4839400,
+      "falseY": -13387400,
+      "xyUnits": 450265407.00157917,
+      "falseZ": 0,
+      "zUnits": 1,
+      "falseM": -100000,
+      "mUnits": 10000
+    }
+  },
+  "hasAttachments": false,
+  "htmlPopupType": "esriServerHTMLPopupTypeAsHTMLText",
+  "displayField": "CommunityName_English",
+  "typeIdField": null,
+  "subtypeFieldName": null,
+  "subtypeField": null,
+  "defaultSubtypeCode": null,
+  "fields": [
+    {
+      "name": "OBJECTID",
+      "type": "esriFieldTypeOID",
+      "alias": "OBJECTID",
+      "domain": null
+    },
+    {
+      "name": "Shape",
+      "type": "esriFieldTypeGeometry",
+      "alias": "SHAPE",
+      "domain": null
+    },
+    {
+      "name": "LayerName_Arabic",
+      "type": "esriFieldTypeString",
+      "alias": "LayerName_Arabic",
+      "length": 50,
+      "domain": null
+    },
+    {
+      "name": "LayerName_English",
+      "type": "esriFieldTypeString",
+      "alias": "LayerName_English",
+      "length": 50,
+      "domain": null
+    },
+    {
+      "name": "CommunityName_Arabic",
+      "type": "esriFieldTypeString",
+      "alias": "اسم التجمع",
+      "length": 500,
+      "domain": null
+    },
+    {
+      "name": "CommunityName_English",
+      "type": "esriFieldTypeString",
+      "alias": "Community Name",
+      "length": 500,
+      "domain": null
+    },
+    {
+      "name": "GovernorateName_Arabic",
+      "type": "esriFieldTypeString",
+      "alias": "اسم المحافظة",
+      "length": 500,
+      "domain": {
+        "type": "codedValue",
+        "name": "WS1_Governorate_Name_Arabic_Domain",
+        "description": "Governorate_Name_Arabic_Domain",
+        "codedValues": [
+          {
+            "name": "جنين",
+            "code": "جنين"
+          },
+          {
+            "name": "طولكرم",
+            "code": "طولكرم"
+          },
+          {
+            "name": "قلقيلية",
+            "code": "قلقيلية"
+          },
+          {
+            "name": "نابلس",
+            "code": "نابلس"
+          },
+          {
+            "name": "رام الله والبيرة",
+            "code": "رام الله والبيرة"
+          },
+          {
+            "name": "القدس",
+            "code": "القدس"
+          },
+          {
+            "name": "بيت لحم",
+            "code": "بيت لحم"
+          },
+          {
+            "name": "الخليل",
+            "code": "الخليل"
+          },
+          {
+            "name": "اريحا",
+            "code": "اريحا"
+          },
+          {
+            "name": "سلفيت",
+            "code": "سلفيت"
+          },
+          {
+            "name": "طوباس",
+            "code": "طوباس"
+          },
+          {
+            "name": "شمال غزة",
+            "code": "شمال غزة"
+          },
+          {
+            "name": "غزة",
+            "code": "غزة"
+          },
+          {
+            "name": "دير البلح",
+            "code": "دير البلح"
+          },
+          {
+            "name": "خانيونس",
+            "code": "خانيونس"
+          },
+          {
+            "name": "رفح",
+            "code": "رفح"
+          }
+        ],
+        "mergePolicy": "esriMPTDefaultValue",
+        "splitPolicy": "esriSPTDefaultValue"
+      }
+    },
+    {
+      "name": "GovernorateName_English",
+      "type": "esriFieldTypeString",
+      "alias": "Governorate Name",
+      "length": 500,
+      "domain": null
+    },
+    {
+      "name": "PartName_Arabic",
+      "type": "esriFieldTypeString",
+      "alias": "الجزء",
+      "length": 50,
+      "domain": {
+        "type": "codedValue",
+        "name": "WS1_Part_Name_Arabic_Domain",
+        "description": "Part_Name_Arabic_Domain",
+        "codedValues": [
+          {
+            "name": "الضفة الغربية",
+            "code": "الضفة الغربية"
+          },
+          {
+            "name": "قطاع غزة",
+            "code": "قطاع غزة"
+          }
+        ],
+        "mergePolicy": "esriMPTDefaultValue",
+        "splitPolicy": "esriSPTDefaultValue"
+      }
+    },
+    {
+      "name": "PartName_English",
+      "type": "esriFieldTypeString",
+      "alias": "Part Name",
+      "length": 50,
+      "domain": null
+    },
+    {
+      "name": "CommunityCategory_Arabic",
+      "type": "esriFieldTypeString",
+      "alias": "فئات الهيئات المحلية",
+      "length": 100,
+      "domain": {
+        "type": "codedValue",
+        "name": "WS1_Community_Category_Arabic",
+        "description": "Community_Category_Arabic",
+        "codedValues": [
+          {
+            "name": "بلدية",
+            "code": "بلدية"
+          },
+          {
+            "name": "مجلس",
+            "code": "مجلس"
+          },
+          {
+            "name": "مخيم",
+            "code": "مخيم"
+          },
+          {
+            "name": "مدمجة",
+            "code": "مدمجة"
+          },
+          {
+            "name": "تابعة",
+            "code": "تابعة"
+          },
+          {
+            "name": "غير ذلك",
+            "code": "غير ذلك"
+          },
+          {
+            "name": "لجنة مشاريع",
+            "code": "لجنة مشاريع"
+          },
+          {
+            "name": "ضاحية",
+            "code": "ضاحية"
+          }
+        ],
+        "mergePolicy": "esriMPTDefaultValue",
+        "splitPolicy": "esriSPTDefaultValue"
+      }
+    },
+    {
+      "name": "CommunityClassification_Arabic",
+      "type": "esriFieldTypeString",
+      "alias": "تصنيف الهيئات المحلية",
+      "length": 50,
+      "domain": {
+        "type": "codedValue",
+        "name": "WS1_Classification_Arabic",
+        "description": "Classification_Arabic",
+        "codedValues": [
+          {
+            "name": "بلدية أ",
+            "code": "بلدية أ"
+          },
+          {
+            "name": "بلدية ب",
+            "code": "بلدية ب"
+          },
+          {
+            "name": "بلدية ج",
+            "code": "بلدية ج"
+          },
+          {
+            "name": "بلدية د",
+            "code": "بلدية د"
+          },
+          {
+            "name": "مجلس محلي",
+            "code": "مجلس محلي"
+          },
+          {
+            "name": "مجلس قروي",
+            "code": "مجلس قروي"
+          },
+          {
+            "name": "لجنة مشاريع",
+            "code": "لجنة مشاريع"
+          },
+          {
+            "name": "مدمجة",
+            "code": "مدمجة"
+          },
+          {
+            "name": "تابعة",
+            "code": "تابعة"
+          },
+          {
+            "name": "مخيم",
+            "code": "مخيم"
+          },
+          {
+            "name": "غير ذلك",
+            "code": "غير ذلك"
+          },
+          {
+            "name": "ضاحية",
+            "code": "ضاحية"
+          }
+        ],
+        "mergePolicy": "esriMPTDefaultValue",
+        "splitPolicy": "esriSPTDefaultValue"
+      }
+    },
+    {
+      "name": "CommunityCategory_English",
+      "type": "esriFieldTypeString",
+      "alias": "Community Category",
+      "length": 50,
+      "domain": null
+    },
+    {
+      "name": "CommunityClassification_English",
+      "type": "esriFieldTypeString",
+      "alias": "Community Classification",
+      "length": 50,
+      "domain": null
+    },
+    {
+      "name": "Belongs_to",
+      "type": "esriFieldTypeString",
+      "alias": "تابع ل",
+      "length": 35,
+      "domain": null
+    },
+    {
+      "name": "PermitOfConstruction_Arabic",
+      "type": "esriFieldTypeString",
+      "alias": "اصدار الرخص",
+      "length": 38,
+      "domain": {
+        "type": "codedValue",
+        "name": "WS1_PermitOfConstruction_Arabic_Domain",
+        "description": "PermitOfConstruction_Arabic_Domain",
+        "codedValues": [
+          {
+            "name": "تصدر الرخص عن طريق لجنة محلية",
+            "code": "تصدر الرخص عن طريق لجنة محلية"
+          },
+          {
+            "name": "تصدر الرخص عن طريق مديرية الحكم المحلي",
+            "code": "تصدر الرخص عن طريق مديرية الحكم المحلي"
+          }
+        ],
+        "mergePolicy": "esriMPTDefaultValue",
+        "splitPolicy": "esriSPTDefaultValue"
+      }
+    },
+    {
+      "name": "PermitOfConstruction_English",
+      "type": "esriFieldTypeString",
+      "alias": "Permit Of Construction",
+      "length": 50,
+      "domain": null
+    },
+    {
+      "name": "MOLG_Arabic",
+      "type": "esriFieldTypeString",
+      "alias": "MOLG_Arabic",
+      "length": 20,
+      "domain": {
+        "type": "codedValue",
+        "name": "WS1_MOLG_Arabic",
+        "description": "MOLG_Arabic",
+        "codedValues": [
+          {
+            "name": "هيئة محلية",
+            "code": "هيئة محلية"
+          },
+          {
+            "name": "ليست هيئة محلية",
+            "code": "ليست هيئة محلية"
+          }
+        ],
+        "mergePolicy": "esriMPTDefaultValue",
+        "splitPolicy": "esriSPTDefaultValue"
+      }
+    },
+    {
+      "name": "MOLG_English",
+      "type": "esriFieldTypeString",
+      "alias": "MOLG_English",
+      "length": 200,
+      "domain": null
+    },
+    {
+      "name": "Ref_C_PCBS",
+      "type": "esriFieldTypeString",
+      "alias": "Ref_C_PCBS",
+      "length": 50,
+      "domain": null
+    },
+    {
+      "name": "Population1997",
+      "type": "esriFieldTypeDouble",
+      "alias": "Population1997",
+      "domain": null
+    },
+    {
+      "name": "Population2007",
+      "type": "esriFieldTypeDouble",
+      "alias": "Population2007",
+      "domain": null
+    },
+    {
+      "name": "NoOfOldBuildings",
+      "type": "esriFieldTypeInteger",
+      "alias": "NoOfOldBuildings",
+      "domain": null
+    },
+    {
+      "name": "Telephone",
+      "type": "esriFieldTypeString",
+      "alias": "Telephone",
+      "length": 50,
+      "domain": null
+    },
+    {
+      "name": "e_mail",
+      "type": "esriFieldTypeString",
+      "alias": "e_mail",
+      "length": 100,
+      "domain": null
+    },
+    {
+      "name": "Ref_UMPs_Approved",
+      "type": "esriFieldTypeString",
+      "alias": "Ref_UMPs_Approved",
+      "length": 100,
+      "domain": null
+    },
+    {
+      "name": "Ref_UMPs_Objections",
+      "type": "esriFieldTypeString",
+      "alias": "Ref_UMPs_Objections",
+      "length": 100,
+      "domain": null
+    },
+    {
+      "name": "created_user",
+      "type": "esriFieldTypeString",
+      "alias": "created_user",
+      "length": 255,
+      "domain": null
+    },
+    {
+      "name": "created_date",
+      "type": "esriFieldTypeDate",
+      "alias": "created_date",
+      "length": 8,
+      "domain": null
+    },
+    {
+      "name": "last_edited_date",
+      "type": "esriFieldTypeDate",
+      "alias": "last_edited_date",
+      "length": 8,
+      "domain": null
+    },
+    {
+      "name": "last_edited_user",
+      "type": "esriFieldTypeString",
+      "alias": "last_edited_user",
+      "length": 255,
+      "domain": null
+    },
+    {
+      "name": "GovernorateNameText_Arabic",
+      "type": "esriFieldTypeString",
+      "alias": "GovernorateNameText_Arabic",
+      "length": 50,
+      "domain": null
+    },
+    {
+      "name": "GovernorateNameText_English",
+      "type": "esriFieldTypeString",
+      "alias": "GovernorateNameText_English",
+      "length": 50,
+      "domain": null
+    },
+    {
+      "name": "Population2007Text_Arabic",
+      "type": "esriFieldTypeString",
+      "alias": "Population2007Text_Arabic",
+      "length": 50,
+      "domain": null
+    },
+    {
+      "name": "Population2007Text_English",
+      "type": "esriFieldTypeString",
+      "alias": "Population2007Text_English",
+      "length": 50,
+      "domain": null
+    },
+    {
+      "name": "Ref_C_MOLG",
+      "type": "esriFieldTypeString",
+      "alias": "Ref_C_MOLG",
+      "length": 50,
+      "domain": null
+    },
+    {
+      "name": "ClassificationAccordingAreaC",
+      "type": "esriFieldTypeString",
+      "alias": "ClassificationAccordingAreaC",
+      "length": 50,
+      "domain": null
+    },
+    {
+      "name": "GlobalID",
+      "type": "esriFieldTypeGlobalID",
+      "alias": "GlobalID",
+      "length": 38,
+      "domain": null
+    },
+    {
+      "name": "Population2017",
+      "type": "esriFieldTypeDouble",
+      "alias": "Population2017",
+      "domain": null
+    }
+  ],
+  "geometryField": {
+    "name": "Shape",
+    "type": "esriFieldTypeGeometry",
+    "alias": "SHAPE"
+  },
+  "indexes": [
+    {
+      "name": "FDO_OBJECTID",
+      "fields": "OBJECTID",
+      "isAscending": true,
+      "isUnique": true,
+      "description": ""
+    },
+    {
+      "name": "FDO_Shape",
+      "fields": "Shape",
+      "isAscending": true,
+      "isUnique": false,
+      "description": ""
+    },
+    {
+      "name": "FDO_GlobalID",
+      "fields": "GlobalID",
+      "isAscending": true,
+      "isUnique": false,
+      "description": ""
+    }
+  ],
+  "subtypes": [],
+  "relationships": [
+    {
+      "id": 0,
+      "name": "Z1_1_HardCopies_08",
+      "relatedTableId": 3,
+      "role": "esriRelRoleOrigin",
+      "keyField": "Ref_C_MOLG",
+      "cardinality": "esriRelCardinalityOneToMany",
+      "composite": false
+    },
+    {
+      "id": 1,
+      "name": "UMP_Amedments_Points_07",
+      "relatedTableId": 0,
+      "role": "esriRelRoleOrigin",
+      "keyField": "Ref_C_MOLG",
+      "cardinality": "esriRelCardinalityOneToMany",
+      "composite": false
+    }
+  ],
+  "canModifyLayer": true,
+  "canScaleSymbols": false,
+  "hasLabels": true,
+  "capabilities": "Query,Map,Data",
+  "maxRecordCount": 2000,
+  "supportsStatistics": true,
+  "supportsAdvancedQueries": true,
+  "supportedQueryFormats": "JSON, geoJSON, PBF",
+  "isDataVersioned": false,
+  "ownershipBasedAccessControlForFeatures": {
+    "allowOthersToQuery": true
+  },
+  "useStandardizedQueries": true,
+  "advancedQueryCapabilities": {
+    "useStandardizedQueries": true,
+    "supportsStatistics": true,
+    "supportsHavingClause": true,
+    "supportsOrderBy": true,
+    "supportsDistinct": true,
+    "supportsCountDistinct": true,
+    "supportsPagination": true,
+    "supportsTrueCurve": true,
+    "supportsReturningQueryExtent": true,
+    "supportsQueryWithDistance": true,
+    "supportsSqlExpression": true
+  },
+  "supportsDatumTransformation": true,
+  "dateFieldsTimeReference": null,
+  "hasMetadata": true,
+  "isDataArchived": false,
+  "archivingInfo": {
+    "supportsQueryWithHistoricMoment": false,
+    "startArchivingMoment": -1
+  },
+  "supportsCoordinatesQuantization": true,
+  "supportsDynamicLegends": true
+}

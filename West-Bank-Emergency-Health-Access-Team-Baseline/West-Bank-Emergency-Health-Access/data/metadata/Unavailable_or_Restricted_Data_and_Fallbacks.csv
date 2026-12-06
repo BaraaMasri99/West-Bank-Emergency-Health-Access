@@ -1,0 +1,7 @@
+source,status,reason,fallback
+PCBS Access to Health Services Survey 2003 microdata file,Not downloaded,"Catalog metadata is public, but data access is remote through PCBS and the PCBS endpoint blocked automated transfer.",Real IHSN/PCBS metadata plus explicitly synthetic compatible ML dataset.
+Live traffic and road speed feed,Not publicly available,No verified public operational feed was identified.,Documented synthetic road-class speed table.
+Live road closures,Not publicly guaranteed,"Downloaded OCHA/PRCS closure layers are dated snapshots, not a live operational feed.",Use real dated closures or synthetic what-if scenarios.
+"Live ambulance locations, availability and response logs",Restricted/non-public,Operational and potentially sensitive data.,Explicitly synthetic capacity and response-log datasets.
+MoH structured facility API/download,Unavailable during fetch,Official website returned HTTP 503 to automated retrieval.,PRCS GIS official facility layers and GeoMOLG/OSM facility cross-check.
+Full Geofabrik Israel-and-Palestine PBF,Not retained,116 MB transfer was too slow in the execution environment; Overpass returned HTTP 503.,PRCS GIS OSM-derived road network plus OCHA roads and GeoMOLG OSM-derived facilities.

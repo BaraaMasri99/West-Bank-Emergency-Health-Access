@@ -1,0 +1,4 @@
+relative_path,data_status,scenario_use
+raw/pcbs_metadata/PCBS_Access_to_Health_Services_Survey_2003_Metadata.json,Real metadata,Survey description
+raw/pcbs_metadata/PCBS_Access_to_Health_Services_Survey_2003_Variables.json,Real metadata,Variable definitions
+synthetic/Virtual_PCBS_Compatible_Health_Access_Classification_Dataset.csv,Synthetic,ML training fallback

@@ -1,0 +1,6 @@
+relative_path,data_status,scenario_use
+processed/common/West_Bank_Community_Points_and_Population_2017.geojson,Real,Communities and population
+processed/common/West_Bank_Community_Census_Boundaries_2017.geojson,Real,Coverage mapping
+processed/scenario_1/West_Bank_Emergency_and_Clinical_Facilities_for_Routing.geojson,Real,Centers
+processed/common/West_Bank_Road_Network_OSM_Derived_PRCS.geojson,Real,Service-area network
+synthetic/Virtual_Road_Class_Speed_Assumptions.csv,Synthetic,Network time weights
