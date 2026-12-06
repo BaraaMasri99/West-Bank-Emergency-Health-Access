@@ -1,1 +1,73 @@
-{}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://west-bank-emergency-health-access.local/schemas/place.schema.json",
+  "title": "SCRUM-3 Locality Centroid Record",
+  "description": "Proposed shared place contract pending Mohammad and Basel review.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "place_id",
+    "place_id_status",
+    "source_place_id",
+    "community_name_en",
+  
+    "community_name_ar",
+    "governorate",
+    "locality_type",
+    "oslo_classification",
+    "population_2017",
+    "population_2017_source_value",
+    "population_source",
+    "longitude",
+    "latitude",
+    "crs",
+    "verification_status",
+    "source_dataset",
+    "source_date",
+    "reference_year",
+    "package_prepared_date",
+    "is_synthetic"
+  ],
+  "properties": {
+    "place_id": {
+      "type": "string",
+      "pattern": "^WB_PLACE_PRCS_[A-Za-z0-9_]+_[A-F0-9]{10}$"
+    },
+    "place_id_status": {"const": "proposed_pending_mohammad_basel_review"},
+    "source_place_id": {"type": "string", "minLength": 1},
+    "community_name_en": {"type": "string", "minLength": 1},
+    "community_name_ar": {"type": "string", "minLength": 1},
+    "governorate": {"type": "string", "minLength": 1},
+    "locality_type": {"type": "string", "minLength": 1},
+    "oslo_classification": {"type": "string", "minLength": 1},
+    "population_2017": {
+      "oneOf": [
+        {"type": "number", "minimum": 0},
+        {"type": "string", "enum": ["NA", "unknown"]}
+      ]
+    },
+    "population_2017_source_value": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Exact supplied population value, including nonnumeric relationship notes."
+    },
+    "population_source": {"type": "string", "minLength": 1},
+    "longitude": {"type": "number", "minimum": -180, "maximum": 180},
+    "latitude": {"type": "number", "minimum": -90, "maximum": 90},
+    "crs": {"const": "EPSG:4326"},
+    "verification_status": {"const": "source_record_not_currently_reverified"},
+    "source_dataset": {"type": "string", "minLength": 1},
+    "source_date": {
+      "oneOf": [
+        {"type": "string", "format": "date"},
+        {"const": "unknown"}
+      ]
+    },
+    "reference_year": {"const": "2017"},
+    "package_prepared_date": {"type": "string", "format": "date"},
+    "is_synthetic": {"const": false}
+  }
+}
+
+
+

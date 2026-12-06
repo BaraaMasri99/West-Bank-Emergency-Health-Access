@@ -1,0 +1,137 @@
+{
+  "task": "SCRUM-3",
+  "validation_date": "2026-12-06",
+  "status": "PASS",
+  "catalogue_counts": {
+    "facilities": 802,
+    "locality_centroids": 850,
+    "spatial_layers": 11
+  },
+  "checks": [
+    {
+      "check": "Facility CSV schema",
+      "status": "PASS",
+      "details": "14 columns"
+    },
+    {
+      "check": "Locality CSV schema",
+      "status": "PASS",
+      "details": "20 columns"
+    },
+    {
+      "check": "Spatial-layer CSV schema",
+      "status": "PASS",
+      "details": "28 columns"
+    },
+    {
+      "check": "Facility count",
+      "status": "PASS",
+      "details": "802 rows"
+    },
+    {
+      "check": "Facility stable IDs",
+      "status": "PASS",
+      "details": "802 unique IDs"
+    },
+    {
+      "check": "Facility coordinates",
+      "status": "PASS",
+      "details": "Longitude/latitude bounds and CRS checked"
+    },
+    {
+      "check": "Facility classifications",
+      "status": "PASS",
+      "details": "{\"ambulance_center\": 31, \"clinic\": 552, \"emergency_center\": 12, \"hospital\": 207}"
+    },
+    {
+      "check": "Facility provenance and dates",
+      "status": "PASS",
+      "details": "Unknown source dates remain explicit; package date stored separately"
+    },
+    {
+      "check": "Locality count",
+      "status": "PASS",
+      "details": "850 rows"
+    },
+    {
+      "check": "Proposed stable place IDs",
+      "status": "PASS",
+      "details": "850 unique proposed IDs; architecture review pending"
+    },
+    {
+      "check": "Duplicate source place IDs preserved",
+      "status": "PASS",
+      "details": "Source IDs 502778 and 0 each occur twice and are disambiguated by place_id"
+    },
+    {
+      "check": "Locality coordinates",
+      "status": "PASS",
+      "details": "Longitude/latitude bounds and CRS checked"
+    },
+    {
+      "check": "Locality population semantics",
+      "status": "PASS",
+      "details": "Numeric/NA values remain typed; 8 nonnumeric source notes are preserved separately and published as unknown"
+    },
+    {
+      "check": "Spatial-layer count",
+      "status": "PASS",
+      "details": "11 rows"
+    },
+    {
+      "check": "Spatial-layer stable IDs",
+      "status": "PASS",
+      "details": "11 unique IDs"
+    },
+    {
+      "check": "Layer services, geometry and attributes",
+      "status": "PASS",
+      "details": "HTTPS services, geometry declarations, attributes and counts checked"
+    },
+    {
+      "check": "Layer geometry validity evidence",
+      "status": "PASS",
+      "details": "OGR ST_IsValid results recorded; 7 source polygons with self-intersections remain explicit and require topology repair"
+    },
+    {
+      "check": "Estimated layer dates",
+      "status": "PASS",
+      "details": "All estimates explicitly distinguished from official source-update dates"
+    },
+    {
+      "check": "Schema contract: facility.schema.json",
+      "status": "PASS",
+      "details": "14 properties; pending Mohammad and Basel review"
+    },
+    {
+      "check": "Schema contract: place.schema.json",
+      "status": "PASS",
+      "details": "20 properties; pending Mohammad and Basel review"
+    },
+    {
+      "check": "Schema contract: spatial_layer.schema.json",
+      "status": "PASS",
+      "details": "28 properties; pending Mohammad and Basel review"
+    },
+    {
+      "check": "Original raw/processed source integrity",
+      "status": "PASS",
+      "details": "46 checksums verified; 0 missing; 0 mismatched"
+    }
+  ],
+  "failed_check_count": 0,
+  "source_integrity": {
+    "checked": 46,
+    "missing": [],
+    "mismatches": []
+  },
+  "warnings": [
+    "Place IDs and shared schemas are proposed and require Mohammad and Basel review.",
+    "Facility emergency capability is indicated, not operationally verified.",
+    "Layer date 2026-11-27 is an estimate based on package preparation, not an official update date.",
+    "The OSM-derived road snapshot timestamp is unavailable and the data are not live traffic.",
+    "313 locality records have locality_type=unknown because the supplied value is missing.",
+    "The approved natural-reserve layer service returned zero local features.",
+    "OGR found 2 invalid census-boundary polygons and 5 invalid land-cover polygons; source files were preserved unchanged."
+  ]
+}
