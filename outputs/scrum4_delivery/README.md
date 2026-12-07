@@ -16,6 +16,7 @@ Generated from the existing QGIS project data on 5 December 2026. Run `build_aud
 - `baseline_reachable_nodes.csv` and `baseline_reachability_summary.json`: provisional multi-source network reachability at 10/20/30 minutes from the 244 candidate facility snaps. This is a node-level diagnostic, not population or land-area coverage. `build_reachability.py` regenerates it.
 - `West_Bank_Emergency_Access_Network_Review.qgz` in the parent `gis_project` folder: derived QGIS project with the 244 facility candidates, 741 nodes beyond 30 minutes and all 406 disconnected road segments. `West_Bank_Network_Review_Layers.gpkg` stores the new point layers. `build_qgis_review.py` produced them and left the earlier QGIS project intact.
 - `population_unmatched_spatial_review.csv` and `population_spatial_review_summary.json`: all 319 exact-ID-unmatched points fall inside one boundary each, but only 146 distinct boundaries are involved; 70 contain multiple points (up to 31). These are spatial review leads and cannot be treated as an ID crosswalk or summed into boundary population without a verified source rule.
+- `restyle_qgis.py` applies the calmer review palette: one muted base-road layer, violet disconnected segments and speed-review roads, subdued obstacle symbols, teal facility candidates and a translucent sage boundary tint. Dense diagnostic layers remain available but start hidden. `style_preview.png` is a rendered overview of the saved QGIS project.
 
 ## Handoff contract
 
