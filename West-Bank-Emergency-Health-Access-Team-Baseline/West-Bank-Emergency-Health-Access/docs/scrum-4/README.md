@@ -2,7 +2,7 @@
 
 The files follow the application layout: QGIS projects in `data/qgis/`, road GeoPackages in `data/processed/road_network/`, generated tables in `data/processed/road_network/review/`, builders in `src/emergency_health_access/network/`, and review notes here. The shared source GeoPackage remains in `data/processed/`. This delivery records unresolved data issues and makes no geometry changes.
 
-To regenerate the tables, run `build_audit.py`, `build_facility_handoff.py`, `build_reachability.py` and `build_population_spatial_review.py` from `src/emergency_health_access/network/` with the installed QGIS Python. Start QGIS with `data/qgis/West_Bank_Emergency_Access_Network_Review.qgz`.
+To regenerate the tables, run `build_audit.py`, `build_facility_handoff.py` and `build_population_spatial_review.py` from `src/emergency_health_access/network/` with the installed QGIS Python. `build_qgis_review.py` regenerates the review project and its facility-candidate layer; `restyle_qgis.py` restores the review palette. Start QGIS with `data/qgis/West_Bank_Emergency_Access_Network_Review.qgz`.
 
 ## What is ready
 
@@ -15,8 +15,7 @@ To regenerate the tables, run `build_audit.py`, `build_facility_handoff.py`, `bu
 - `audit_summary.json`: machine-readable counts and assumptions.
 - `facility_network_snap_audit.csv` and `facility_network_snap_summary.json`: nearest-node audit for Hamza's 802 catalogue facilities. A 500 m screening threshold yields 244 emergency-indicated candidate snaps; seven emergency-indicated facilities are farther than 500 m. This tests coordinate transformation and spatial proximity only. `build_facility_handoff.py` regenerates it.
 - `routing_service_area_contract.md`: proposed input/output contract, units, CRS, errors and fixtures for Hamza/Basel review.
-- `baseline_reachable_nodes.csv` and `baseline_reachability_summary.json`: provisional multi-source network reachability at 10/20/30 minutes from the 244 candidate facility snaps. This is a node-level diagnostic, not population or land-area coverage. `build_reachability.py` regenerates it.
-- `data/qgis/West_Bank_Emergency_Access_Network_Review.qgz`: derived QGIS project with the 244 facility candidates, 741 nodes beyond 30 minutes and all 406 disconnected road segments. `data/processed/road_network/West_Bank_Network_Review_Layers.gpkg` stores the new point layers. The earlier QGIS projects remain in `data/qgis/`.
+- `data/qgis/West_Bank_Emergency_Access_Network_Review.qgz`: derived QGIS project with the 244 facility candidates and all 406 disconnected road segments. `data/processed/road_network/West_Bank_Network_Review_Layers.gpkg` stores the candidate point layer. The earlier QGIS projects remain in `data/qgis/`.
 - `population_unmatched_spatial_review.csv` and `population_spatial_review_summary.json`: all 319 exact-ID-unmatched points fall inside one boundary each, but only 146 distinct boundaries are involved; 70 contain multiple points (up to 31). These are spatial review leads and cannot be treated as an ID crosswalk or summed into boundary population without a verified source rule.
 - `restyle_qgis.py` in `src/emergency_health_access/network/` applies the calmer review palette: one muted base-road layer, violet disconnected segments and speed-review roads, subdued obstacle symbols, teal facility candidates and a translucent sage boundary tint. Dense diagnostic layers remain available but start hidden. `style_preview.png` here is a rendered overview of the saved QGIS project.
 
@@ -30,6 +29,8 @@ For a caller such as Basel's API, a baseline route input is `{start_node: intege
 2. Review prioritized disconnected components and the 28 no-speed segments against authoritative road/access evidence. Record each decision; do not join 406 segments automatically.
 3. Verify obstacle code meanings, observation dates and operational status before translating any obstacle into a blocked road edge.
 4. Resolve population point/boundary coverage and the 61 population differences before reporting population served by area. Containment candidates for all 319 unmatched point IDs are provided, but many-to-one relationships need a verified aggregation rule.
-5. Hamza's SCRUM-3 catalogue is now imported on Mohammad's local branch. Its 802 facility IDs match the existing facility master, and coordinates/classes are available. Review the proposed place-ID and frontend contract with Hamza/Basel, then attach suitable facilities to the reviewed network and validate route/service-area examples. The catalogue does not establish live operational availability; no facility coverage conclusion is made here.
+5. Hamza's SCRUM-3 catalogue is imported as an input to this handoff. Its 802 facility IDs match the existing facility master, and coordinates/classes are available. Review the proposed place-ID and frontend contract with Hamza/Basel. The catalogue does not establish live operational availability; no facility coverage conclusion is made here.
+
+The 10/20/30-minute coverage calculations, closure simulations and before/after outputs are assigned to [SCRUM-11](https://baraamasri99.atlassian.net/browse/SCRUM-11). End-to-end verification and the report/slides are assigned to [SCRUM-20](https://baraamasri99.atlassian.net/browse/SCRUM-20). They are not deliverables in this folder.
 
 PostgreSQL/PostGIS is optional for the current local analysis. The existing GeoPackages and CSVs are sufficient to produce and inspect these working outputs; a shared database can be introduced when the team agrees on a service storage contract.

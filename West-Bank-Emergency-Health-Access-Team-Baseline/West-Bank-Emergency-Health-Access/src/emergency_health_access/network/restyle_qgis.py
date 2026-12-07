@@ -54,7 +54,6 @@ point(find(obstacles, 0), '#765D70', 0.85, marker='triangle')
 point(find('West_Bank_Community_Points_and_Population_2017'), '#428273', 0.85)
 point(find('West_Bank_Health_Facilities_Master'), '#20858A', 1.2, False, marker='cross')
 point(find('Facility candidates - unverified'), '#087F87', 1.6)
-point(find('Nodes beyond 30 min - provisional'), '#846D9B', 0.9, False)
 
 boundary = find('West_Bank_Community_Census_Boundaries_2017')
 fill = QgsFillSymbol.createSimple({

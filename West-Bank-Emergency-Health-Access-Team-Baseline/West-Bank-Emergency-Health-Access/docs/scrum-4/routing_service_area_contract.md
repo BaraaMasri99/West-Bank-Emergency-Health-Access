@@ -22,7 +22,7 @@ The current node-to-node baseline fixture is `route_demo.py 1 2`: segment `1` / 
 
 Proposed request: `{ "facility_ids": ["WB_FAC_00001"], "thresholds_min": [10,20,30], "max_snap_m": 500, "scenario_id": null }`. Return reachable node/edge IDs by threshold, travel-time field, facility IDs, CRS, source/verification metadata, rejected facility snaps, disconnected population nodes and explicit assumptions. Population coverage is withheld while 319 point IDs lack exact boundary matches and 61 matched point/boundary population values disagree.
 
-The current provisional node calculation uses 213 distinct candidate facility nodes and finds 11,089 graph nodes within 10 minutes, 14,317 within 20 minutes and 14,944 within 30 minutes. Another 741 nodes lie beyond 30 minutes or are disconnected. This is a diagnostic of the assumed graph, **not** a population or land-area service-area statistic.
+The 10/20/30-minute calculation and coverage layers belong to [SCRUM-11](https://baraamasri99.atlassian.net/browse/SCRUM-11). This document defines their proposed interface only; it does not claim service-area or population-coverage results.
 
 Closure scenario comparisons require a dated, mapped obstacle-to-edge rule and evidence of the obstacle's operating status. The current obstacle snapshots are provenance only. Do not convert every obstacle point into a blocked edge.
 
