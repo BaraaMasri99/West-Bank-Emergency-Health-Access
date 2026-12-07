@@ -1,7 +1,0 @@
-file,reason,scenarios,must_not_claim
-synthetic/Virtual_PCBS_Compatible_Health_Access_Classification_Dataset.csv,Original PCBS microdata requires remote PCBS access and could not be downloaded; metadata is real.,"2, 3, 5",Do not claim that records are PCBS observations or that the model is operationally validated.
-synthetic/Virtual_Facility_Operational_Capacity_and_Availability.csv,Live ambulance availability and dispatch capacity are not public.,"1, 3, 4",Do not present availability or ambulance counts as current PRCS/MoH facts.
-synthetic/Virtual_Road_Class_Speed_Assumptions.csv,Live traffic and complete speed limits are unavailable.,"1, 3, 4, 5","Travel time is an estimate, not live arrival time."
-synthetic/Virtual_Road_Closure_What_If_Scenarios.csv,Used for controlled what-if demonstrations beyond dated real closure snapshots.,4,Do not describe simulated closures as currently active.
-synthetic/Virtual_Ambulance_Response_Logs.csv,Verified operational response logs are restricted/non-public.,"Optional ML extension, 4","Do not attribute these records to PRCS, MoH or an actual dispatcher."
-synthetic/Virtual_Strategic_Emergency_Center_Candidate_Zones.csv,"Candidate zones are generated analytical inputs, not existing official sites.",5,Do not describe candidates as approved or construction-ready sites.

@@ -1,5 +1,0 @@
-relative_path,data_status,scenario_use
-processed/scenario_5/West_Bank_Planning_and_Site_Screening_Layers_GeoMOLG.geojson,Real,Planning constraints
-processed/common/West_Bank_Community_Points_and_Population_2017.geojson,Real,Demand and population
-processed/common/West_Bank_Road_Network_OSM_Derived_PRCS.geojson,Real,Road accessibility
-synthetic/Virtual_Strategic_Emergency_Center_Candidate_Zones.csv,Synthetic,Initial candidate zones

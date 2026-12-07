@@ -1,7 +1,0 @@
-relative_path,data_status,scenario_use
-processed/scenario_1/West_Bank_Emergency_and_Clinical_Facilities_for_Routing.geojson,Real,Facility candidates
-processed/common/West_Bank_Road_Network_OSM_Derived_PRCS.geojson,Real,Routing network
-processed/common/West_Bank_Community_Points_and_Population_2017.geojson,Real,Place resolution
-processed/common/West_Bank_Access_Obstacles_and_Closures_Dated.geojson,Real dated,Optional route penalties
-synthetic/Virtual_Road_Class_Speed_Assumptions.csv,Synthetic,Estimated travel time
-synthetic/Virtual_Facility_Operational_Capacity_and_Availability.csv,Synthetic,Demonstration availability only
