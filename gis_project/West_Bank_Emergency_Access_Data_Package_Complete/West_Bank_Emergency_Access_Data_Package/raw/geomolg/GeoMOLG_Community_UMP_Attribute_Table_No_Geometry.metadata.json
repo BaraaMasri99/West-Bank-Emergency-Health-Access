@@ -1,0 +1,126 @@
+{
+  "currentVersion": 10.71,
+  "cimVersion": "2.4.0",
+  "id": 3,
+  "name": "UMPs |  المخططات",
+  "type": "Table",
+  "description": null,
+  "hasAttachments": false,
+  "htmlPopupType": "esriServerHTMLPopupTypeNone",
+  "displayField": "ProjectStatus",
+  "typeIdField": null,
+  "subtypeFieldName": null,
+  "subtypeField": null,
+  "defaultSubtypeCode": null,
+  "fields": [
+    {
+      "name": "OBJECTID",
+      "type": "esriFieldTypeOID",
+      "alias": "OBJECTID",
+      "domain": null
+    },
+    {
+      "name": "CommunityName_Arabic",
+      "type": "esriFieldTypeString",
+      "alias": "CommunityName_Arabic",
+      "length": 255,
+      "domain": null
+    },
+    {
+      "name": "Ref_MOLG",
+      "type": "esriFieldTypeString",
+      "alias": "Ref_MOLG",
+      "length": 255,
+      "domain": null
+    },
+    {
+      "name": "ProjectNumber",
+      "type": "esriFieldTypeString",
+      "alias": "ProjectNumber",
+      "length": 255,
+      "domain": null
+    },
+    {
+      "name": "ApprovalYear",
+      "type": "esriFieldTypeString",
+      "alias": "ApprovalYear",
+      "length": 255,
+      "domain": null
+    },
+    {
+      "name": "ProjectStatus",
+      "type": "esriFieldTypeString",
+      "alias": "ProjectStatus",
+      "length": 500,
+      "domain": null
+    },
+    {
+      "name": "Link",
+      "type": "esriFieldTypeString",
+      "alias": "Link",
+      "length": 5000,
+      "domain": null
+    },
+    {
+      "name": "ApprovalDate",
+      "type": "esriFieldTypeString",
+      "alias": "ApprovalDate",
+      "length": 255,
+      "domain": null
+    },
+    {
+      "name": "ProjectArea_Donum",
+      "type": "esriFieldTypeDouble",
+      "alias": "ProjectArea_Donum",
+      "domain": null
+    }
+  ],
+  "indexes": [
+    {
+      "name": "FDO_OBJECTID",
+      "fields": "OBJECTID",
+      "isAscending": true,
+      "isUnique": true,
+      "description": ""
+    }
+  ],
+  "subtypes": [],
+  "relationships": [
+    {
+      "id": 0,
+      "name": "Communities_02",
+      "relatedTableId": 1,
+      "role": "esriRelRoleDestination",
+      "keyField": "Ref_MOLG",
+      "cardinality": "esriRelCardinalityOneToMany",
+      "composite": false
+    }
+  ],
+  "capabilities": "Query,Map,Data",
+  "maxRecordCount": 2000,
+  "supportsStatistics": true,
+  "supportsAdvancedQueries": true,
+  "supportedQueryFormats": "JSON, PBF",
+  "isDataVersioned": false,
+  "useStandardizedQueries": true,
+  "advancedQueryCapabilities": {
+    "useStandardizedQueries": true,
+    "supportsStatistics": true,
+    "supportsHavingClause": true,
+    "supportsOrderBy": true,
+    "supportsDistinct": true,
+    "supportsCountDistinct": true,
+    "supportsPagination": true,
+    "supportsTrueCurve": false,
+    "supportsReturningQueryExtent": true,
+    "supportsQueryWithDistance": true,
+    "supportsSqlExpression": true
+  },
+  "dateFieldsTimeReference": null,
+  "hasMetadata": true,
+  "isDataArchived": false,
+  "archivingInfo": {
+    "supportsQueryWithHistoricMoment": false,
+    "startArchivingMoment": -1
+  }
+}

@@ -1,0 +1,851 @@
+﻿community_id,point_name,point_population_2017,boundary_count,boundary_name,boundary_population_source,join_status,population_conflict
+503265,An Najada,449,1,An Najada,449,unique_id_match,False
+502875,Fuqeiqis,278,0,,,unmatched,False
+503005,Al Buweib,734,1,Al Buweib,734,unique_id_match,False
+10145,Tura al Gharbiya,1053,1,Tura al Gharbiya,1053,unique_id_match,False
+503320,As Samu',22395,1,As Samu',26011,unique_id_match,True
+351110,Az Zubeidat,1679,1,Az Zubeidat,1679,unique_id_match,False
+50790,Khirbet 'Atuf,216,1,Khirbet 'Atuf,216,unique_id_match,False
+452285,Ash Shawawra,3779,1,Ash Shawawra,4161,unique_id_match,True
+503335,Ar Ramadin,4150,1,Ar Ramadin,4150,unique_id_match,False
+503295,Anab al Kabir,NA,1,'Anab al Kabir,463,unique_id_match,True
+503325,Khirbet Tawil ash Shih,301,1,Edqeqa (Khirbet Tawil ash Shih),301,unique_id_match,False
+503170,Al Burj,3205,1,Al Burj and Al Bira,3205,unique_id_match,False
+503135,Kurza,943,1,Kurza,943,unique_id_match,False
+503215,Al Karmil,6146,1,Al Karmil ,9740,unique_id_match,True
+503225,Khallet Salih,1157,0,,,unmatched,False
+503245,Adh Dhahiriya,35924,1,Adh Dhahiriya,35924,unique_id_match,False
+999759,Khan Al Ahmar - Wadi As Sider,NA,0,,,unmatched,False
+503150,Umm Lasafa,1648,1,Umm Lasafa and Abu Shabban,1648,unique_id_match,False
+502910,Al Majd,1993,1,Al Majd,2277,unique_id_match,True
+502925,Deir al 'Asal at Tahta,616,1,Deir al 'Asal at Tahta,616,unique_id_match,False
+502970,Deir al 'Asal al Fauqa,1859,1,Deir al 'Asal al Fauqa,1859,unique_id_match,False
+503010,Beit ar Rush at Tahta,428,1,Beit ar Rush at Tahta,428,unique_id_match,False
+502860,Sikka,914,1,Sikka,914,unique_id_match,False
+503075,Beit Mirsim,395,1,Beit Mirsim,417,unique_id_match,True
+502975,Khallet al 'Aqed,462,0,,,unmatched,False
+503040,Hadab al 'Alaqa,1007,0,,,unmatched,False
+502940,Wadi ash Shajina,731,1,Wadi ash Shajina,762,unique_id_match,True
+503090,Beit ar Rush al Fauqa,1380,1,Beit ar Rush al Fauqa,1385,unique_id_match,True
+503095,Karma,1781,1,Karma,1781,unique_id_match,False
+502900,Tarrama,642,1,Tarrama,642,unique_id_match,False
+502920,Hadab al Fawwar,2354,1,Hadab al Fawwar,2354,unique_id_match,False
+503100,Beit 'Amra,3181,1,Beit 'Amra,3607,unique_id_match,True
+502895,Khursa,3481,1,Khursa,3481,unique_id_match,False
+502905,Al Fawwar Camp,7641,1,Al Fawwar Camp,7641,unique_id_match,False
+502855,Qalqas,1709,1,Qalqas,1709,unique_id_match,False
+502935,Al Heila,1785,0,,,unmatched,False
+502960,Ar Rihiya,5754,1,Ar Rihiya,5754,unique_id_match,False
+999957,Khallet Hajar Fauqa,NA,0,,,unmatched,False
+999956,Khallet Hajar Tahta,NA,0,,,unmatched,False
+999955,Al Ganoub,NA,0,,,unmatched,False
+503385,Khirbet al Kharaba,17,1,Khirbet al Kharaba,17,unique_id_match,False
+999952,Al Muntar,NA,0,,,unmatched,False
+999951,A Seefer,NA,0,,,unmatched,False
+999949,Bir al Maskoob A,NA,0,,,unmatched,False
+999947,Bir al Maskoob B,NA,0,,,unmatched,False
+999948,Wadi Sneysel,NA,0,,,unmatched,False
+999965,Abu George Road Bedouins - Kassara,NA,0,,,unmatched,False
+503126,Khashem ad Daraj,989,1,Khashem Adaraj (Al-Hathaleen),989,unique_id_match,False
+999945,Wedadie,0,0,,,unmatched,False
+999943,Sateh al Bahr,NA,0,,,unmatched,False
+999941,Al Hathroura,NA,0,,,unmatched,False
+999815,Khirbet al Mkahhal,NA,0,,,unmatched,False
+999814,Khirbet al-Hamaam,NA,0,,,unmatched,False
+999968,Maghayer ad Deir,NA,0,,,unmatched,False
+999939,Zatara al Kurshan,NA,0,,,unmatched,False
+999938,Al Jwaya,NA,0,,,unmatched,False
+999936,Osaileh,NA,0,,,unmatched,False
+999935,Abo El-Henna,NA,0,,,unmatched,False
+151240,Ad Dawa,NA,0,,,unmatched,False
+999958,Al Walayda,NA,0,,,unmatched,False
+10286,Firasin,27,1,Firasin,27,unique_id_match,False
+999769,Al Matwi,NA,0,,,unmatched,False
+999922,Iraq al Sakhra,NA,0,,,unmatched,False
+251350,Dar Abu Basal,0,0,,,unmatched,False
+999921,Muhaajir,NA,0,,,unmatched,False
+999918,Deir Nidham Bedouins - Al Hossa,NA,0,,,unmatched,False
+999917,Ein Qiniya Bedouins - Wadi ad Dulum,NA,0,,,unmatched,False
+999916,Wadi Salman,NA,0,,,unmatched,False
+999852,Ras al Tin,NA,0,,,unmatched,False
+999914,Wadi Shobash,0,0,,,unmatched,False
+999912,Umm al 'Obor,NA,0,,,unmatched,False
+999911,Lifjim,NA,0,,,unmatched,False
+999910,Fasayil al Fauqa,NA,0,,,unmatched,False
+999909,Fasayil al Wusta,NA,0,,,unmatched,False
+999908,Ras 'Ein al 'Auja,NA,0,,,unmatched,False
+999907,Al Mu'arrajat East,NA,0,,,unmatched,False
+999904,An Nuwei'ma Al-Fauqa Bedouins,1794,0,,,unmatched,False
+999902,Ein el Qilt,NA,0,,,unmatched,False
+999901,Al Qaffaf,0,0,,,unmatched,False
+503230,As Simiya,2743,0,,,unmatched,False
+999891,Mak-hul,30,0,,,unmatched,False
+999890,Marj Na'ja Herders,NA,0,,,unmatched,False
+999888,An Nabi Samwil Bedouins,NA,0,,,unmatched,False
+999767,Az Za'ayyem Bedouins,NA,0,,,unmatched,False
+999892,Khirbet Samra,41,0,,,unmatched,False
+999842,Al Farisiya-Ihmayyer,NA,0,,,unmatched,False
+999756,Abu Kbash,NA,0,,,unmatched,False
+999887,Wadi Beit Hanina Bedouins,NA,0,,,unmatched,False
+999886,Beit Iksa Bedouins,NA,0,,,unmatched,False
+999885,Jabal al Baba,NA,0,,,unmatched,False
+999884,Wadi al Jimel,NA,0,,,unmatched,False
+999882,Ma'azi Jaba',NA,0,,,unmatched,False
+999880,Khallet al Maghara,NA,0,,,unmatched,False
+999877,Wadi as Seeq,830,0,,,unmatched,False
+999876,Tublas,NA,0,,,unmatched,False
+999807,North 'Anata Bedouins,NA,0,,,unmatched,False
+999871,South 'Anata Bedouins (Wa'ar al Beik),NA,0,,,unmatched,False
+999959,Abu Nuwar,1856,0,,,unmatched,False
+999869,Arab al Jahilin - al Jabal,NA,0,,,unmatched,False
+999808,Deir Abu Masha'al Herders,NA,0,,,unmatched,False
+999797,Abu Sultan,0,0,,,unmatched,False
+999765,Jabal Harasah,NA,0,,,unmatched,False
+999862,Khan Al Ahmar - Abu al Helu,NA,0,,,unmatched,False
+999825,South Al Jib Bedouins,NA,0,,,unmatched,False
+999770,khirbet Khamis,NA,0,,,unmatched,False
+999806,Abu George Road Bedouins - Nkheila,NA,0,,,unmatched,False
+999848,Khan al Ahmar - Abu Falah,NA,0,,,unmatched,False
+999903,Ein ad Duyuk al Fauqa Bedouins,NA,0,,,unmatched,False
+301580,Ein Samiya,245,0,,,unmatched,False
+999942,Wadi Abu Hindi,NA,0,,,unmatched,False
+50470,Khirbet Tell el Himma,77,1,Khirbet Tell el Himma,77,unique_id_match,False
+999766,Abu Shusheh Bedouins,NA,0,,,unmatched,False
+999850,Dar Faza'a,830,0,,,unmatched,False
+999980,Tatrit,NA,0,,,unmatched,False
+999858,Humsa - Basaliya,NA,0,,,unmatched,False
+999793,Al Mashru' Bedouins,NA,0,,,unmatched,False
+999792,Isteih,NA,0,,,unmatched,False
+999773,Beit Hanina - Dahiyat Al Bareed,with Ar Ram,0,,,unmatched,False
+999772,East Tayba Bedouins,NA,0,,,unmatched,False
+301775,Al Mu'arrajat Centre,830,1,Badiw al Mu'arrajat,830,unique_id_match,False
+999763,Qezoun,0,0,,,unmatched,False
+352075,An Nabi Musa Bedouins,343,1,An Nabi Musa,343,unique_id_match,False
+999985,Khirbet ar Ratheem,16,0,,,unmatched,False
+999924,Umm al Hamam,NA,0,,,unmatched,False
+999967,Al Khalayleh,NA,0,,,unmatched,False
+999889,North Al Jib Bedouins,NA,0,,,unmatched,False
+999879,Latoon Abu Jumaa,NA,0,,,unmatched,False
+999851,Tal al 'Addasa Bedouins,NA,0,,,unmatched,False
+999868,Wadi al A'awaj,NA,0,,,unmatched,False
+999853,Umm Daleen,NA,0,,,unmatched,False
+999860,Ad Deir,NA,0,,,unmatched,False
+452290,Ras al Wad,NA,0,,,unmatched,False
+503185,Abu al 'Urqan,516,0,,,unmatched,False
+503160,Abu al Ghuzlan,783,0,,,unmatched,False
+503165,Al Bira,NA,0,,,unmatched,False
+999843,Al Farisiya-Khallet Khader,NA,0,,,unmatched,False
+503130,Khashem al Karem,151,1,Khashem al Karem,151,unique_id_match,False
+502985,Iskeik,212,1,Iskeik,212,unique_id_match,False
+999934,Iqtait,8,0,,,unmatched,False
+502885,Al Hijra,993,0,,,unmatched,False
+999944,Rojom Eshayeb,NA,0,,,unmatched,False
+999937,Deir al Hawa,NA,0,,,unmatched,False
+999932,Khallet Anjas,0,0,,,unmatched,False
+999930,Adebal,NA,0,,,unmatched,False
+999925,Khallet Alatot,NA,0,,,unmatched,False
+999811,Tha'lah,0,0,,,unmatched,False
+999810,Umm At Tiran,0,0,,,unmatched,False
+999809,Umm Al Qaáran,NA,0,,,unmatched,False
+150810,Deir Sharaf,2914,1,Deir Sharaf,2949,unique_id_match,True
+452475,Al Halqum,266,1,Al Halqum,266,unique_id_match,False
+452420,Harmala,1087,0,,,unmatched,False
+999988,Masafer Bani Na'im,3,0,,,unmatched,False
+502730,Suba,139,1,Suba,139,unique_id_match,False
+502645,Bir Musallam,165,0,,,unmatched,False
+150855,Qusin,2251,1,Qusin,2251,unique_id_match,False
+150860,Beit Iba,4079,1,Beit Iba,4079,unique_id_match,False
+150875,Beit Wazan,1312,1,Beit Wazan,1312,unique_id_match,False
+150835,Zawata,2537,1,Zawata,2537,unique_id_match,False
+150820,Asira ash Shamaliya,8813,1,'Asira ash Shamaliya,8813,unique_id_match,False
+150910,Azmut,3440,1,'Azmut,3440,unique_id_match,False
+150935,Deir al Hatab,2838,1,Deir al Hatab,2838,unique_id_match,False
+502575,Umm al Butm,82,1,Umm al Butm,82,unique_id_match,False
+502580,Hamrush,53,1,Hamrush,53,unique_id_match,False
+452455,Khirbet ad Deir,2009,1,Khirbet ad Deir,2009,unique_id_match,False
+452380,Al Beida,562,0,,,unmatched,False
+502955,Deir Razih,294,1,Deir Razih,294,unique_id_match,False
+503105,Umm ad Daraj,1464,1,Al Ka’abneh -Om Adaraj (Alzoyedeen),1464,unique_id_match,False
+502435,Khirbet ad Deir,358,1,Khirbet ad Deir,358,unique_id_match,False
+452415,Khallet Sakariya,142,1,Khallet Sakariya,142,unique_id_match,False
+201120,Wadi ar Rasha,152,1,Wadi ar Rasha,152,unique_id_match,False
+452460,Jurat ash Sham'a,1778,1,Jurat ash Sham'a,1778,unique_id_match,False
+100555,Al Masqufa,158,1,Al Masqufa,158,unique_id_match,False
+100715,Al Haffasi,211,1,Al Haffasi,211,unique_id_match,False
+100710,Kafa,829,1,Kafa,829,unique_id_match,False
+201035,Al Funduq,1125,1,Al Funduq,1125,unique_id_match,False
+503365,Haribat an Nabi,41,1,Haribat an Nabi,41,unique_id_match,False
+999987,Susiya,199,0,,,unmatched,False
+999992,Jinba,115,0,,,unmatched,False
+999994,Mirkez,40,0,,,unmatched,False
+503315,Qawawis,31,1,Qawawis,31,unique_id_match,False
+503340,Khirbet al Majaz,116,0,,,unmatched,False
+503330,Khirbet at Tabban,57,0,,,unmatched,False
+503345,Maghayir al Abeed,16,1,Maghayir al 'Abeed,16,unique_id_match,False
+999989,Isfey al Fauqa,73,0,,,unmatched,False
+999999,Isfey al Tihta,NA,0,,,unmatched,False
+50490,Ibziq,129,1,Ibziq,129,unique_id_match,False
+452535,Al Maniya,1346,1,Al Maniya,1346,unique_id_match,False
+10015,Ti'innik,1298,1,Ti'innik,1298,unique_id_match,False
+503405,Arab al Fureijat,431,1,'Arab al Fureijat,431,unique_id_match,False
+503380,Imneizil,278,1,Imneizil,278,unique_id_match,False
+503350,Khirbet al Fakheit,29,1,Khirbet al Fakheit,312,unique_id_match,True
+503310,Mantiqat Shi'b al Butum,177,1,Shi'b al Batim,177,unique_id_match,False
+503360,Khirbet Bir al 'Idd,3,1,Khirbet Bir al 'Idd,135,unique_id_match,True
+503145,Rabud,736,1,Rabud,2816,unique_id_match,True
+503255,At Tuwani,194,1,At Tuwani,194,unique_id_match,False
+301740,Al Janiya,1296,1,Al Janiya,1296,unique_id_match,False
+301755,Kafr Ni'ma,4659,1,Kafr Ni'ma,4659,unique_id_match,False
+301780,Deir Ibzi',2590,1,Deir Ibzi',2590,unique_id_match,False
+301730,Ras Karkar,1956,1,Ras Karkar,1956,unique_id_match,False
+301825,Beituniya,26071,1,Beituniya,26604,unique_id_match,True
+301770,Ein Qiniya,721,1,'Ein Qiniya,721,unique_id_match,False
+301800,Ein 'Arik,1774,1,'Ein 'Arik,1774,unique_id_match,False
+301735,Surda,1308,1,Surda,1308,unique_id_match,False
+301790,Al Bireh,45975,1,Al Bireh,45975,unique_id_match,False
+301765,Beitin,2242,1,Beitin,2242,unique_id_match,False
+999816,Al Wata,NA,0,,,unmatched,False
+503190,I'zeiz,1677,0,,,unmatched,False
+502890,Tawas,204,1,Tawas,204,unique_id_match,False
+502930,Khirbet Abu Hamid,284,0,,,unmatched,False
+999849,Arab ar Rashayida al Barriya,NA,0,,,unmatched,False
+503025,Al 'Alaqa al Fauqa,122,0,,,unmatched,False
+503080,Ar Rifa'iyya,NA,0,,,unmatched,False
+502770,Al Kum,1464,1,El Kaum,1464,unique_id_match,False
+503125,Ad Deirat,1312,1,Ar Rifa'iyya and Ad Deirat,1312,unique_id_match,False
+452480,Umm Salamuna,1188,1,Umm Salamuna,1188,unique_id_match,False
+452490,Al Manshiya,533,1,Al Manshiya,533,unique_id_match,False
+452405,Jubbet adh Dhib,144,1,Jub adh Dhib,144,unique_id_match,False
+452170,Al Walaja,2671,1,Al Walaja,2671,unique_id_match,False
+401985,Kharayib Umm al Lahim,401,1,Kharayib Umm al Lahim,401,unique_id_match,False
+502765,Beit Maqdum,1109,1,Beit Maqdum,1109,unique_id_match,False
+502640,Tarqumiya,19311,1,Tarqumiya,19311,unique_id_match,False
+502685,Idhna,25844,1,Idhna,26009,unique_id_match,True
+502750,Taffuh,14682,1,Taffuh,15800,unique_id_match,True
+502630,Halhul,26514,1,Halhul,27031,unique_id_match,True
+502635,Ash Shuyukh,10752,1,Ash Shuyukh,12052,unique_id_match,True
+502620,Sa'ir,15897,1,Sa'ir,20722,unique_id_match,True
+452565,Kisan,560,1,Kisan,560,unique_id_match,False
+502450,Surif,17287,1,Surif,17287,unique_id_match,False
+452400,Wadi Rahhal,699,1,Wadi Rahhal,1819,unique_id_match,True
+452445,Wadi an Nis,1001,1,Wadi an Nis,1001,unique_id_match,False
+452500,Marah Rabah,1729,1,Marah Rabah,1729,unique_id_match,False
+100815,Ar Ras,650,1,Ar Ras,650,unique_id_match,False
+100845,Kafr Sur,1288,1,Kafr Sur,1288,unique_id_match,False
+100895,Kafr Zibad,1219,1,Kafr Zibad,1219,unique_id_match,False
+100900,Kafr Jammal,2855,1,Kafr Jammal,2855,unique_id_match,False
+100870,Kur,292,1,Kur,292,unique_id_match,False
+100915,Kafr 'Abbush,1739,1,Kafr 'Abbush,1739,unique_id_match,False
+200925,Kafr Qaddum,3280,1,Kafr Qaddum,3280,unique_id_match,False
+200945,Jit,2405,1,Jit,2405,unique_id_match,False
+452440,Al Ma'sara,1085,1,Al Ma'sara,1085,unique_id_match,False
+452385,Jannatah (Beit Falouh),835,1,Jannatah (Badd Falouh),7336,unique_id_match,True
+452235,Wadi Fukin,1342,1,Wadi Fukin,1342,unique_id_match,False
+452325,Nahhalin,8741,1,Nahhalin,8741,unique_id_match,False
+452230,Husan,7048,1,Husan,7048,unique_id_match,False
+452270,Al Khadr,11960,1,Al Khadr,11960,unique_id_match,False
+452300,Artas,5745,1,Artas,5745,unique_id_match,False
+452275,Ad Duheisha Camp,8805,1,Ad Duheisha Camp,8805,unique_id_match,False
+452265,Ad Doha,12752,1,Ad Doha,12752,unique_id_match,False
+452210,Beit Jala,13484,1,Beit Jala,13484,unique_id_match,False
+502810,Deir Samit,7375,1,Deir Samit,8114,unique_id_match,True
+401950,Beit 'Anan,4210,1,Beit 'Anan,4210,unique_id_match,False
+402015,Qatanna,6981,1,Qatanna,6981,unique_id_match,False
+401965,Beit Ijza,854,1,Beit Ijza,854,unique_id_match,False
+401980,Al Qubeiba,3876,1,Al Qubeiba,3876,unique_id_match,False
+401995,Biddu,8231,1,Biddu,8231,unique_id_match,False
+402020,Beit Surik,4025,1,Beit Surik,4025,unique_id_match,False
+401960,Bir Nabala,6004,1,Bir Nabala,6004,unique_id_match,False
+402000,An Nabi Samwil,234,1,An Nabi Samwil,234,unique_id_match,False
+402010,Beit Hanina al Balad,1107,1,Beit Hanina al Balad,1107,unique_id_match,False
+402025,Beit Iksa,1773,1,Beit Iksa,1773,unique_id_match,False
+402005,Hizma,7118,1,Hizma,7118,unique_id_match,False
+301725,Kharbatha Bani Harith,3471,1,Kharbatha Bani Harith,3471,unique_id_match,False
+301660,Deir 'Ammar Camp,1884,1,Deir 'Ammar Camp,1884,unique_id_match,False
+301620,Beitillu,3465,1,Beitillu,3465,unique_id_match,False
+301700,Al Jalazun Camp,8201,1,Al Jalazun Camp,8201,unique_id_match,False
+301640,Ein Siniya,925,1,'Ein Siniya,925,unique_id_match,False
+301675,Jifna,2919,1,Jifna,2919,unique_id_match,False
+301680,Dura al Qar'a,3032,1,Dura al Qar',3032,unique_id_match,False
+301705,Abu Qash,2237,1,Abu Qash,2237,unique_id_match,False
+301635,Bir Zeit,5878,1,Birzeit,5878,unique_id_match,False
+301615,Yabrud,575,1,Yabrud,575,unique_id_match,False
+301560,Deir Nidham,876,1,Deir Nidham,876,unique_id_match,False
+301505,Deir as Sudan,2159,1,Deir as Sudan,2159,unique_id_match,False
+301525,Ajjul,1402,1,'Ajjul,1402,unique_id_match,False
+301550,Umm Safa,681,1,Umm Safa,681,unique_id_match,False
+301575,Jibiya,156,1,Jibiya,156,unique_id_match,False
+301585,Burham,583,1,Burham,583,unique_id_match,False
+301600,Kobar,4320,1,Kobar,4320,unique_id_match,False
+301520,Jilijliya,632,1,Jilijliya,632,unique_id_match,False
+301565,Atara,2492,1,'Atara,2492,unique_id_match,False
+301555,Al Mazra'a ash Sharqiya,4063,1,Al Mazra'a ash Sharqiya,4063,unique_id_match,False
+301590,Kafr Malik,2701,1,Kafr Malik,2946,unique_id_match,True
+503030,Wadi as Sada,375,0,,,unmatched,False
+502850,At Tabaqa,1959,0,,,unmatched,False
+503155,Abu al 'Asja,781,0,,,unmatched,False
+503110,Wadi al Kilab,49,1,Wadi al Kilab,49,unique_id_match,False
+503195,Juwai & Kafr Jul,19,0,,,unmatched,False
+502675,Khirbet al Hasaka,151,0,,,unmatched,False
+502650,Qafan al Khamis,1300,0,,,unmatched,False
+502485,Safa,1299,0,,,unmatched,False
+452425,Abu Nujeim,1437,0,,,unmatched,False
+452395,Khallet al Qaranin,230,0,,,unmatched,False
+452355,Al Jab'a,1121,1,Al Jab'a,1121,unique_id_match,False
+452220,Al Hujeila,237,0,,,unmatched,False
+452320,Bureid'a,NA,0,,,unmatched,False
+452305,Dhahrat an Nada,593,0,,,unmatched,False
+452250,Umm al Qasseis,658,0,,,unmatched,False
+452330,Al Khushna,45,0,,,unmatched,False
+452245,Juhdum,1530,0,,,unmatched,False
+452260,Umm 'Asla,306,0,,,unmatched,False
+402150,Sharafat,with Beit Safafa,0,,,unmatched,False
+402155,Sur Bahir,17230,0,,,unmatched,False
+402135,As Sawahira al Gharbiya,with J. al Mukabbir,0,,,unmatched,False
+402055,Sheikh Jarrah,14692,0,,,unmatched,False
+402050,Al 'Isawiya,16790,0,,,unmatched,False
+402070,Bab az Zahira,5090,0,,,unmatched,False
+401990,Beit Hanina,39210,0,,,unmatched,False
+402030,Shu'fat Camp,20400,0,,,unmatched,False
+402035,Shu'fat,22320,0,,,unmatched,False
+301630,Jammala,1664,1,Jammala,1664,unique_id_match,False
+301695,Al Mazra'a al Qibliya,5180,1,Al Mazra'a al Qibliya,5180,unique_id_match,False
+201190,Izbat Jal'ud,146,1,'Izbat Jal'ud,146,unique_id_match,False
+201170,Ad Dab'a,412,1,Ad Dab'a,412,unique_id_match,False
+201075,Izbat at Tabib,258,1,'Izbat at Tabib,258,unique_id_match,False
+100780,Khirbet Jubara,313,1,Khirbet Jubara,313,unique_id_match,False
+50560,Al 'Aqaba,168,1,Al 'Aqaba,168,unique_id_match,False
+10285,Imreiha,329,1,Imreiha,329,unique_id_match,False
+10320,Bir al Basha,1725,1,Bir al Basha,1725,unique_id_match,False
+10400,Wadi Du'oq,170,1,Wadi Du'oq,170,unique_id_match,False
+10315,Al Mutilla,320,1,Al Mutilla,320,unique_id_match,False
+100250,Akkaba,336,1,'Akkaba,336,unique_id_match,False
+10240,Dhaher al 'Abed,467,1,Dhaher al 'Abed,467,unique_id_match,False
+10105,Khirbet 'Abdallah al Yunis,167,1,Khirbet 'Abdallah al Yunis,167,unique_id_match,False
+10195,Aba al Gharbiya,325,1,'Aba (Al Gharbiya),325,unique_id_match,False
+10235,Wad ad Dabi' (Aba al ash Sharqiya),571,1,Wad ad Dabi')  'Aba ash Sharqiya),571,unique_id_match,False
+10085,Umm ar Rihan,447,1,Umm ar Rihan,447,unique_id_match,False
+452660,Arab ar Rashayida,1819,1,'Arab ar Rashayida,2060,unique_id_match,True
+10410,Al Mansura,222,1,Al Mansura,222,unique_id_match,False
+10115,Dhaher al Malih,195,1,Dhaher al Malih,195,unique_id_match,False
+10150,Tura ash Sharqiya,233,1,Tura ash Sharqiya,233,unique_id_match,False
+50720,Khirbet ar Ras al Ahmar,74,1,Khirbet ar Ras al Ahmar,74,unique_id_match,False
+502655,Beit Kahil,8880,1,Beit Kahil,8880,unique_id_match,False
+502965,Zif,366,1,Zif,1061,unique_id_match,True
+502781,Al Bowereh (Aqabat Injeleh),1532,1,Al Bouaierah (Aqabat Injeleh),1532,unique_id_match,False
+502995,Biyar al 'Arus,1497,0,,,unmatched,False
+999794,Ein Jaryout,NA,0,,,unmatched,False
+999789,Arab al Ka'abneh,NA,0,,,unmatched,False
+999796,Jbour and 'Anani,NA,0,,,unmatched,False
+999788,North Bir Nabala Bedouins,NA,0,,,unmatched,False
+999757,Mikhmas Bedouins,NA,0,,,unmatched,False
+999768,North Beit Hanina Al Balad Bedouins,NA,0,,,unmatched,False
+999966,South Bir Nabala Bedouins,NA,0,,,unmatched,False
+999786,Beit Hanina - Al Marwaha West,with Beit Hanina,0,,,unmatched,False
+999883,Jabal Al Deek,NA,0,,,unmatched,False
+201070,Arab Abu Farda,131,1,'Arab Abu Farda,131,unique_id_match,False
+201105,Arab ar Ramadin al Janubi,286,1,'Arab ar Ramadin al Janubi,286,unique_id_match,False
+503260,Ma'in,996,0,,,unmatched,False
+301545,Khirbet Abu Falah,4394,1,Khirbet Abu Falah,4394,unique_id_match,False
+201085,Jinsafut,2571,1,Jinsafut,2571,unique_id_match,False
+351045,Marj Na'ja,828,1,Marj Na'ja,828,unique_id_match,False
+200905,Falamya,757,1,Falamya,757,unique_id_match,False
+100735,Far'un,4131,1,Far'un,4131,unique_id_match,False
+100760,Shufa,1350,1,Shufa,1350,unique_id_match,False
+100795,Saffarin,754,1,Saffarin,754,unique_id_match,False
+100480,Attil,10367,1,'Attil,10367,unique_id_match,False
+100530,Deir al Ghusun,9936,1,Deir al Ghusun,9936,unique_id_match,False
+100425,Zeita,3078,1,Zeita,3078,unique_id_match,False
+100440,Seida,3777,1,Seida,3777,unique_id_match,False
+100475,Illar,7456,1,'Illar,7456,unique_id_match,False
+10445,Fahma,3193,1,Fahma,3193,unique_id_match,False
+10465,Kafr Ra'i,8471,1,Kafr Ra'i,8471,unique_id_match,False
+10515,Ar Rama,1222,1,Ar Rama,1222,unique_id_match,False
+10460,Az Zawiya,1006,1,Az Zawiya,1006,unique_id_match,False
+10500,Ajja,6162,1,'Ajja,6162,unique_id_match,False
+10505,Anza,1938,1,'Anza,1938,unique_id_match,False
+10401,Fahma al Jadida,388,1,Fahma al Jadida,388,unique_id_match,False
+10415,Misliya,2884,1,Misliya,2884,unique_id_match,False
+351510,Fasayil,1637,1,Fasayil,1637,unique_id_match,False
+251395,Rafat,2522,1,Rafat,2522,unique_id_match,False
+251430,Deir Ballut,3873,1,Deir Ballut,3873,unique_id_match,False
+301495,Al Lubban al Gharbi,1566,1,Al Lubban al Gharbi,1566,unique_id_match,False
+251400,Bruqin,4047,1,Bruqin,4047,unique_id_match,False
+251425,Kafr ad Dik,4918,1,Kafr ad Dik,5551,unique_id_match,True
+301470,Kafr 'Ein,1958,1,Kafr 'Ein,1958,unique_id_match,False
+301480,Beit Rima (Bani Zeid),4335,0,,,unmatched,False
+251415,Farkha,1650,1,Farkha,1650,unique_id_match,False
+251440,Khirbet Qeis,273,1,Khirbet Qeis,273,unique_id_match,False
+301455,Qarawat Bani Zeid,3415,1,Qarawat Bani Zeid,3415,unique_id_match,False
+301460,Mazari' an Nubani,2436,1,Mazari' an Nubani,2436,unique_id_match,False
+301485,Abwein,3496,1,'Abwein,3496,unique_id_match,False
+401935,Jaba',3921,1,Jaba',3921,unique_id_match,False
+351845,Ein ad Duyuk al Fauqa,885,1,'Ein ad Duyuk al Fauqa,885,unique_id_match,False
+351840,An Nuwei'ma,1794,1,An Nuwei'ma,1794,unique_id_match,False
+351920,Jericho,19851,1,Jericho (Ariha),20907,unique_id_match,True
+301745,Al Midya,1533,1,Al Midya,1533,unique_id_match,False
+301760,Bil'in,2137,1,Bil'in,2137,unique_id_match,False
+301805,Saffa,4374,1,Saffa,4374,unique_id_match,False
+452209,Bir Onah,1413,1,Bir Onah,1413,unique_id_match,False
+301785,Deir Dibwan,4169,1,Deir Dibwan,4169,unique_id_match,False
+301815,Burqa,2047,1,Burqa,2047,unique_id_match,False
+301750,Rammun,2405,1,Rammun,2405,unique_id_match,False
+50700,El Far'a Camp,5625,1,El Far'a Camp,5625,unique_id_match,False
+50740,Wadi al Far'a,3998,1,Wadi al Far'a,3998,unique_id_match,False
+301490,Turmus'ayya,2464,1,Turmus'ayya,2464,unique_id_match,False
+301500,Sinjil,5742,1,Sinjil,5742,unique_id_match,False
+201280,Azzun 'Atma,2068,1,'Azzun 'Atma,2068,unique_id_match,False
+251320,Mas-ha,2370,1,Mas-ha,2370,unique_id_match,False
+251360,Az Zawiya,6033,1,Az Zawiya,6033,unique_id_match,False
+251305,Biddya,10451,1,Biddya,10451,unique_id_match,False
+100345,An Nazla ash Sharqiya,1623,1,An Nazla ash Sharqiya,1623,unique_id_match,False
+100355,An Nazla al Wusta,437,1,An Nazla al Wusta,437,unique_id_match,False
+10370,Arraba,11479,1,Arraba,11479,unique_id_match,False
+10395,Mirka,2203,1,Mirka,2203,unique_id_match,False
+10300,Ash Shuhada,2299,1,Ash Shuhada (Mothalth Ash Shuhada),2299,unique_id_match,False
+10340,Qabatiya,24372,1,Qabatiya,24439,unique_id_match,True
+10295,Umm at Tut,1194,1,Umm at Tut,1194,unique_id_match,False
+10385,Telfit,439,1,Telfit,439,unique_id_match,False
+10305,Jalqamus,2624,1,Jalqamus,2624,unique_id_match,False
+10310,Al Mughayyir,3249,1,Al Mughayyir,3249,unique_id_match,False
+10120,Barta'a ash Sharqiya,4435,1,Barta'a ash Sharqiya,4792,unique_id_match,True
+10245,Zabda,1109,1,Zabda,1251,unique_id_match,True
+10165,Nazlat ash Sheikh Zeid,843,1,Nazlat ash Sheikh Zeid,843,unique_id_match,False
+10230,Al Khuljan,616,1,Al Khuljan,616,unique_id_match,False
+10265,Ya'bad,16012,1,Ya'bad,16012,unique_id_match,False
+10225,Umm Dar,654,1,Umm Dar,654,unique_id_match,False
+10155,Al Hashimiya,1305,1,Al Hashimiya,1305,unique_id_match,False
+10125,Al 'Araqa,2667,1,Al 'Araqa,2667,unique_id_match,False
+10170,At Tarem,496,1,At Tarem,496,unique_id_match,False
+10210,Kafr Qud,1413,1,Kafr Qud,1553,unique_id_match,True
+10275,Kufeirit,3068,1,Kufeirit,3068,unique_id_match,False
+10185,Jenin Camp,10417,1,Jenin Camp,10417,unique_id_match,False
+10095,Kafr Dan,6591,1,Kafr Dan,6591,unique_id_match,False
+10220,Birqin,7126,1,Birqin,7126,unique_id_match,False
+10180,Jenin,44613,1,Jenin,49908,unique_id_match,True
+10140,Beit Qad,1374,1,Beit Qad)Al Janubi),1538,unique_id_match,True
+10215,Deir Abu Da'if,7045,1,Deir Abu Da'if,7045,unique_id_match,False
+10190,Jalbun,2813,1,Jalbun,2813,unique_id_match,False
+10020,At Tayba,2215,1,At Tayba,2215,unique_id_match,False
+10045,Anin,4216,1,'Anin,4216,unique_id_match,False
+502585,Nuba,5631,1,Nuba,5631,unique_id_match,False
+502555,Shuyukh al 'Arrub,1958,1,Shuyukh al 'Arrub,1958,unique_id_match,False
+452525,Beit Fajjar,13520,1,Beit Fajjar,13520,unique_id_match,False
+301925,Al Karameh (Beit Nuba),NA,0,,,unmatched,False
+50575,Ath Thaghra,2231,0,,,unmatched,False
+502550,Hitta,1155,1,Hitta,1155,unique_id_match,False
+502615,Beit Ula,12381,1,Beit Ula,14537,unique_id_match,True
+502560,Kharas,9018,1,Kharas,9139,unique_id_match,True
+502545,Jala,372,1,Jala,372,unique_id_match,False
+502540,Beit Ummar,15446,1,Beit Ummar,16977,unique_id_match,True
+502530,Al 'Arrub Camp,8941,1,Al 'Arrub Camp,8941,unique_id_match,False
+301855,Kharbatha al Misbah,6366,1,Kharbatha al Misbah,6366,unique_id_match,False
+301820,Beit 'Ur at Tahta,5040,1,Beit 'Ur at Tahta,5040,unique_id_match,False
+503117,Om Al Amad (Sahel Wadi Elma),400,1,Umm Al Amad (Sahel Wadi Elma),400,unique_id_match,False
+503115,Khallet al Maiyya,2149,1,Khallet al Maiyya,2149,unique_id_match,False
+351970,Deir al Qilt,1,1,Deir al Qilt,1,unique_id_match,False
+151200,Yanun,92,1,Yanun,92,unique_id_match,False
+150885,Ein Shibli,313,1,'Ein Shibli,313,unique_id_match,False
+100725,Izbat Shufa,1456,1,'Izbat Shufa,1456,unique_id_match,False
+10335,Al Hafira,88,1,Al Hafira (Hafirat Arraba),88,unique_id_match,False
+10175,Khirbet al Muntar al Gharbiya,38,1,Khirbet al Muntar al Gharbiya,38,unique_id_match,False
+10205,Khirbet al Muntar ash Sharqiya,33,1,Khirbet al Muntar ash Sharqiya,33,unique_id_match,False
+50656,Khirbet Yarza,31,1,Khirbet Yarza,31,unique_id_match,False
+10365,Ad Damayra,247,1,Ad Damayra,247,unique_id_match,False
+10255,Qeiqis al Qsur,32,0,,,unmatched,False
+10280,Khirbet Sab'ein,67,0,,,unmatched,False
+10070,Khirbet Suruj,35,1,Khirbet Suruj,35,unique_id_match,False
+201116,Arab Al Khouli/Wadi Kana,11,1,Arab Al-Khouleh,11,unique_id_match,False
+301860,Beit 'Ur al Fauqa,1049,1,Beit 'Ur al Fauqa,1049,unique_id_match,False
+301890,At Tira,1504,1,At Tira,1504,unique_id_match,False
+401930,Beit Duqqu,1754,1,Beit Duqqu,1754,unique_id_match,False
+401900,Qalandiya Camp,8336,1,Qalandiya Camp,8336,unique_id_match,False
+401870,Rafat,2941,1,Rafat,2941,unique_id_match,False
+401915,Qalandiya,572,1,Qalandiya,572,unique_id_match,False
+401940,Al Judeira,2634,1,Al Judeira,2634,unique_id_match,False
+401955,Al Jib,4132,1,Al Jib,4132,unique_id_match,False
+301830,Al Am'ari Camp,4725,1,Al Am'ari Camp,4725,unique_id_match,False
+301810,Ramallah,38998,1,Ramallah,38998,unique_id_match,False
+401945,Ar Ram & Dahiyat al Bareed,15764,1,Ar Ram & Dahiyat al Bareed,15814,unique_id_match,True
+401885,Mikhmas,1363,1,Mikhmas,1363,unique_id_match,False
+50670,Ras al Far'a,1250,1,Ras al Far'a,1250,unique_id_match,False
+50755,Tammun,13117,1,Tammun,13117,unique_id_match,False
+100620,Nur Shams Camp,6423,1,Nur Shams Camp,6423,unique_id_match,False
+100635,Tulkarm Camp,9931,1,Tulkarm Camp,9931,unique_id_match,False
+100645,Tulkarm,36722,1,Tulkarm,64532,unique_id_match,True
+100545,Al Jarushiya,1183,1,Al Jarushiya,1183,unique_id_match,False
+100595,Iktaba,2997,1,Iktaba,2997,unique_id_match,False
+100570,Bal'a,7822,1,Bal'a,7822,unique_id_match,False
+100665,Anabta,7271,1,Anabta,8077,unique_id_match,True
+10590,Al 'Attara,1244,1,Al 'Attara,1244,unique_id_match,False
+10625,Silat adh Dhahr,7406,1,Silat adh Dhahr,7406,unique_id_match,False
+10605,Jaba',10413,1,Jaba',10413,unique_id_match,False
+10615,Al Fandaqumiya,4265,1,Al Fandaqumiya,4265,unique_id_match,False
+10585,Al 'Asa'asa,571,1,Al 'Asa'asa,571,unique_id_match,False
+10600,Siris,6020,1,Siris,6020,unique_id_match,False
+10565,Al Judeida,5950,1,Al Judeida,5950,unique_id_match,False
+50550,Tayasir,2878,1,Tayasir,2878,unique_id_match,False
+50610,Tubas,19200,1,Tubas,21431,unique_id_match,True
+10435,Az Zababida,4261,1,Az Zababida,4261,unique_id_match,False
+10495,Sir,810,1,Sir,857,unique_id_match,True
+10405,Raba,3882,1,Raba,3915,unique_id_match,True
+50535,Aqqaba,8239,1,'Aqqaba,8239,unique_id_match,False
+50420,Bardala,1607,1,Bardala,1607,unique_id_match,False
+50455,Kardala,203,1,Kardala,203,unique_id_match,False
+50450,Ein el Beida,1138,1,'Ein el Beida,1138,unique_id_match,False
+100290,Qaffin,10690,1,Qaffin,10690,unique_id_match,False
+10010,Rummana,3637,1,Rummana,3637,unique_id_match,False
+10035,Silat al Harithiya,11449,1,Silat al Harithiya,11449,unique_id_match,False
+10080,Al Yamun,20774,1,Al Yamun,20774,unique_id_match,False
+10050,Arrana,2418,1,'Arrana,2418,unique_id_match,False
+10055,Deir Ghazala,1129,1,Deir Ghazala,1129,unique_id_match,False
+10030,Al Jalama,2268,1,Al Jalama,2268,unique_id_match,False
+10025,Arabbuna,1025,1,'Arabbuna,1025,unique_id_match,False
+10060,Faqqu'a,4284,1,Faqqu'a,4410,unique_id_match,True
+10005,Zububa,2322,1,Zububa,2322,unique_id_match,False
+502865,Khirbet Salama,511,0,,,unmatched,False
+502950,As Sura,2472,1,As Sura,3941,unique_id_match,True
+502915,Marah al Baqqar,299,1,Marah al Baqqar,299,unique_id_match,False
+502980,Imreish,923,1,Imreish,2208,unique_id_match,True
+503120,Yatta,52510,1,Yatta,63511,unique_id_match,True
+502835,Beit 'Awwa,10436,1,Beit 'Awwa,10436,unique_id_match,False
+502840,Dura,31942,1,Dura,39336,unique_id_match,True
+452345,Khallet al Louza,645,1,Khallet al Louza,645,unique_id_match,False
+10075,Dahiyat Sabah al Kheir,5246,0,,,unmatched,False
+452430,Khallet al Haddad,507,1,Khallet al Haddad,507,unique_id_match,False
+452470,Marah Ma'alla,1072,1,Marah Ma'alla,1072,unique_id_match,False
+502870,Wadi 'Ubeid,187,1,Wadi 'Ubeid,976,unique_id_match,True
+503116,Kheroshewesh Wal Hadedeyah,1441,0,,,unmatched,False
+503111,Om Ashoqhan,605,1,Umm Ashoqhan,605,unique_id_match,False
+999845,Ein al Hilwa - Wadi al Faw,NA,0,,,unmatched,False
+999895,Ein al Hilwa,NA,0,,,unmatched,False
+999978,Deir Sa'eeda,NA,0,,,unmatched,False
+999979,Umm Sidra,NA,0,,,unmatched,False
+503400,Khirbet ar Rahwa,51,1,Khirbet ar Rahwa,51,unique_id_match,False
+999875,Yaqeen,0,0,,,unmatched,False
+999787,Al Janab,NA,0,,,unmatched,False
+503375,Khirbet Zanuta,131,1,Khirbet Zanuta,131,unique_id_match,False
+503395,Khirbet Ghuwein al Fauqa,55,1,Khirbet Ghuwein al Fauqa,55,unique_id_match,False
+999991,Dkaika,NA,0,,,unmatched,False
+503280,Ar Rakeez,15,1,Ar Rakeez,15,unique_id_match,False
+999982,Umm Fagarah,73,0,,,unmatched,False
+999986,Saadet Tha'lah,45,0,,,unmatched,False
+999771,Ein Ayoub Bedouins,NA,0,,,unmatched,False
+999758,Ein ar Rashash,NA,0,,,unmatched,False
+999996,Tuba,76,0,,,unmatched,False
+503205,Umm al Kheir,686,0,,,unmatched,False
+503055,Abu Suhweila,22,0,,,unmatched,False
+503015,Khirbet Bism,31,0,,,unmatched,False
+502880,Birin,150,1,Birin,150,unique_id_match,False
+999931,Wadi al Khazrak,0,0,,,unmatched,False
+502785,Humsa,64,1,Humsa,64,unique_id_match,False
+502800,Tarusa,139,1,Tarusa,139,unique_id_match,False
+452715,Ar Rawa'in,142,0,,,unmatched,False
+452510,Wadi Muhammad,150,1,Wadi  Immhamid,150,unique_id_match,False
+100675,Khirbet at Tayyah,687,0,,,unmatched,False
+999963,Kobar Bedouins,NA,0,,,unmatched,False
+502690,Ad Duwwara,NA,0,,,unmatched,False
+999812,At Taybe,NA,0,,,unmatched,False
+10065,Khirbet Abu 'Anqar,7,0,,,unmatched,False
+999840,Al Farisiya-Nab'a al Ghazal,NA,0,,,unmatched,False
+999841,Al Farisiya-al Zu'bi,NA,0,,,unmatched,False
+999897,Hammamat al Maleh - Al Meiteh,NA,0,,,unmatched,False
+999839,Hammamat al Maleh - Al Burj,NA,0,,,unmatched,False
+999838,Hammamat al Maleh,NA,0,,,unmatched,False
+999833,Khirbet Fraseen,NA,0,,,unmatched,False
+999832,Jabal al Aqra'a,NA,0,,,unmatched,False
+999828,Az Za'ayyem Za'atreh Herders,NA,0,,,unmatched,False
+999829,Dahiyat al Aqbat Bedouins,NA,0,,,unmatched,False
+401910,Jaba' (Tajammu' Badawi),50,0,,,unmatched,False
+502778,Al Baqa'a,1389,1,Al Bouaierah (Al Baq'a),1389,unique_id_match,False
+999927,Sahel Deir Sharaf ('Arab De'is),35,0,,,unmatched,False
+999974,Deir Ghassana (Bani Zeid),1692,0,,,unmatched,False
+301475,Arura,3107,1,'Arura,3107,unique_id_match,False
+151435,Ammuriya,371,1,'Ammuriya,371,unique_id_match,False
+999846,Ein al Hilwa - Um al Jmal,NA,0,,,unmatched,False
+999835,Al Jiftlik-abu al 'Ajaj,NA,0,,,unmatched,False
+999836,Al Jiftlik-Garb al Muthallath,NA,0,,,unmatched,False
+999834,Al Jiftlik-ash-Shuneh,NA,0,,,unmatched,False
+151405,Al Lubban ash Sharqiya,2640,1,Al Lubban ash Sharqiya,2640,unique_id_match,False
+351905,Ein ad Duyuk at Tahta,1056,0,,,unmatched,False
+150695,Yasid,2505,1,Yasid,2505,unique_id_match,False
+151410,Qaryut,2560,1,Qaryut,2560,unique_id_match,False
+151420,Jalud,743,1,Jalud,743,unique_id_match,False
+151445,Duma,2613,1,Duma,2674,unique_id_match,True
+151335,Qabalan,8195,1,Qabalan,8195,unique_id_match,False
+151380,As Sawiya,2761,1,As Sawiya,2761,unique_id_match,False
+151325,Yatma,3363,1,Yatma,3363,unique_id_match,False
+151345,Jurish,1541,1,Jurish,1541,unique_id_match,False
+151365,Qusra,5418,1,Qusra,5418,unique_id_match,False
+151375,Talfit,3591,1,Talfit,3591,unique_id_match,False
+151385,Majdal Bani Fadil,2907,1,Majdal Bani Fadil,2907,unique_id_match,False
+151160,Urif,3624,1,'Urif,3624,unique_id_match,False
+151230,Zeita Jamma'in,2740,1,Zeita Jamma'in,2740,unique_id_match,False
+151245,Jamma'in,7436,1,Jamma'in,7436,unique_id_match,False
+151135,Awarta,7054,1,'Awarta,7054,unique_id_match,False
+151180,Odala,1566,1,Odala,1566,unique_id_match,False
+151185,Huwwara,6659,1,Huwwara,6659,unique_id_match,False
+151195,Einabus,2891,1,'Einabus,2891,unique_id_match,False
+151265,Osarin,2053,1,Osarin,2053,unique_id_match,False
+151270,Aqraba,10024,1,Aqraba,10024,unique_id_match,False
+200980,Izbat Abu Hamada,NA,0,,,unmatched,False
+150950,Sarra,3384,1,Sarra,3384,unique_id_match,False
+150990,Tell,5162,1,Tell,5162,unique_id_match,False
+151050,Madama,2092,1,Madama,2092,unique_id_match,False
+151095,Asira al Qibliya,2935,1,'Asira al Qibliya,2935,unique_id_match,False
+150960,Balata Camp,14635,1,Balata Camp,14635,unique_id_match,False
+150975,Iraq Burin,1008,1,'Iraq Burin,1008,unique_id_match,False
+151080,Burin,2844,1,Burin,2844,unique_id_match,False
+151010,Rujeib,5964,1,Rujeib,5964,unique_id_match,False
+151090,Beit Furik,13477,1,Beit Furik,13477,unique_id_match,False
+151000,Beit Dajan,4460,1,Beit Dajan,4460,unique_id_match,False
+150955,Salim,6266,1,Salim,6266,unique_id_match,False
+150850,Khirbet Tall al Ghar,9,0,,,unmatched,False
+100685,Izbat al Khilal,140,1,'Izbat al Khilal,140,unique_id_match,False
+10430,Al Jarba,63,1,Al Jarba,63,unique_id_match,False
+150750,Al Mas'udiya,37,0,,,unmatched,False
+150680,Burqa,4115,1,Burqa,4152,unique_id_match,True
+150705,Beit Imrin,3323,1,Beit Imrin,3323,unique_id_match,False
+150745,Nisf Jubeil,471,1,Nisf Jubeil,471,unique_id_match,False
+150765,Sabastiya,3205,1,Sabastiya,3205,unique_id_match,False
+150770,Ijnisinya,585,1,Ijnisinya,585,unique_id_match,False
+150785,An Naqura,1786,1,An Naqura,1786,unique_id_match,False
+10325,Tannin,164,1,Tannin,164,unique_id_match,False
+10130,Khirbet ash Sheikh Sa'eed,357,0,,,unmatched,False
+503285,Khirbet Shuweika,282,1,Khirbet Shuweika,282,unique_id_match,False
+999993,Khallet Athaba',NA,0,,,unmatched,False
+503355,Khirbet at Tawamin,0,0,,,unmatched,False
+502795,Al Muwarraq,839,1,Al Muwarraq,839,unique_id_match,False
+503235,Somara,244,1,Somara,244,unique_id_match,False
+503270,Khirbet Deir Shams,80,1,Khirbet Deir Shams,80,unique_id_match,False
+503290,Khirbet Sarura,0,0,,,unmatched,False
+999981,Kharoubeh,NA,0,,,unmatched,False
+503050,Al 'Alaqa at Tahta,127,0,,,unmatched,False
+503000,Abda,1036,0,,,unmatched,False
+503020,AD Duweir,1366,0,,,unmatched,False
+502625,Khirbet Jamrura,NA,1,Khirbet Jamrura,,unique_id_match,True
+502845,Wadih,84,0,,,unmatched,False
+502820,Rafada,639,0,,,unmatched,False
+502710,Al Khamajat,1118,0,,,unmatched,False
+502735,Qinan an Namir,159,1,Qinan an Namir,159,unique_id_match,False
+502705,Jurun al Louz,86,0,,,unmatched,False
+502725,Wadi ar Rim,138,1,Wadi ar Rim,224,unique_id_match,True
+502505,Khirbet al Mantara,232,0,,,unmatched,False
+452465,Khallet 'Afana,59,1,Khallet 'Afana,59,unique_id_match,False
+452520,Khirbet Tuqu',131,1,Khirbet Tuqu',131,unique_id_match,False
+150890,Al Juneid,NA,0,,,unmatched,False
+150920,Nablus,156906,1,Nablus,156906,unique_id_match,False
+150880,Ein Beit el Mai Camp,3588,1,'Ein Beit el Ma Camp,3588,unique_id_match,False
+452370,Ath Thabra,465,0,,,unmatched,False
+452390,Khallet al Balluta,74,1,Khallet al Balluta,74,unique_id_match,False
+452215,Wadi al 'Arayis,2716,0,,,unmatched,False
+402140,Beit Safafa,12791,0,,,unmatched,False
+452365,Al 'Asakira,1344,0,,,unmatched,False
+402130,Jabal al Mukabbir,22320,0,,,unmatched,False
+402105,Ras al 'Amud,23452,0,,,unmatched,False
+402115,Ath Thuri,12662,0,,,unmatched,False
+402110,Silwan,19119,0,,,unmatched,False
+402080,As Suwwana,with At Tur,0,,,unmatched,False
+402085,At Tur,26460,0,,,unmatched,False
+402095,Ash Shayyah,with At Tur,0,,,unmatched,False
+402060,Wadi al Joz,with Sheikh Jarrah,0,,,unmatched,False
+352021,Deir Hajla,17,1,Deir Hajla,17,unique_id_match,False
+351880,Deir Quruntul,0,0,,,unmatched,False
+151450,Khirbet Sarra,27,1,Khirbet Sarra,27,unique_id_match,False
+251390,Khirbet Susa,633,0,,,unmatched,False
+151235,Jafa an Nun,NA,0,,,unmatched,False
+151220,Ar Rajman,NA,1,Ar Rajman and Ad Dawa,,unique_id_match,True
+151025,Kafr Qalil,3029,1,Kafr Qallil,3029,unique_id_match,False
+999997,Samaritan Village,NA,0,,,unmatched,False
+150930,Askar Camp,6537,1,'Askar Camp (al Qadeem),6537,unique_id_match,False
+150940,Shihda wa Hamlan,475,0,,,unmatched,False
+150840,Al 'Aqrabaniya,930,1,Al 'Aqrabaniya,939,unique_id_match,True
+150825,An Nassariya,1889,1,An Nassariya,1889,unique_id_match,False
+150865,Beit Hasan,1124,1,Beit Hasan,1599,unique_id_match,True
+402165,Umm Tuba,3740,0,,,unmatched,False
+452315,Khallet Hamad,846,0,,,unmatched,False
+452310,Wadi Umm Qal'a,410,0,,,unmatched,False
+452350,Rakhme,1203,0,,,unmatched,False
+999823,Al 'Ein,NA,0,,,unmatched,False
+503220,Qinan Jaber,349,1,Qinan Jaber,349,unique_id_match,False
+503175,Al Muntar,2655,0,,,unmatched,False
+503070,Qurnet ar Ras,957,0,,,unmatched,False
+502990,Hureiz,695,0,,,unmatched,False
+503085,Khurisa,689,0,,,unmatched,False
+503060,Qinan an Najma,137,0,,,unmatched,False
+503035,Khallet 'Arabi,289,0,,,unmatched,False
+999844,Al Farisiya- al Jubiya,NA,0,,,unmatched,False
+999831,Jourat al Jamal,NA,0,,,unmatched,False
+10200,Khirbet Mas'ud,110,0,,,unmatched,False
+402090,East Jerusalem,30260,0,,,unmatched,False
+151030,Furush Beit Dajan,723,1,Furush Beit Dajan,723,unique_id_match,False
+999857,Humsa - Al Jufeh,NA,0,,,unmatched,False
+502570,Qila,1519,0,,,unmatched,False
+502600,Ras al Jora,637,0,,,unmatched,False
+999821,At Tur Bedouins,NA,0,,,unmatched,False
+999962,Khan al Ahmar - Mihtawish,NA,0,,,unmatched,False
+151215,Beita,11682,1,Beita,11682,unique_id_match,False
+999995,Halaweh,70,0,,,unmatched,False
+999881,Al Bowereh,NA,0,,,unmatched,False
+999837,Al Jiftlik - al Musaffah,NA,0,,,unmatched,False
+452255,Beit Sahur,13281,1,Beit Sahur,13281,unique_id_match,False
+301655,Deir 'Ammar,3353,1,Deir 'Ammar,3353,unique_id_match,False
+999762,Al Mashareqa Altahta,0,0,,,unmatched,False
+502780,Hebron,201063,1,Hebron (Al Khalil),201063,unique_id_match,False
+502815,Bani Na'im,24628,1,Bani Na'im,24628,unique_id_match,False
+301546,Ar-Rawabi,710,1,Rawabi,710,unique_id_match,False
+301670,Abu Shukheidim,2438,1,Abu Shukheidim,2438,unique_id_match,False
+452335,Beit Ta'mir,1596,1,Beit Ta'mir,1596,unique_id_match,False
+452205,Al Haddadiya,82,1,Al Haddadiya,82,unique_id_match,False
+452175,Battir,4696,1,Battir,4696,unique_id_match,False
+452185,Ayda Camp,2824,1,'Ayda Camp,2824,unique_id_match,False
+452195,Al 'Azza Camp,1523,1,Al 'Aza Camp,1523,unique_id_match,False
+452200,Al Khas,398,1,Al Khas,398,unique_id_match,False
+999791,Fheidat,NA,0,,,unmatched,False
+999790,Al Kurshan,NA,0,,,unmatched,False
+452180,Al 'Ubeidiya,11744,1,Al 'Ubeidiya,14460,unique_id_match,True
+402120,Abu Dis,12251,1,Abu Dis,12251,unique_id_match,False
+402065,Az Za'ayyem,6270,1,Az Za'ayyem,6270,unique_id_match,False
+402040,Anata,16919,1,'Anata,16919,unique_id_match,False
+351975,Aqbat Jaber Camp,8960,1,Aqbat Jaber Camp,8960,unique_id_match,False
+301850,Beit Sira,3343,1,Beit Sira,3343,unique_id_match,False
+301895,Beit Liqya,9304,1,Beit Liqya,9304,unique_id_match,False
+301605,Qibya,6090,1,Qibya,6090,unique_id_match,False
+301665,Budrus,1596,1,Budrus,1596,unique_id_match,False
+301595,Shuqba,5459,1,Shuqba,5459,unique_id_match,False
+301625,Shabtin,1136,1,Shabtin,1136,unique_id_match,False
+301710,Deir Qaddis,2452,1,Deir Qaddis,2452,unique_id_match,False
+301715,Ni'lin,5118,1,Ni'lin,5118,unique_id_match,False
+301720,Ein Yabrud,2515,1,'Ein Yabrud,2515,unique_id_match,False
+502782,Khallet Edar,2984,1,Khallet Edar,2984,unique_id_match,False
+452208,Khallet Hammameh,1624,1,Khallet Hamameh,1624,unique_id_match,False
+301650,Deir Jarir,4469,1,Deir Jarir,4469,unique_id_match,False
+301685,At Tayba,1340,1,At Tayba,1340,unique_id_match,False
+351690,Al 'Auja,5224,1,Al 'Auja,5224,unique_id_match,False
+301515,Rantis,3179,1,Rantis,3179,unique_id_match,False
+301535,Abud,2153,1,'Abud,2153,unique_id_match,False
+301570,Deir Abu Mash'al,4233,1,Deir Abu Mash'al,4233,unique_id_match,False
+301540,An Nabi Salih,522,1,An Nabi Salih,522,unique_id_match,False
+502720,Al 'Uddeisa,1723,0,,,unmatched,False
+502665,Ras at Tawil,686,0,,,unmatched,False
+251340,Sarta,3382,1,Sarta,3382,unique_id_match,False
+251290,Qira,1278,1,Qira,1278,unique_id_match,False
+251295,Kifl Haris,3445,1,Kifl Haris,4084,unique_id_match,True
+251310,Haris,4137,1,Haris,4137,unique_id_match,False
+251370,Salfit,10911,1,Salfit,10911,unique_id_match,False
+251300,Marda,2375,1,Marda,2375,unique_id_match,False
+251330,Iskaka,1198,1,Iskaka,1198,unique_id_match,False
+251315,Yasuf,2093,1,Yasuf,2093,unique_id_match,False
+201125,Habla,7057,1,Habla,7057,unique_id_match,False
+201130,Ras at Tira,484,1,Ras at Tira,484,unique_id_match,False
+201155,Ras 'Atiya,2129,1,Ras 'Atiya,2129,unique_id_match,False
+201210,Izbat Salman,896,1,'Izbat Salman,896,unique_id_match,False
+201255,Beit Amin,1279,1,Beit Amin,1279,unique_id_match,False
+201175,Kafr Thulth,5606,1,Kafr Thulth,5606,unique_id_match,False
+201260,Sanniriya,3609,1,Sanniriya,3609,unique_id_match,False
+251275,Qarawat Bani Hassan,5513,1,Qarawat Bani Hassan,5513,unique_id_match,False
+251250,Deir Istiya,3696,1,Deir Istiya,3696,unique_id_match,False
+201040,Qalqiliya,51683,1,Qalqiliya,51683,unique_id_match,False
+201055,An Nabi Elyas,1399,1,An Nabi Elyas,1399,unique_id_match,False
+200985,Jayyus,3478,1,Jayyus,3478,unique_id_match,False
+200995,Khirbet Sir,645,1,Khirbet Sir,645,unique_id_match,False
+201100,Azzun,9269,1,'Azzun,9269,unique_id_match,False
+201115,Isla,1111,1,'Isla,1111,unique_id_match,False
+200965,Baqat al Hatab,1943,1,Baqat al Hatab,1943,unique_id_match,False
+200970,Hajja,2659,1,Hajja,2659,unique_id_match,False
+201065,Kafr Laqif,1039,1,Kafr Laqif,1039,unique_id_match,False
+10510,Sanur,5036,1,Sanur,5036,unique_id_match,False
+10520,Meithalun,8321,1,Meithalun,8321,unique_id_match,False
+100800,Beit Lid,5606,1,Beit Lid,5606,unique_id_match,False
+100690,Kafr al Labad,4747,1,Kafr al Labad,4747,unique_id_match,False
+100730,Ramin,1998,1,Ramin,1998,unique_id_match,False
+100380,An Nazla al Gharbiya,1110,1,An Nazla al Gharbiya,1110,unique_id_match,False
+100330,Nazlat 'Isa,2302,1,Nazlat 'Isa,2302,unique_id_match,False
+100350,Baqa ash Sharqiya,4604,1,Baqa ash Sharqiya,4892,unique_id_match,True
+452190,Khallet an Nu'man,112,1,Khallet an Nu'man,112,unique_id_match,False
+452225,Dar Salah,1857,1,Dar  Salah,4588,unique_id_match,True
+402160,Ash Sheikh Sa'd,2776,1,Ash Sheikh Sa'd,2776,unique_id_match,False
+452280,Hindaza,5668,1,Hindaza and Bureid'a,7517,unique_id_match,True
+452360,Za'tara,7849,1,Za'tara,7849,unique_id_match,False
+452495,Tuqu',8767,1,Tuqu',8767,unique_id_match,False
+402145,As Sawahira ash Sharqiya,6204,1,As Sawahira ash Sharqiya,6204,unique_id_match,False
+402100,Al 'Eizariya,21175,1,Al 'Eizariya,21175,unique_id_match,False
+301530,Al Mughayyir,2872,1,Al Mughayyir,2872,unique_id_match,False
+351865,Ein as Sultan Camp,4384,1,'Ein as Sultan Camp,4384,unique_id_match,False
+301835,Qaddura Camp,924,1,Qaddura Camp,924,unique_id_match,False
+201225,Izbat al Ashqar,451,1,'Izbat al Ashqar,451,unique_id_match,False
+201205,Al Mudawwar,350,1,Al Mudawwar,350,unique_id_match,False
+201015,Far'ata,872,1,Far'ata,872,unique_id_match,False
+201020,Immatin,2755,1,Immatin,2755,unique_id_match,False
+351116,Marj al Ghazal,243,1,Marj al Ghazal,243,unique_id_match,False
+452240,Bethlehem,28591,1,Bethlehem (Beit Lahm),28591,unique_id_match,False
+10090,Arab al Hamdun,NA,0,,,unmatched,False
+10135,Al Jameelat,51,1,Al Jameelat,51,unique_id_match,False
+10270,Arab as Suweitat,49,0,,,unmatched,False
+999822,Humsa - Al Farsheh,NA,0,,,unmatched,False
+10110,Mashru' Beit Qad,427,1,Mashru' Beit Qad )Ash Shamali),427,unique_id_match,False
+10100,Barghasha,119,0,,,unmatched,False
+10160,Umm Qabub,164,0,,,unmatched,False
+100360,Nazlat Abu Nar,288,0,,,unmatched,False
+10390,Khirbet Kharruba,28,0,,,unmatched,False
+10375,Khirbet Marah ar Raha,5,0,,,unmatched,False
+10260,Al Manshiya,140,0,,,unmatched,False
+999998,Qussa,0,0,,,unmatched,False
+502515,Khirbet Mushrif,121,0,,,unmatched,False
+502605,Al Baqqar,366,0,,,unmatched,False
+502595,Kuziba,631,1,Kuziba,1383,unique_id_match,True
+100655,Izbat Abu Khameish,55,1,'Izbat Abu Khameish,55,unique_id_match,False
+10540,Mantiqat al Heish,47,0,,,unmatched,False
+50525,Salhab,25,1,Salhab,25,unique_id_match,False
+502590,Irqan Turad,752,0,,,unmatched,False
+502610,Shamaliyyat at Hawa,135,0,,,unmatched,False
+301795,Khirbet kafr Sheiyhan,533,0,,,unmatched,False
+401875,Kafr 'Aqab,26320,0,,,unmatched,False
+150775,Talluza,2795,1,Talluza,2795,unique_id_match,False
+150805,Al Badhan,3171,1,Al Badhan,3171,unique_id_match,False
+100640,Dhinnaba,12128,0,,,unmatched,False
+100630,Kafr Rumman,806,0,,,unmatched,False
+150660,Bizzariya,2794,1,Bazzariya,2794,unique_id_match,False
+50650,Kashda,66,1,Kashda,66,unique_id_match,False
+10485,Al Kufeir,57,1,Al Kufeir,57,unique_id_match,False
+452340,Khirbet an Nahla,93,0,,,unmatched,False
+452295,Fakht al Jul,337,0,,,unmatched,False
+151465,Khirbet al Marajim,61,0,,,unmatched,False
+151311,Alttawel and Tall al Khashaba,107,1,Alttawel and Tall al Khashaba,107,unique_id_match,False
+251150,Wadi Qana,0,0,,,unmatched,False
+151285,Za'tara,63,1,Za'tara,63,unique_id_match,False
+151176,Khirbet Tana,16,1,Khirbet Tana,16,unique_id_match,False
+201005,Arab ar Ramadin ash Shamali,84,1,'Arab ar Ramadin ash Shamali,84,unique_id_match,False
+50851,Al Hadidiya,183,0,,,unmatched,False
+999977,Wadi al Ghrous,NA,0,,,unmatched,False
+452375,Al Fureidis,1095,1,Al Fureidis,1095,unique_id_match,False
+452410,Al 'Iqab,1200,0,,,unmatched,False
+10040,As Sa'aida,87,1,As Sa'aida,87,unique_id_match,False
+999820,Ras Shihadeh Bedouins,NA,0,,,unmatched,False
+999819,Al Khalayleh Bedouins,NA,0,,,unmatched,False
+999818,Surkhi Qunbar,with Abu Dis,0,,,unmatched,False
+999817,Umm al-'Asafir,NA,0,,,unmatched,False
+502681,Qla’a Zeta,1086,1,Qla’a Zeta,1086,unique_id_match,False
+502680,Beit 'Einun,1928,1,Beit 'Einun,1928,unique_id_match,False
+301610,Silwad,6342,1,Silwad,6342,unique_id_match,False
+301645,Silwad Camp,456,1,Silwad Camp,456,unique_id_match,False
+999953,Wadi al Amayer Herders,NA,0,,,unmatched,False
+503321,Wadi al Amayer,873,0,,,unmatched,False
+999813,Humsa - Al Bqai'a,64,0,,,unmatched,False
+502805,Kureise,3719,0,,,unmatched,False
+251355,Izbat Abu Adam,7,1,Izbat Abu 'Adam,7,unique_id_match,False
+999764,Farsh Alhawa,0,0,,,unmatched,False
+999878,Fer'a,NA,0,,,unmatched,False
+999761,Jurat al Khiel,0,0,,,unmatched,False
+999760,Al Jalajel,0,0,,,unmatched,False
+999785,Al Ja'waneh,NA,0,,,unmatched,False
+999795,Khan Al Ahmar - Makab as Samen,NA,0,,,unmatched,False
+999751,Umm Qussa,NA,0,,,unmatched,False
+999752,Hiwara,NA,0,,,unmatched,False
+999753,Al Abaidiya,NA,0,,,unmatched,False
+999754,Umm Zaitonah,NA,0,,,unmatched,False
+11251295,Dar abu Kayed,639,0,,,unmatched,False
+0,An Nabi Musa,NA,0,,,unmatched,False
+999750,Al Orentelleh,NA,0,,,unmatched,False
+502778,Al Baqa'a,1389,1,Al Bouaierah (Al Baq'a),1389,unique_id_match,False
+0,Al Bqei'ah,NA,0,,,unmatched,False

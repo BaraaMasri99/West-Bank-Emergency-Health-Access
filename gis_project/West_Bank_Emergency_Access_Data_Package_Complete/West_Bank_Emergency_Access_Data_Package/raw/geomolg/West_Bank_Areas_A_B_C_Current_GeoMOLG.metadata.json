@@ -1,0 +1,296 @@
+{
+  "currentVersion": 10.71,
+  "cimVersion": "2.4.0",
+  "id": 0,
+  "name": "Jurisdiction Borders: Areas A, B, C-Currently in Effect  | حدود الصلاحيات: مناطق أ، ب، ج-المعتمدة",
+  "type": "Feature Layer",
+  "description": "",
+  "geometryType": "esriGeometryPolygon",
+  "sourceSpatialReference": {
+    "wkid": 28191,
+    "latestWkid": 28191,
+    "xyTolerance": 0.001,
+    "zTolerance": 0.001,
+    "mTolerance": 0.001,
+    "falseX": -5403700,
+    "falseY": -12887700,
+    "xyUnits": 10000,
+    "falseZ": -100000,
+    "zUnits": 10000,
+    "falseM": -100000,
+    "mUnits": 10000
+  },
+  "copyrightText": "",
+  "parentLayer": null,
+  "subLayers": [],
+  "minScale": 0,
+  "maxScale": 0,
+  "drawingInfo": {
+    "renderer": {
+      "type": "simple",
+      "symbol": {
+        "type": "esriSFS",
+        "style": "esriSFSSolid",
+        "color": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outline": {
+          "type": "esriSLS",
+          "style": "esriSLSDash",
+          "color": [
+            115,
+            223,
+            255,
+            255
+          ],
+          "width": 2
+        }
+      }
+    },
+    "scaleSymbols": true,
+    "transparency": 0,
+    "labelingInfo": [
+      {
+        "labelExpression": "[LandClassificationValue_English]",
+        "labelPlacement": "esriServerPolygonPlacementAlwaysHorizontal",
+        "multiPart": "labelPerPart",
+        "deconflictionStrategy": "static",
+        "repeatLabel": false,
+        "allowOverrun": true,
+        "stackLabel": false,
+        "removeDuplicates": "none",
+        "useCodedValues": true,
+        "maxScale": 0,
+        "minScale": 0,
+        "name": "Default",
+        "priority": 1,
+        "symbol": {
+          "type": "esriTS",
+          "color": [
+            230,
+            0,
+            0,
+            255
+          ],
+          "backgroundColor": null,
+          "borderLineColor": null,
+          "borderLineSize": null,
+          "verticalAlignment": "bottom",
+          "horizontalAlignment": "center",
+          "rightToLeft": false,
+          "angle": 0,
+          "xoffset": 50,
+          "yoffset": 0,
+          "kerning": true,
+          "haloColor": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "haloSize": 1,
+          "font": {
+            "family": "Arial",
+            "size": 16,
+            "style": "normal",
+            "weight": "bold",
+            "decoration": "none"
+          }
+        }
+      }
+    ]
+  },
+  "defaultVisibility": true,
+  "extent": {
+    "xmin": 138641.40240000002,
+    "ymin": 83462.65499999933,
+    "xmax": 204219.21590000018,
+    "ymax": 217566.79700000025,
+    "spatialReference": {
+      "wkid": 28191,
+      "latestWkid": 28191,
+      "xyTolerance": 0.001,
+      "zTolerance": 2,
+      "mTolerance": 0.001,
+      "falseX": -4839400,
+      "falseY": -13387400,
+      "xyUnits": 450265407.00157917,
+      "falseZ": 0,
+      "zUnits": 1,
+      "falseM": -100000,
+      "mUnits": 10000
+    }
+  },
+  "hasAttachments": false,
+  "htmlPopupType": "esriServerHTMLPopupTypeAsHTMLText",
+  "displayField": "LayerName_Arabic",
+  "typeIdField": null,
+  "subtypeFieldName": null,
+  "subtypeField": null,
+  "defaultSubtypeCode": null,
+  "fields": [
+    {
+      "name": "OBJECTID",
+      "type": "esriFieldTypeOID",
+      "alias": "OBJECTID_1",
+      "domain": null
+    },
+    {
+      "name": "Shape",
+      "type": "esriFieldTypeGeometry",
+      "alias": "Shape",
+      "domain": null
+    },
+    {
+      "name": "LayerName_Arabic",
+      "type": "esriFieldTypeString",
+      "alias": "LayerName_Arabic",
+      "length": 50,
+      "domain": null
+    },
+    {
+      "name": "LayerName_English",
+      "type": "esriFieldTypeString",
+      "alias": "LayerName_English",
+      "length": 50,
+      "domain": null
+    },
+    {
+      "name": "LandClassificationValue_Arabic",
+      "type": "esriFieldTypeString",
+      "alias": "التصنيف",
+      "length": 50,
+      "domain": null
+    },
+    {
+      "name": "LandClassificationValue_English",
+      "type": "esriFieldTypeString",
+      "alias": "Land Classification",
+      "length": 50,
+      "domain": null
+    },
+    {
+      "name": "Link",
+      "type": "esriFieldTypeString",
+      "alias": "Link",
+      "length": 250,
+      "domain": null
+    },
+    {
+      "name": "created_user",
+      "type": "esriFieldTypeString",
+      "alias": "created_user",
+      "length": 255,
+      "domain": null
+    },
+    {
+      "name": "created_date",
+      "type": "esriFieldTypeDate",
+      "alias": "created_date",
+      "length": 8,
+      "domain": null
+    },
+    {
+      "name": "last_edited_user",
+      "type": "esriFieldTypeString",
+      "alias": "last_edited_user",
+      "length": 255,
+      "domain": null
+    },
+    {
+      "name": "last_edited_date",
+      "type": "esriFieldTypeDate",
+      "alias": "last_edited_date",
+      "length": 8,
+      "domain": null
+    },
+    {
+      "name": "LandClassificationDescription_A",
+      "type": "esriFieldTypeString",
+      "alias": "LandClassificationDescription_A",
+      "length": 100,
+      "domain": null
+    },
+    {
+      "name": "LandClassificationDescription_E",
+      "type": "esriFieldTypeString",
+      "alias": "LandClassificationDescription_E",
+      "length": 100,
+      "domain": null
+    },
+    {
+      "name": "Shape_Length",
+      "type": "esriFieldTypeDouble",
+      "alias": "Shape_Length",
+      "domain": null
+    },
+    {
+      "name": "Shape_Area",
+      "type": "esriFieldTypeDouble",
+      "alias": "Shape_Area",
+      "domain": null
+    }
+  ],
+  "geometryField": {
+    "name": "Shape",
+    "type": "esriFieldTypeGeometry",
+    "alias": "Shape"
+  },
+  "indexes": [
+    {
+      "name": "FDO_OBJECTID",
+      "fields": "OBJECTID",
+      "isAscending": true,
+      "isUnique": true,
+      "description": ""
+    },
+    {
+      "name": "FDO_Shape",
+      "fields": "Shape",
+      "isAscending": true,
+      "isUnique": false,
+      "description": ""
+    }
+  ],
+  "subtypes": [],
+  "relationships": [],
+  "canModifyLayer": true,
+  "canScaleSymbols": false,
+  "hasLabels": true,
+  "capabilities": "Map,Query,Data",
+  "maxRecordCount": 2000,
+  "supportsStatistics": true,
+  "supportsAdvancedQueries": true,
+  "supportedQueryFormats": "JSON, geoJSON, PBF",
+  "isDataVersioned": false,
+  "ownershipBasedAccessControlForFeatures": {
+    "allowOthersToQuery": true
+  },
+  "useStandardizedQueries": true,
+  "advancedQueryCapabilities": {
+    "useStandardizedQueries": true,
+    "supportsStatistics": true,
+    "supportsHavingClause": true,
+    "supportsOrderBy": true,
+    "supportsDistinct": true,
+    "supportsCountDistinct": true,
+    "supportsPagination": true,
+    "supportsTrueCurve": true,
+    "supportsReturningQueryExtent": true,
+    "supportsQueryWithDistance": true,
+    "supportsSqlExpression": true
+  },
+  "supportsDatumTransformation": true,
+  "dateFieldsTimeReference": null,
+  "hasMetadata": true,
+  "isDataArchived": false,
+  "archivingInfo": {
+    "supportsQueryWithHistoricMoment": false,
+    "startArchivingMoment": -1
+  },
+  "supportsCoordinatesQuantization": true,
+  "supportsDynamicLegends": true
+}

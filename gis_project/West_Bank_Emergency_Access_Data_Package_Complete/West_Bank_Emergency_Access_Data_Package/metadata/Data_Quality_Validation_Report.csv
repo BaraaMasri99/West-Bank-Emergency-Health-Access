@@ -1,0 +1,50 @@
+check,status,details
+GeoJSON parse: processed/common/West_Bank_Access_Obstacles_and_Closures_Dated.geojson,PASS,1562 features
+GeoJSON parse: processed/common/West_Bank_Community_Census_Boundaries_2017.geojson,PASS,566 features
+GeoJSON parse: processed/common/West_Bank_Community_Points_and_Population_2017.geojson,PASS,850 features
+GeoJSON parse: processed/common/West_Bank_Health_Facilities_Master.geojson,PASS,1629 features
+GeoJSON parse: processed/common/West_Bank_Road_Network_OSM_Derived_PRCS.geojson,PASS,19903 features
+GeoJSON parse: processed/intermediate/West_Bank_Health_Facilities_PRCS_GIS_WGS84.geojson,PASS,505 features
+GeoJSON parse: processed/scenario_1/West_Bank_Emergency_and_Clinical_Facilities_for_Routing.geojson,PASS,804 features
+GeoJSON parse: processed/scenario_5/West_Bank_Planning_and_Site_Screening_Layers_GeoMOLG.geojson,PASS,3760 features
+GeoJSON parse: raw/geomolg/GeoMOLG_Community_UMP_Attribute_Table_No_Geometry.geojson,PASS,1564 features
+GeoJSON parse: raw/geomolg/Palestine_Communities_and_Population_2017_GeoMOLG.geojson,PASS,1047 features
+GeoJSON parse: raw/geomolg/Palestine_Community_Census_Boundaries_2017_GeoMOLG.geojson,PASS,599 features
+GeoJSON parse: raw/geomolg/West_Bank_Areas_A_B_C_Current_GeoMOLG.geojson,PASS,241 features
+GeoJSON parse: raw/geomolg/West_Bank_Health_and_Emergency_Facilities_OSM_Source_GeoMOLG.geojson,PASS,1148 features
+GeoJSON parse: raw/geomolg/West_Bank_Land_Cover_GeoMOLG.geojson,PASS,3395 features
+GeoJSON parse: raw/geomolg/West_Bank_Natural_Reserves_Approved_Amendments_GeoMOLG.geojson,PASS,0 features
+GeoJSON parse: raw/geomolg/West_Bank_Natural_Reserves_Proposed_Amendments_GeoMOLG.geojson,PASS,3 features
+GeoJSON parse: raw/geomolg/West_Bank_Proposed_Public_Facilities_GeoMOLG.geojson,PASS,111 features
+GeoJSON parse: raw/geomolg/West_Bank_Spatial_Development_Guiding_Plan_Boundaries_GeoMOLG.geojson,PASS,10 features
+GeoJSON parse: raw/ocha/West_Bank_Access_Closures_OCHA_Snapshot_2025.geojson,PASS,1047 features
+GeoJSON parse: raw/ocha/West_Bank_Barrier_Gates_2025_OCHA.geojson,PASS,74 features
+GeoJSON parse: raw/ocha/West_Bank_Linear_Access_Closures_2022_OCHA.geojson,PASS,126 features
+GeoJSON parse: raw/ocha/West_Bank_Main_Roads_OCHA.geojson,PASS,731 features
+GeoJSON parse: raw/prcs/Palestine_Communities_and_Population_2017_PRCS_GIS.geojson,PASS,893 features
+GeoJSON parse: raw/prcs/Palestine_Health_Facilities_PRCS_GIS.geojson,PASS,505 features
+GeoJSON parse: raw/prcs/Palestine_Road_Network_PRCS_GIS.geojson,PASS,29511 features
+GeoJSON parse: raw/prcs/West_Bank_Access_Closures_PRCS_GIS.geojson,PASS,315 features
+GeoJSON parse: raw/prcs/West_Bank_PRCS_Branches.geojson,PASS,14 features
+GeoJSON parse: raw/prcs/West_Bank_PRCS_Emergency_Medical_Service_Centers.geojson,PASS,31 features
+GeoJSON parse: raw/prcs/West_Bank_PRCS_Hospitals.geojson,PASS,4 features
+West Bank bounds: processed/common/West_Bank_Access_Obstacles_and_Closures_Dated.geojson,PASS,4670 coordinate pairs checked
+West Bank bounds: processed/common/West_Bank_Community_Census_Boundaries_2017.geojson,PASS,573712 coordinate pairs checked
+West Bank bounds: processed/common/West_Bank_Community_Points_and_Population_2017.geojson,PASS,850 coordinate pairs checked
+West Bank bounds: processed/common/West_Bank_Health_Facilities_Master.geojson,PASS,1629 coordinate pairs checked
+West Bank bounds: processed/common/West_Bank_Road_Network_OSM_Derived_PRCS.geojson,PASS,164558 coordinate pairs checked
+West Bank bounds: processed/scenario_1/West_Bank_Emergency_and_Clinical_Facilities_for_Routing.geojson,PASS,804 coordinate pairs checked
+West Bank bounds: processed/scenario_5/West_Bank_Planning_and_Site_Screening_Layers_GeoMOLG.geojson,PASS,397490 coordinate pairs checked
+Synthetic labels: synthetic/Virtual_Ambulance_Response_Logs.csv,PASS,2500 rows; 0 missing/false labels
+Synthetic labels: synthetic/Virtual_Facility_Operational_Capacity_and_Availability.csv,PASS,253 rows; 0 missing/false labels
+Synthetic labels: synthetic/Virtual_PCBS_Compatible_Health_Access_Classification_Dataset.csv,PASS,3278 rows; 0 missing/false labels
+Synthetic labels: synthetic/Virtual_Road_Class_Speed_Assumptions.csv,PASS,12 rows; 0 missing/false labels
+Synthetic labels: synthetic/Virtual_Road_Closure_What_If_Scenarios.csv,PASS,120 rows; 0 missing/false labels
+Synthetic labels: synthetic/Virtual_Strategic_Emergency_Center_Candidate_Zones.csv,PASS,50 rows; 0 missing/false labels
+Scenario references: Scenario_1_Nearest_Emergency_Facility_and_Route_Data_References.csv,PASS,All referenced files exist
+Scenario references: Scenario_2_Health_Access_Risk_Prediction_Data_References.csv,PASS,All referenced files exist
+Scenario references: Scenario_3_Communities_Outside_Emergency_Coverage_Data_References.csv,PASS,All referenced files exist
+Scenario references: Scenario_4_Road_Closure_What_If_Data_References.csv,PASS,All referenced files exist
+Scenario references: Scenario_5_New_Emergency_Center_Candidate_Data_References.csv,PASS,All referenced files exist
+GeoPackage opens and exposes expected layers,PASS,12 layers; ogrinfo exit 0
+Overall package validation,PASS,0 failed checks

@@ -1,0 +1,13 @@
+road_class,virtual_assumed_speed_kmh,is_synthetic,generation_method
+Expressway,80,True,Academic routing assumption; not live traffic
+Main,60,True,Academic routing assumption; not live traffic
+Main Road,60,True,Academic routing assumption; not live traffic
+Main (Tunnel),50,True,Academic routing assumption; not live traffic
+Regional,50,True,Academic routing assumption; not live traffic
+Regional Road,50,True,Academic routing assumption; not live traffic
+Internal Main,40,True,Academic routing assumption; not live traffic
+Local,30,True,Academic routing assumption; not live traffic
+Local Road,30,True,Academic routing assumption; not live traffic
+Local_New,30,True,Academic routing assumption; not live traffic
+Internal Road,25,True,Academic routing assumption; not live traffic
+Unknown,25,True,Academic routing assumption; not live traffic

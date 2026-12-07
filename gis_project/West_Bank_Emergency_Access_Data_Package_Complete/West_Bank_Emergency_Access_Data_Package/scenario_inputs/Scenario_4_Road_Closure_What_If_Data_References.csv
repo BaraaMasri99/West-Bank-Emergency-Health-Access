@@ -1,0 +1,5 @@
+relative_path,data_status,scenario_use
+processed/common/West_Bank_Road_Network_OSM_Derived_PRCS.geojson,Real,Baseline road graph
+processed/common/West_Bank_Access_Obstacles_and_Closures_Dated.geojson,Real dated,Known obstacles
+synthetic/Virtual_Road_Closure_What_If_Scenarios.csv,Synthetic,Controlled simulation cases
+synthetic/Virtual_Ambulance_Response_Logs.csv,Synthetic,Optional delay-model experiments
