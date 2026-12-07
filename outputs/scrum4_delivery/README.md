@@ -11,6 +11,8 @@ Generated from the existing QGIS project data on 5 December 2026. Run `build_aud
 - `community_boundary_join_audit.csv`: exact, stable `community_id` to `community_boundary_id` comparison. Of 850 population points and 566 boundaries, 531 point IDs match exactly one boundary, 319 have no exact boundary match, and 61 of the unique matches have differing population values between sources. Keep point and boundary population fields separate until their definitions and coverage are checked. Do not sum unmatched population into boundary coverage by name similarity.
 - `obstacle_provenance_audit.csv`: 1,562 records with raw type/status/date values and source labels: OCHA closures 2025 (1,047), barrier gates 2025 (74), linear closures 2022 (126), and PRCS GIS closure layer (315). These are dated snapshots, not live closure states. Some records are marked dismantled. No obstacle is automatically assigned an edge block.
 - `audit_summary.json`: machine-readable counts and assumptions.
+- `facility_network_snap_audit.csv` and `facility_network_snap_summary.json`: nearest-node audit for Hamza's 802 catalogue facilities. A 500 m screening threshold yields 244 emergency-indicated candidate snaps; seven emergency-indicated facilities are farther than 500 m. This tests coordinate transformation and spatial proximity only. `build_facility_handoff.py` regenerates it.
+- `routing_service_area_contract.md`: proposed input/output contract, units, CRS, errors and fixtures for Hamza/Basel review.
 
 ## Handoff contract
 
