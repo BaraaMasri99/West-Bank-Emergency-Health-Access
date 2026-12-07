@@ -1,0 +1,19 @@
+{
+  "source_facility_candidates": 244,
+  "distinct_source_nodes": 213,
+  "source_connected_components": 5,
+  "all_graph_nodes": 15685,
+  "reachable_node_counts": {
+    "10": 11089,
+    "20": 14317,
+    "30": 14944
+  },
+  "nodes_unreachable_within_30_min": 741,
+  "units": {
+    "time": "minutes",
+    "length": "metres",
+    "network_crs": "EPSG:32636"
+  },
+  "method": "multi-source shortest path over the endpoint graph; synthetic speeds; both directions assumed; no closures",
+  "scope": "graph nodes only, not polygon area or population coverage; candidate facilities are not operationally verified"
+}

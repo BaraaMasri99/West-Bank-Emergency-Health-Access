@@ -16,11 +16,13 @@ Proposed request: `{ "origin": {"longitude": 35.18, "latitude": 32.52}, "destina
 
 Proposed success fields: ordered `segment_fid` and `road_id` legs, total length in metres, total time in minutes, snapped node IDs and distances, facility source and verification status, direction/closure assumption flags, and route geometry with an explicit CRS. Proposed error codes: `INVALID_COORDINATE`, `FACILITY_NOT_FOUND`, `SNAP_TOO_FAR`, `DISCONNECTED`, `SCENARIO_UNVERIFIED`.
 
-The current node-to-node baseline fixture is `route_demo.py 1 2`: segment `1` / `WB_ROAD_000001`, length `591.27 m`, assumed time `1.1825 min`, `direction_assumption=both_unverified`, `closure_policy=not_applied`. A missing node ID such as `999999` returns an error. These values prove the data and units can be read; they do not validate travel in the field.
+The current node-to-node baseline fixture is `route_demo.py 1 2`: segment `1` / `WB_ROAD_000001`, length `591.27 m`, assumed time `1.1825 min`, `direction_assumption=both_unverified`, `closure_policy=not_applied`. A missing node ID such as `999999` returns an error. Two nodes in separate graph components also return `DISCONNECTED` in the proposed external contract. These values prove the data and units can be read; they do not validate travel in the field.
 
 ## Service-area request and response
 
 Proposed request: `{ "facility_ids": ["WB_FAC_00001"], "thresholds_min": [10,20,30], "max_snap_m": 500, "scenario_id": null }`. Return reachable node/edge IDs by threshold, travel-time field, facility IDs, CRS, source/verification metadata, rejected facility snaps, disconnected population nodes and explicit assumptions. Population coverage is withheld while 319 point IDs lack exact boundary matches and 61 matched point/boundary population values disagree.
+
+The current provisional node calculation uses 213 distinct candidate facility nodes and finds 11,089 graph nodes within 10 minutes, 14,317 within 20 minutes and 14,944 within 30 minutes. Another 741 nodes lie beyond 30 minutes or are disconnected. This is a diagnostic of the assumed graph, **not** a population or land-area service-area statistic.
 
 Closure scenario comparisons require a dated, mapped obstacle-to-edge rule and evidence of the obstacle's operating status. The current obstacle snapshots are provenance only. Do not convert every obstacle point into a blocked edge.
 
