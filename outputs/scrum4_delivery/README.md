@@ -22,6 +22,6 @@ For a caller such as Basel's API, a baseline route input is `{start_node: intege
 2. Review prioritized disconnected components and the 28 no-speed segments against authoritative road/access evidence. Record each decision; do not join 406 segments automatically.
 3. Verify obstacle code meanings, observation dates and operational status before translating any obstacle into a blocked road edge.
 4. Resolve population point/boundary coverage and the 61 population differences before reporting population served by area.
-5. **Await Hamza:** verified facility IDs, coordinates, type, emergency capability, source and verification date. Then attach facilities to the reviewed network and validate route/service area examples. No facility coverage conclusion is made here.
+5. Hamza's SCRUM-3 catalogue is now imported on Mohammad's local branch. Its 802 facility IDs match the existing facility master, and coordinates/classes are available. Review the proposed place-ID and frontend contract with Hamza/Basel, then attach suitable facilities to the reviewed network and validate route/service-area examples. The catalogue does not establish live operational availability; no facility coverage conclusion is made here.
 
 PostgreSQL/PostGIS is optional for the current local analysis. The existing GeoPackages and CSVs are sufficient to produce and inspect these working outputs; a shared database can be introduced when the team agrees on a service storage contract.

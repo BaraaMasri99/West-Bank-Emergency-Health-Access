@@ -1,1 +1,86 @@
-{}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://west-bank-emergency-health-access.local/schemas/spatial_layer.schema.json",
+  "title": "SCRUM-3 Spatial Layer Record",
+  "description": "Proposed shared spatial-layer contract pending Mohammad and Basel review.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "layer_id",
+    "layer_name",
+    "source_family",
+    "provider",
+    "coverage",
+    "geometry_type",
+    "geometry_validation_method",
+    "invalid_geometry_count",
+    "feature_count",
+    "attribute_count",
+    "available_attributes",
+    "source_service_crs",
+    "local_file_crs",
+    "access_service_type",
+    "access_service_url",
+    "supported_query_formats",
+    "capabilities",
+    "estimated_source_date",
+    "date_status",
+    "reference_year",
+    "raw_local_file",
+    "metadata_local_file",
+    "project_ready_file",
+    "data_status",
+    "intended_use",
+    "limitations",
+    "verification_status",
+    "is_synthetic"
+  ],
+  "properties": {
+    "layer_id": {"type": "string", "pattern": "^WB_LAYER_[A-Z0-9_]+$"},
+    "layer_name": {"type": "string", "minLength": 1},
+    "source_family": {
+      "type": "string",
+      "enum": ["GeoMOLG", "GeoMOLG/OSM-derived", "OSM-derived"]
+    },
+    "provider": {"type": "string", "minLength": 1},
+    "coverage": {"type": "string", "minLength": 1},
+    "geometry_type": {"type": "string", "minLength": 1},
+    "geometry_validation_method": {
+      "type": "string",
+      "enum": ["QGIS_3.44.15_OGR_ST_IsValid", "not_applicable_no_geometry"]
+    },
+    "invalid_geometry_count": {"type": "integer", "minimum": 0},
+    "feature_count": {"type": "integer", "minimum": 0},
+    "attribute_count": {"type": "integer", "minimum": 0},
+    "available_attributes": {"type": "string", "minLength": 1},
+    "source_service_crs": {"type": "string", "minLength": 1},
+    "local_file_crs": {"type": "string", "minLength": 1},
+    "access_service_type": {"type": "string", "minLength": 1},
+    "access_service_url": {"type": "string", "format": "uri", "pattern": "^https://"},
+    "supported_query_formats": {"type": "string", "minLength": 1},
+    "capabilities": {"type": "string", "minLength": 1},
+    "estimated_source_date": {"type": "string", "format": "date"},
+    "date_status": {
+      "const": "estimated_from_package_prepared_date_not_source_update_date"
+    },
+    "reference_year": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9]{4})$"
+    },
+    "raw_local_file": {"type": "string", "minLength": 1},
+    "metadata_local_file": {"type": "string", "minLength": 1},
+    "project_ready_file": {"type": "string", "minLength": 1},
+    "data_status": {"type": "string", "minLength": 1},
+    "intended_use": {"type": "string", "minLength": 1},
+    "limitations": {"type": "string", "minLength": 1},
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "source_metadata_and_local_file_verified",
+        "source_metadata_verified_empty_download",
+        "local_derived_file_verified_metadata_unavailable"
+      ]
+    },
+    "is_synthetic": {"const": false}
+  }
+}

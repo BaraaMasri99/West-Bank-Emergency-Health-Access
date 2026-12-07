@@ -1,0 +1,29 @@
+{
+  "task": "SCRUM-3",
+  "prepared_date": "2026-12-06",
+  "review_status": "pending_mohammad_and_basel_review",
+  "deliverables": [
+    {
+      "consumer": "Mohammad/frontend",
+      "file": "data/catalogues/frontend_contract_examples.json",
+      "purpose": "Typed examples for facility, place and spatial-layer records"
+    },
+    {
+      "consumer": "Basel/RAG",
+      "file": "data/catalogues/rag_evidence.jsonl",
+      "purpose": "Grounded facility and spatial-layer evidence with provenance and limitations",
+      "records": 813
+    },
+    {
+      "consumer": "Mohammad and Basel/architecture",
+      "file": "docs/scrum-3/architecture_coordination_proposal.md",
+      "purpose": "Proposed IDs, CRS, enums, dates and verification semantics"
+    }
+  ],
+  "record_counts": {
+    "facilities": 802,
+    "locality_centroids": 850,
+    "spatial_layers": 11,
+    "rag_evidence": 813
+  }
+}
