@@ -224,3 +224,7 @@ __marimo__/
 
 # Our data
 Assets/
+*.gpkg-wal
+*.gpkg-shm
+.env.*
+!.env.example
