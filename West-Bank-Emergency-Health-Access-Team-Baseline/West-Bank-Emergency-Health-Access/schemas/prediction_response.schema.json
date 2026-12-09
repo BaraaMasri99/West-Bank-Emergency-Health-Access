@@ -1,1 +1,54 @@
-{}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Health-access prediction response (draft)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "prediction_id",
+    "model_id",
+    "predicted_class",
+    "data_status",
+    "warnings"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "prediction_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "predicted_class": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "Matches the health_access_difficulty target encoding; interpretation must be verified against the model."
+    },
+    "data_status": {
+      "enum": [
+        "real",
+        "synthetic",
+        "mixed"
+      ]
+    },
+    "source_year": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

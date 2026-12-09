@@ -1,1 +1,116 @@
-{}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GIS source metadata contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dataset_id",
+    "title",
+    "relative_path",
+    "data_status",
+    "source_name",
+    "source_urls",
+    "source_date",
+    "source_date_note",
+    "geometry_type",
+    "crs",
+    "units",
+    "limitations",
+    "warning",
+    "rag_eligible",
+    "rag_summary"
+  ],
+  "properties": {
+    "dataset_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "relative_path": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Path relative to the project root; must not escape the project."
+    },
+    "data_status": {
+      "enum": [
+        "real",
+        "metadata",
+        "synthetic"
+      ]
+    },
+    "source_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_urls": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
+    "source_date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_date_note": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Explains a date or why the source date is unknown."
+    },
+    "geometry_type": {
+      "enum": [
+        "Point",
+        "MultiPoint",
+        "LineString",
+        "MultiLineString",
+        "Polygon",
+        "MultiPolygon",
+        "GeometryCollection",
+        "mixed",
+        "none"
+      ]
+    },
+    "crs": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "units": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "warning": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "rag_eligible": {
+      "type": "boolean",
+      "description": "Synthetic datasets must be false."
+    },
+    "rag_summary": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
