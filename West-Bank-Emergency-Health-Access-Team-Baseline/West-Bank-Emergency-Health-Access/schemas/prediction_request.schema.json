@@ -1,1 +1,138 @@
-{}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Health-access prediction request (draft)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "features"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "community_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable community identifier when a request is place-linked."
+    },
+    "features": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "locality_type",
+        "physician_clinic_available",
+        "health_center_available",
+        "hospital_available",
+        "pharmacy_available",
+        "mobile_clinic_available",
+        "closest_health_facility_distance_km",
+        "transport_mode",
+        "estimated_travel_time_minutes",
+        "closure_exposure",
+        "household_size",
+        "elderly_members",
+        "disabled_members",
+        "health_insurance",
+        "income_band"
+      ],
+      "properties": {
+        "locality_type": {
+          "enum": [
+            "urban",
+            "rural",
+            "camp"
+          ]
+        },
+        "physician_clinic_available": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "health_center_available": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "hospital_available": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "pharmacy_available": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "mobile_clinic_available": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "closest_health_facility_distance_km": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Straight-line distance in kilometres unless the caller documents another measure."
+        },
+        "transport_mode": {
+          "enum": [
+            "ambulance",
+            "other",
+            "private_car",
+            "public_transport",
+            "taxi",
+            "walking"
+          ]
+        },
+        "estimated_travel_time_minutes": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Estimated minutes; must not be described as live travel time."
+        },
+        "closure_exposure": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "household_size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "elderly_members": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "disabled_members": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "health_insurance": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "income_band": {
+          "enum": [
+            "high",
+            "low",
+            "middle"
+          ]
+        }
+      }
+    }
+  }
+}

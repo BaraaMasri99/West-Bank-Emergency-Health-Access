@@ -1,0 +1,289 @@
+{
+  "schema_version": "1.0",
+  "datasets": [
+    {
+      "dataset_id": "community_population_2017",
+      "title": "West Bank community points and 2017 population",
+      "relative_path": "data/processed/common/West_Bank_Community_Points_and_Population_2017.geojson",
+      "data_status": "real",
+      "source_name": "PRCS GIS / PCBS",
+      "source_urls": [
+        "https://gis.palestinercs.org/"
+      ],
+      "source_date": "2017",
+      "source_date_note": "Population reference year recorded in the supplied package.",
+      "geometry_type": "Point",
+      "crs": "EPSG:4326",
+      "units": {
+        "coordinates": "decimal degrees",
+        "population_2017": "persons"
+      },
+      "limitations": [
+        "Population values refer to 2017 and are not current headcounts.",
+        "Community identifiers are source-derived; do not infer missing population values."
+      ],
+      "warning": "Historical population only; do not present as a current estimate.",
+      "rag_eligible": true,
+      "rag_summary": "Officially sourced West Bank community points with 2017 population values. Stable join field: community_id."
+    },
+    {
+      "dataset_id": "community_boundaries_2017",
+      "title": "West Bank community census boundaries, 2017",
+      "relative_path": "data/processed/common/West_Bank_Community_Census_Boundaries_2017.geojson",
+      "data_status": "real",
+      "source_name": "GeoMOLG",
+      "source_urls": [
+        "https://orthophotos.geomolg.ps/adaptor/rest/services/Boundaries_03/MapServer/4"
+      ],
+      "source_date": "2017",
+      "source_date_note": "Dataset year is recorded in its supplied source name and package field guide.",
+      "geometry_type": "Polygon",
+      "crs": "EPSG:4326",
+      "units": {
+        "coordinates": "decimal degrees",
+        "source_area_and_length_attributes": "source-native; not normalized"
+      },
+      "limitations": [
+        "The raw source also contains Gaza; this processed file is filtered to the West Bank.",
+        "Source area and length attributes must not be interpreted as metric without checking source metadata."
+      ],
+      "warning": "Use community_boundary_id for joins and verify boundary vintage before current planning.",
+      "rag_eligible": true,
+      "rag_summary": "GeoMOLG census boundary polygons for West Bank communities, filtered from the broader 2017 layer. Stable join field: community_boundary_id."
+    },
+    {
+      "dataset_id": "health_facilities_master",
+      "title": "West Bank health facilities master layer",
+      "relative_path": "data/processed/common/West_Bank_Health_Facilities_Master.geojson",
+      "data_status": "real",
+      "source_name": "PRCS GIS and GeoMOLG / OpenStreetMap-derived records",
+      "source_urls": [
+        "https://gis.palestinercs.org/",
+        "https://orthophotos.geomolg.ps/adaptor/rest/services/Facilities_OMS_02/MapServer/0"
+      ],
+      "source_date": null,
+      "source_date_note": "A per-record source snapshot date is not available for all merged records.",
+      "geometry_type": "Point",
+      "crs": "EPSG:4326",
+      "units": {
+        "coordinates": "decimal degrees"
+      },
+      "limitations": [
+        "The source CRS declaration for the PRCS facility layer was incorrect; the processed copy transforms its UTM Zone 36N coordinates to WGS84.",
+        "Emergency capability is inferred from source names or service types and is not operationally verified.",
+        "Current operating status, opening hours, and capacity are not provided."
+      ],
+      "warning": "Facility locations and capabilities require current PRCS/MoH verification before operational use.",
+      "rag_eligible": true,
+      "rag_summary": "Merged facility point records with stable facility_id, type, service type, source and verification status. Not a live operational registry."
+    },
+    {
+      "dataset_id": "emergency_clinical_routing_candidates",
+      "title": "Emergency and clinical facilities for routing",
+      "relative_path": "data/processed/scenario_1/West_Bank_Emergency_and_Clinical_Facilities_for_Routing.geojson",
+      "data_status": "real",
+      "source_name": "PRCS GIS and GeoMOLG / OpenStreetMap-derived records",
+      "source_urls": [
+        "https://gis.palestinercs.org/",
+        "https://orthophotos.geomolg.ps/adaptor/rest/services/Facilities_OMS_02/MapServer/0"
+      ],
+      "source_date": null,
+      "source_date_note": "Per-record source snapshot dates are not available in the supplied package.",
+      "geometry_type": "Point",
+      "crs": "EPSG:4326",
+      "units": {
+        "coordinates": "decimal degrees"
+      },
+      "limitations": [
+        "Routing candidacy does not establish current emergency capability or facility availability.",
+        "Operational availability and capacity are absent."
+      ],
+      "warning": "Do not use as a dispatch destination without confirming current capability and availability.",
+      "rag_eligible": true,
+      "rag_summary": "Selected clinical and emergency facility points intended as routing candidates, with stable facility identifiers."
+    },
+    {
+      "dataset_id": "road_network_osm_derived",
+      "title": "West Bank road network, OSM-derived through PRCS GIS",
+      "relative_path": "data/processed/common/West_Bank_Road_Network_OSM_Derived_PRCS.geojson",
+      "data_status": "real",
+      "source_name": "PRCS GIS / OpenStreetMap-derived",
+      "source_urls": [
+        "https://gis.palestinercs.org/"
+      ],
+      "source_date": null,
+      "source_date_note": "A direct source snapshot timestamp is not present in the supplied package.",
+      "geometry_type": "LineString",
+      "crs": "EPSG:4326",
+      "units": {
+        "coordinates": "decimal degrees",
+        "distance": "metres after projection to a suitable metric CRS",
+        "travel_time": "minutes only after applying an explicitly identified speed assumption"
+      },
+      "limitations": [
+        "This is not a live traffic feed.",
+        "The layer does not supply verified speeds or all routing restrictions; one-way and disconnected-edge handling must be validated by the routing implementation.",
+        "Do not calculate linear distances directly from longitude/latitude coordinates."
+      ],
+      "warning": "Estimated travel costs must identify their speed assumptions and must not be presented as live travel times.",
+      "rag_eligible": true,
+      "rag_summary": "OSM-derived West Bank road features with stable road_id, class, name and number fields. No live traffic or verified speed feed is included."
+    },
+    {
+      "dataset_id": "dated_access_obstacles",
+      "title": "Dated West Bank access closures and obstacles",
+      "relative_path": "data/processed/common/West_Bank_Access_Obstacles_and_Closures_Dated.geojson",
+      "data_status": "real",
+      "source_name": "OCHA oPt and PRCS GIS",
+      "source_urls": [
+        "https://gis.unocha.org/server/rest/services/Hosted/Closures_Nov_2025__view/FeatureServer/0",
+        "https://gis.unocha.org/server/rest/services/Hosted/BarrierGates2025_view/FeatureServer/0",
+        "https://gis.unocha.org/server/rest/services/Hosted/Closure_linear_2022a/FeatureServer/0",
+        "https://gis.palestinercs.org/"
+      ],
+      "source_date": "2022-2025; source-specific dates vary",
+      "source_date_note": "The package combines dated snapshots; where available, original record date fields are retained.",
+      "geometry_type": "mixed",
+      "crs": "EPSG:4326",
+      "units": {
+        "coordinates": "decimal degrees",
+        "distance": "metres after projection to a suitable metric CRS"
+      },
+      "limitations": [
+        "The layer combines sources and vintages; inspect source_dataset and original date/status attributes per feature.",
+        "The 2025 OCHA snapshot contained malformed raw point geometries; processed points were reconstructed from official x/y attributes.",
+        "Status may have changed since capture."
+      ],
+      "warning": "Historical snapshots only; this layer is not a live closure or checkpoint feed.",
+      "rag_eligible": true,
+      "rag_summary": "Dated OCHA and PRCS access-obstacle records with stable obstacle_id, source_dataset, original attributes and is_live=false."
+    },
+    {
+      "dataset_id": "planning_and_areas_abc",
+      "title": "GeoMOLG planning, land-cover and Areas A/B/C layers",
+      "relative_path": "data/processed/scenario_5/West_Bank_Planning_and_Site_Screening_Layers_GeoMOLG.geojson",
+      "data_status": "real",
+      "source_name": "GeoMOLG",
+      "source_urls": [
+        "https://orthophotos.geomolg.ps/adaptor/rest/services/ABC_Areas_JurisdictionBorders_07/MapServer/0",
+        "https://orthophotos.geomolg.ps/adaptor/rest/services/MiscellaneousLayers_02/MapServer/1",
+        "https://orthophotos.geomolg.ps/adaptor/rest/services/SpatialDevlopmentGuidingPlans_02/MapServer",
+        "https://orthophotos.geomolg.ps/adaptor/rest/services/NaturalReserves_Amendments/MapServer"
+      ],
+      "source_date": null,
+      "source_date_note": "Layer vintages are not consistently supplied; verify each original layer's metadata before current planning.",
+      "geometry_type": "mixed",
+      "crs": "EPSG:4326",
+      "units": {
+        "coordinates": "decimal degrees",
+        "source_area_and_length_attributes": "source-native; not normalized"
+      },
+      "limitations": [
+        "The merged layer includes jurisdiction areas, land cover, spatial-development plans, reserve amendments and proposed public facilities.",
+        "Layer vintages and source attribute units vary; inspect constraint_type and original attributes.",
+        "Proposed and draft planning features are not approved sites or legal determinations."
+      ],
+      "warning": "Planning constraints require current legal and planning-authority review; do not infer permission to build.",
+      "rag_eligible": true,
+      "rag_summary": "GeoMOLG site-screening features, including Areas A/B/C, land cover, planning boundaries and proposed facilities, keyed by planning_feature_id and constraint_type."
+    },
+    {
+      "dataset_id": "pcbs_ahss_2003_metadata",
+      "title": "PCBS Access to Health Services Survey 2003 metadata",
+      "relative_path": "data/raw/pcbs_metadata/PCBS_Access_to_Health_Services_Survey_2003_Metadata.json",
+      "data_status": "metadata",
+      "source_name": "Palestinian Central Bureau of Statistics via IHSN",
+      "source_urls": [
+        "https://catalog.ihsn.org/api/catalog/WBG_2003_AHSS_v01_M"
+      ],
+      "source_date": "2003-11-15 to 2004-01-07; metadata version 2021",
+      "source_date_note": "These dates refer to the survey field period and metadata version, not current conditions.",
+      "geometry_type": "none",
+      "crs": null,
+      "units": {
+        "analysis_unit": "household",
+        "survey_period": "2003-2004"
+      },
+      "limitations": [
+        "The package contains survey metadata, not respondent microdata.",
+        "Survey observations are historical and must not be treated as current access conditions.",
+        "The source metadata describes access restrictions and confidentiality obligations."
+      ],
+      "warning": "Metadata-only evidence; no original PCBS household records are included or authorized by this package.",
+      "rag_eligible": true,
+      "rag_summary": "PCBS/IHSN study description and methodology for the 2003 Access to Health Services Survey. Use only to describe study scope, collection period and documented limitations."
+    },
+    {
+      "dataset_id": "pcbs_ahss_2003_variables",
+      "title": "PCBS Access to Health Services Survey 2003 variable metadata",
+      "relative_path": "data/raw/pcbs_metadata/PCBS_Access_to_Health_Services_Survey_2003_Variables.json",
+      "data_status": "metadata",
+      "source_name": "Palestinian Central Bureau of Statistics via IHSN",
+      "source_urls": [
+        "https://catalog.ihsn.org/api/catalog/WBG_2003_AHSS_v01_M"
+      ],
+      "source_date": "2003-2004; metadata version 2021",
+      "source_date_note": "Survey and metadata vintage; not a current health-access measurement.",
+      "geometry_type": "none",
+      "crs": null,
+      "units": {
+        "variables": "survey variable definitions; unit varies by variable"
+      },
+      "limitations": [
+        "Variable labels do not provide the underlying respondent records.",
+        "Any derived training data must be separately identified and approved."
+      ],
+      "warning": "Use as variable-definition evidence only; it is not a source of current population-level estimates.",
+      "rag_eligible": true,
+      "rag_summary": "PCBS/IHSN variable labels for the 2003 Access to Health Services Survey, suitable for describing the original questionnaire fields only."
+    },
+    {
+      "dataset_id": "synthetic_health_access_training",
+      "title": "Virtual PCBS-compatible health-access classification table",
+      "relative_path": "data/synthetic/Virtual_PCBS_Compatible_Health_Access_Classification_Dataset.csv",
+      "data_status": "synthetic",
+      "source_name": "Generated in the supplied academic data package",
+      "source_urls": [],
+      "source_date": null,
+      "source_date_note": "Generated demonstration data; rows record generation_seed=42.",
+      "geometry_type": "none",
+      "crs": null,
+      "units": {
+        "closest_health_facility_distance_km": "kilometres",
+        "estimated_travel_time_minutes": "minutes",
+        "health_access_difficulty": "binary class (0 or 1)"
+      },
+      "limitations": [
+        "This is synthetic demonstration data, not PCBS observations.",
+        "The package requires approval by the SCRUM-6 owner before using it as model-training data."
+      ],
+      "warning": "Never cite as official evidence or report its outputs as operationally accurate.",
+      "rag_eligible": false,
+      "rag_summary": "Virtual training fallback based on PCBS variable metadata; excluded from evidence search."
+    },
+    {
+      "dataset_id": "synthetic_candidate_zones",
+      "title": "Virtual strategic emergency-center candidate zones",
+      "relative_path": "data/synthetic/Virtual_Strategic_Emergency_Center_Candidate_Zones.csv",
+      "data_status": "synthetic",
+      "source_name": "Generated in the supplied academic data package",
+      "source_urls": [],
+      "source_date": null,
+      "source_date_note": "Generated demonstration output; see generation_method and warning columns.",
+      "geometry_type": "Point",
+      "crs": "EPSG:4326",
+      "units": {
+        "coordinates": "decimal degrees",
+        "population_2017": "persons",
+        "nearest_indicated_emergency_facility_straight_line_km": "kilometres"
+      },
+      "limitations": [
+        "Candidate ranking is a preliminary proxy using population and straight-line distance.",
+        "Final analysis requires network routing, facility verification and legal/planning review."
+      ],
+      "warning": "Synthetic preliminary candidates only; not approved or construction-ready sites.",
+      "rag_eligible": false,
+      "rag_summary": "Virtual candidate ranking output; excluded from evidence search."
+    }
+  ]
+}
