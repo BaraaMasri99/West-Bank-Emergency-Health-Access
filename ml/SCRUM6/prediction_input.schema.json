@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Health access prediction input v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "locality_type",
+    "physician_clinic_available",
+    "health_center_available",
+    "hospital_available",
+    "pharmacy_available",
+    "mobile_clinic_available",
+    "closest_health_facility_distance_km",
+    "transport_mode",
+    "estimated_travel_time_minutes",
+    "closure_exposure",
+    "household_size",
+    "elderly_members",
+    "disabled_members",
+    "health_insurance",
+    "income_band"
+  ],
+  "properties": {
+    "locality_type": {
+      "type": "string",
+      "enum": [
+        "urban",
+        "rural",
+        "camp"
+      ]
+    },
+    "transport_mode": {
+      "type": "string",
+      "enum": [
+        "private_car",
+        "taxi",
+        "public_transport",
+        "walking",
+        "ambulance",
+        "other"
+      ]
+    },
+    "income_band": {
+      "type": "string",
+      "enum": [
+        "low",
+        "middle",
+        "high"
+      ]
+    },
+    "closest_health_facility_distance_km": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Estimated distance in km"
+    },
+    "estimated_travel_time_minutes": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Estimated trip duration in minutes"
+    },
+    "household_size": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Number of household members"
+    },
+    "elderly_members": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of elderly members"
+    },
+    "disabled_members": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of members with disabilities"
+    },
+    "physician_clinic_available": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "health_center_available": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "hospital_available": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "pharmacy_available": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "mobile_clinic_available": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "closure_exposure": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "health_insurance": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ]
+    }
+  },
+  "description": "Synthetic academic prototype. Cross-field counts must not exceed household size; enforced by Python validator. Derived feature computed internally."
+}
