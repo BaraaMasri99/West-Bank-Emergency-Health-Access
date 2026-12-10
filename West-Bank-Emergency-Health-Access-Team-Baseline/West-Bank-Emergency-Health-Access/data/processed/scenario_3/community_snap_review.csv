@@ -1,0 +1,57 @@
+﻿place_id,community_name,governorate,population_2017,longitude,latitude,candidate_node_id,snap_distance_m,nearest_centre_id,estimated_time_min,coverage_band,within_10_min,within_20_min,within_30_min
+WB_PLACE_PRCS_0_0EA3380D26,An Nabi Musa,Jericho,,35.43139544,31.78649086,8575,1320.73,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_0_86AE48BB8B,Al Bqei'ah,Bethlehem,,35.405463,31.719,12218,2772.29,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_151235_056F82280D,Jafa an Nun,Nablus,,35.38939476,32.13710758,6435,2217.81,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_151435_FC5625B897,Ammuriya,Nablus,371,35.21079348,32.0638992,1288,1576.93,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_301520_E38402323A,Jilijliya,Ramallah,632,35.22730951,32.02883261,8095,2178.92,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_301546_5072E405DA,Ar-Rawabi,Ramallah,710,35.18875364,32.01115795,8287,1509.39,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_301580_E07606AC43,Ein Samiya,Ramallah,245,35.341204,31.97763776,8412,1055.17,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_301695_0CF17747EE,Al Mazra'a al Qibliya,Ramallah,5180,35.15917775,31.95418621,8795,1081.36,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_301775_615AA60293,Al Mu'arrajat Centre,Ramallah,830,35.35075454,31.91262787,1167,1330.01,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_352075_E7450F284B,An Nabi Musa Bedouins,Jericho,343,35.41175725,31.7955336,8575,1377.11,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_452660_3ED861123A,Arab ar Rashayida,Bethlehem,1819,35.23433404,31.56834119,14112,2723.26,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_452715_9ECDCF8A36,Ar Rawa'in,Bethlehem,142,35.25627167,31.53945252,14106,2698.99,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_502845_06A220B719,Wadih,Hebron,84,35.00144758,31.50386557,14519,1379.45,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_502870_1A3C475CBB,Wadi 'Ubeid,Hebron,187,35.00638058,31.49061513,14536,1125.05,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_502915_0ADAD56066,Marah al Baqqar,Hebron,299,34.98445604,31.47597782,14436,1483.01,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_503126_1449F5F601,Khashem ad Daraj,Hebron,989,35.24399526,31.42928325,14830,1013.39,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_503270_5C5314BE44,Khirbet Deir Shams,Hebron,80,35.02094142,31.40773471,15018,1246.06,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_503330_2181DDCA87,Khirbet at Tabban,Hebron,57,35.17400668,31.38204678,15026,1969.6,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_503340_F7815A66C1,Khirbet al Majaz,Hebron,116,35.18797703,31.37891434,15303,2394.8,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_503345_AF156CF1FF,Maghayir al Abeed,Hebron,16,35.18438293,31.38696811,15026,2011.53,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_503350_5A43E8D3D2,Khirbet al Fakheit,Hebron,29,35.16623004,31.37710744,15303,2272.48,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_50720_14E9895FD8,Khirbet ar Ras al Ahmar,Tubas,74,35.4582457,32.26556213,5198,1694.09,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999751_5DC990E6E4,Umm Qussa,Hebron,,35.22355601,31.44300709,14666,1256.46,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999752_C81429831F,Hiwara,Hebron,,35.19242206,31.45397978,9683,1222.82,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999753_F018285680,Al Abaidiya,Hebron,,35.22016251,31.44769054,15679,1409.43,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999756_969C0A9D9E,Abu Kbash,Nablus,,35.4405967,32.21199215,5765,1013.47,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999767_7C0775900A,Az Za'ayyem Bedouins,Jerusalem,,35.26867405,31.7958514,11536,1038.78,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999769_86CBA2D5E7,Al Matwi,Salfit,,35.12933854,32.08327798,2403,1747.02,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999809_375C20D784,Umm Al Qaáran,Hebron,,34.99591441,31.3834793,13377,1006.1,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999810_71D5BEB90B,Umm At Tiran,Hebron,0,34.99169984,31.38267606,15138,1008.02,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999837_B8EB8C9734,Al Jiftlik - al Musaffah,Jericho,,35.48341736,32.16077818,6370,1217.46,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999839_AF98FBE27F,Hammamat al Maleh - Al Burj,Tubas,,35.45997235,32.32855584,15399,2005.02,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999852_41B8DDA484,Ras al Tin,Ramallah,,35.3731019,31.98965226,1133,2559.65,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999853_179077A8F9,Umm Daleen,Jericho,,35.49343208,32.08386083,7391,1007.69,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999877_13855A26C6,Wadi as Seeq,Ramallah,830,35.32503533,31.90113845,8465,1611.82,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999892_BBEB4EE56D,Khirbet Samra,Tubas,41,35.49176788,32.29377349,696,1897.62,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999902_CA6D05A6FF,Ein el Qilt,Jericho,,35.37974176,31.83560872,1595,1423.33,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999907_ECB56699BC,Al Mu'arrajat East,Ramallah,,35.40527175,31.91762492,9350,1094.57,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999911_DA67A5D9D8,Lifjim,Nablus,,35.40733948,32.12270899,15527,2084.16,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999912_BB302ACC1E,Umm al 'Obor,Tubas,,35.54770353,32.23470996,12508,2716.71,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999914_BD711BD9BD,Wadi Shobash,Jenin,0,35.39962931,32.40566789,3685,1256.69,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999922_2D8DE0E859,Iraq al Sakhra,Salfit,,35.1364596,32.0756434,7579,1230.45,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999939_89337AA3F2,Zatara al Kurshan,Bethlehem,,35.32669506,31.68492855,12554,1774.42,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999944_36BDE25B31,Rojom Eshayeb,Hebron,,35.2216614,31.40573628,15055,1585.26,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999952_EF8E31A3E2,Al Muntar,Jerusalem,,35.32619226,31.75210379,11835,1115.35,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999956_44705C61C2,Khallet Hajar Tahta,Hebron,,35.16581315,31.45688131,15666,1203.29,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999958_B2E758310B,Al Walayda,Bethlehem,,35.24127374,31.56044177,15275,3310.23,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999985_694E1C0701,Khirbet ar Ratheem,Hebron,16,35.02494432,31.36788829,13397,1867.31,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999986_547E7FE96D,Saadet Tha'lah,Hebron,45,35.19201613,31.42002904,12934,1162.34,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999989_41F00C324D,Isfey al Fauqa,Hebron,73,35.18078175,31.39773805,15026,1150.84,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999992_7A788A694D,Jinba,Hebron,115,35.1402664,31.3645761,12977,1610.6,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999993_9C4F43F0F6,Khallet Athaba',Hebron,,35.15779326,31.39340272,15026,1231.69,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999994_600FD1207E,Mirkez,Hebron,40,35.15024759,31.3638425,15177,2466.5,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999995_788E34B49C,Halaweh,Hebron,70,35.15821278,31.36475354,15303,1962.14,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999996_38EAB768AE,Tuba,Hebron,76,35.17735416,31.40682129,14920,1145.48,,,unassessed_snap_too_far,False,False,False
+WB_PLACE_PRCS_999999_9F25477B14,Isfey al Tihta,Hebron,,35.18661324,31.39935434,15026,1693.43,,,unassessed_snap_too_far,False,False,False

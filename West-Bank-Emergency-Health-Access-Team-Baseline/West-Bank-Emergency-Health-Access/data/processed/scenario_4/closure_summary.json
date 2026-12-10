@@ -1,0 +1,100 @@
+{
+  "metadata": {
+    "analysis_status": "provisional_not_operationally_verified",
+    "network_crs": "EPSG:32636",
+    "output_geometry_crs": "EPSG:4326",
+    "time_unit": "minutes",
+    "distance_unit": "metres",
+    "population_reference_year": 2017,
+    "speed_source": "synthetic road-class assumptions in SCRUM-4 graph",
+    "direction_assumption": "both_unverified",
+    "facility_availability": "unknown",
+    "obstacle_policy": "no historical obstacle automatically blocks a road"
+  },
+  "closure": {
+    "virtual_closure_id": "VCL_0072",
+    "road_id": "WB_ROAD_009671",
+    "segment_fid": 9677,
+    "mapping_distance_m": 0.0,
+    "source_type": "synthetic full_closure",
+    "scenario_status": "hypothetical_not_observed",
+    "source_relative_path": "data/synthetic/Virtual_Road_Closure_What_If_Scenarios.csv"
+  },
+  "baseline": {
+    "communities_total": 850,
+    "known_population_2017_total": 2889714,
+    "unknown_population_2017_communities": 163,
+    "community_snap_threshold_m": 1000.0,
+    "coverage_bands": {
+      "unassessed_snap_too_far": 56,
+      "within_10_min": 505,
+      "within_30_min": 39,
+      "within_20_min": 201,
+      "unreachable": 45,
+      "over_30_min": 4
+    },
+    "within_10_min_communities": 505,
+    "within_10_min_known_population_2017": 2390773,
+    "within_20_min_communities": 706,
+    "within_20_min_known_population_2017": 2795863,
+    "within_30_min_communities": 745,
+    "within_30_min_known_population_2017": 2815186
+  },
+  "after_closure": {
+    "communities_total": 850,
+    "known_population_2017_total": 2889714,
+    "unknown_population_2017_communities": 163,
+    "community_snap_threshold_m": 1000.0,
+    "coverage_bands": {
+      "unassessed_snap_too_far": 56,
+      "within_10_min": 505,
+      "within_30_min": 39,
+      "within_20_min": 201,
+      "unreachable": 45,
+      "over_30_min": 4
+    },
+    "within_10_min_communities": 505,
+    "within_10_min_known_population_2017": 2390773,
+    "within_20_min_communities": 706,
+    "within_20_min_known_population_2017": 2795863,
+    "within_30_min_communities": 745,
+    "within_30_min_known_population_2017": 2815186
+  },
+  "effect": {
+    "communities_with_increased_or_lost_access": 3,
+    "communities_with_finite_detour": 3,
+    "new_unreachable_communities": 0,
+    "lost_coverage_communities": {
+      "10": 0,
+      "20": 0,
+      "30": 0
+    }
+  },
+  "example_route_same_facility": {
+    "place_id": "WB_PLACE_PRCS_351510_FF69A13947",
+    "community_name": "Fasayil",
+    "facility_id": "WB_FAC_00455",
+    "baseline_length_m": 21779.24,
+    "detour_length_m": 21890.76,
+    "delta_length_m": 111.52,
+    "baseline_time_min": 22.3337,
+    "detour_time_min": 22.5567,
+    "delta_time_min": 0.223,
+    "baseline_route_file": "data/processed/scenario_4/baseline_example_route.geojson",
+    "detour_route_file": "data/processed/scenario_4/detour_example_route.geojson"
+  },
+  "service_area_line_feature_counts": {
+    "baseline": {
+      "10": 15141,
+      "20": 18773,
+      "30": 19408
+    },
+    "closure": {
+      "10": 15141,
+      "20": 18773,
+      "30": 19407
+    }
+  },
+  "candidate_full_closures_evaluated": 44,
+  "selection_policy": "Among synthetic full closures with a finite detour, prioritize loss of 30/20/10-minute coverage and affected communities."
+}

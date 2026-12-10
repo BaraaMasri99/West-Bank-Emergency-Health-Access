@@ -1,0 +1,48 @@
+{
+  "stage": "SCRUM-11 input readiness, phases A-D",
+  "analysis_status": "provisional_not_operationally_verified",
+  "network": {
+    "crs": "EPSG:32636",
+    "node_count": 15685,
+    "edge_segments": 19887,
+    "connected_components": 270,
+    "largest_component_nodes": 15008,
+    "direction_assumptions": {
+      "both_unverified": 19887
+    },
+    "max_travel_cost_difference_min": 5e-05,
+    "cost_disagreements_over_0_001_min": 0
+  },
+  "facilities": {
+    "catalogue_facilities": 802,
+    "selection_rule": "emergency_capability_indicated=true and audited nearest-node distance <=500 m",
+    "selected_provisional_centres": 244,
+    "selection_reasons": {
+      "capability_not_indicated": 551,
+      "candidate_needs_review": 244,
+      "snap_too_far": 7
+    },
+    "source_snap_review_status_counts": {
+      "capability_not_indicated": 537,
+      "snap_too_far": 21,
+      "candidate_needs_review": 244
+    },
+    "selected_by_facility_class": {
+      "emergency_center": 12,
+      "clinic": 1,
+      "ambulance_center": 29,
+      "hospital": 202
+    },
+    "selected_by_graph_component": {
+      "1": 240,
+      "10": 1,
+      "129": 1,
+      "75": 1,
+      "68": 1
+    },
+    "selected_with_unknown_operational_availability": 244,
+    "snap_warning": "A nearest graph node does not establish a legal entrance or road access."
+  },
+  "population_join_status": "not_resolved; no population coverage calculated in phases A-D",
+  "closure_status": "not_applied; no obstacle automatically blocks an edge"
+}
