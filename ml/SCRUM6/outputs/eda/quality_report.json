@@ -1,0 +1,19 @@
+{
+  "raw_rows": 3278,
+  "clean_rows": 3262,
+  "rejected_rows": 16,
+  "raw_columns": 20,
+  "raw_missing_cells": 0,
+  "clean_missing_cells": 0,
+  "duplicate_raw_rows": 0,
+  "duplicate_ids": 0,
+  "duplicate_clean_rows": 0,
+  "duplicate_predictor_rows": 0,
+  "invalid_elderly": 14,
+  "invalid_disabled": 2,
+  "constant_columns": [
+    "is_synthetic",
+    "source_basis",
+    "generation_seed"
+  ]
+}

@@ -1,0 +1,14 @@
+,pearson_r
+estimated_travel_time_minutes,0.4248834308556081
+closest_health_facility_distance_km,0.3925015363116707
+closure_exposure,0.3093119168614994
+physician_clinic_available,-0.08767909015523424
+available_facility_types,-0.08537839269717794
+hospital_available,-0.06802273460116982
+disabled_members,0.06320402242159963
+health_center_available,-0.058881322083011244
+health_insurance,-0.05765185137446204
+mobile_clinic_available,0.05434581574366015
+elderly_members,0.02872695633727429
+household_size,-0.019171165466339898
+pharmacy_available,-0.0012576217308870909
