@@ -10,9 +10,9 @@ preprocessing:
   numeric_scaler: RobustScaler
   pipeline_step: svc
 split:
-  manifest: ml/SCRUM6/outputs/split_manifest.csv
+  manifest: config/models/svm_split_manifest.csv
   random_state: 42
-  proportions: [0.70, 0.15, 0.15]
+  proportions: [0.70, 0.30]
 cross_validation:
   splitter: StratifiedKFold
   n_splits: 5

@@ -4,7 +4,9 @@ Run the app with `python -m streamlit run app.py` from the repository root after
 
 ## Ali — SVM tuning
 
-Use `config/models/svm.yaml` as the SVC input to the experiment engine. Build a pipeline with the SCRUM-6 shared preprocessor followed by the estimator step named `svc`. Fit the entire pipeline inside each stratified training fold. Read the frozen split manifest and keep the test split locked. Use the validation split for threshold selection and record the manifest checksum, resolved parameters, seed and library versions with the experiment. The SVM score is the decision margin for target class 1 and the default boundary is zero. Keep probability disabled unless a calibrated score contract is agreed separately.
+Use `config/models/svm.yaml` as the SVC input to the experiment engine. Build a pipeline with the SCRUM-6 shared preprocessor followed by the estimator step named `svc`. Fit the entire pipeline inside each stratified training fold. Use the frozen 70/30 stratified split in `config/models/svm_split_manifest.csv` with seed 42. It records 2,283 training households and 979 final-test households from the SCRUM-6 cleaned synthetic dataset. Keep the final-test rows out of tuning and threshold selection. Select any tuned threshold from out-of-fold scores on the training partition. Record the manifest checksum, resolved parameters, seed and library versions with the experiment. The SVM score is the decision margin for target class 1 and the default boundary is zero. Keep probability disabled unless a calibrated score contract is agreed separately.
+
+The manifest retains the original SCRUM-6 training IDs and combines the former validation and test IDs into the 30% final-test partition. The SCRUM-6 handoff records historical test exposure. Treat the 30% as locked for the new run and report that prior exposure with any final metrics. The manifest SHA-256 with LF line endings is `bafb3c73f4712f78d160fa56765d36dccc301350bcf95328421fd13db057c515`.
 
 ## Barra — manual input
 

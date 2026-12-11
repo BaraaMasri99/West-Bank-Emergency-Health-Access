@@ -1,5 +1,6 @@
 """Regression coverage for the shared app shell and runtime handoff."""
 import copy
+import csv
 import json
 from pathlib import Path
 import sys
@@ -96,7 +97,7 @@ class AppShellTest(unittest.TestCase):
 
     def test_svm_grid_keeps_kernel_parameters_and_split_separate(self):
         config = yaml.safe_load((ROOT / "config/models/svm.yaml").read_text())
-        self.assertEqual(config["split"]["proportions"], [0.7, 0.15, 0.15])
+        self.assertEqual(config["split"]["proportions"], [0.7, 0.3])
         self.assertEqual(config["cross_validation"]["random_state"], 42)
         linear, rbf, poly = config["param_grid"]
         self.assertEqual([grid["svc__kernel"][0] for grid in (linear, rbf, poly)],
@@ -104,3 +105,22 @@ class AppShellTest(unittest.TestCase):
         self.assertNotIn("svc__gamma", linear)
         self.assertNotIn("svc__degree", rbf)
         self.assertIn("svc__degree", poly)
+
+
+    def test_frozen_svm_manifest_preserves_disjoint_stratified_partitions(self):
+        config = yaml.safe_load((ROOT / "config/models/svm.yaml").read_text())
+        manifest = ROOT / config["split"]["manifest"]
+        with manifest.open(newline="", encoding="utf-8") as source:
+            rows = list(csv.DictReader(source))
+        ids = {row["synthetic_household_id"] for row in rows}
+        self.assertEqual(len(rows), len(ids))
+        self.assertEqual({row["split"] for row in rows}, {"train", "test"})
+
+        dataset = ROOT / "data/synthetic/Virtual_PCBS_Compatible_Health_Access_Classification_Dataset.csv"
+        with dataset.open(newline="", encoding="utf-8") as source:
+            targets = {row["synthetic_household_id"]: row["health_access_difficulty"]
+                       for row in csv.DictReader(source)}
+        train = [targets[row["synthetic_household_id"]] for row in rows if row["split"] == "train"]
+        test = [targets[row["synthetic_household_id"]] for row in rows if row["split"] == "test"]
+        self.assertEqual((len(train), len(test)), (2283, 979))
+        self.assertEqual((train.count("1"), test.count("1")), (1114, 477))
