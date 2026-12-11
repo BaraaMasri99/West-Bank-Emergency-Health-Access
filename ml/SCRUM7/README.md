@@ -21,19 +21,39 @@ cross-validation splits, and evaluation metrics.
 The engine uses the frozen training split and shared
 preprocessing pipeline provided by SCRUM-6.
 
-Current training data:
+Current training snapshot:
 - Training records: 2283
 - Features: 16
 - Target: health_access_difficulty
 - Class 0: 1169 records
 - Class 1: 1114 records
 
+The required final data configuration is a stratified
+70/30 train-test split:
+
+- 70% for training, cross-validation, and hyperparameter tuning.
+- 30% reserved exclusively for final model evaluation.
+- Random seed: 42.
+
+The engine supports both split configurations:
+
+- Previous configuration: 70/15/15.
+- Final configuration: 70/30.
+
+The training data loader selects the first split returned
+by the SCRUM-6 loader, regardless of whether it returns
+two or three splits, provided that training is returned first.
+
 Only the frozen training split is accepted by the engine.
 External validation and test data must not be used for
 cross-validation or hyperparameter tuning.
 
-The current synthetic dataset and 70/15/15 split are
-provisional until final approval.
+The current SCRUM-6 snapshot still uses the previous
+70/15/15 configuration.
+
+Final experiments require the updated 70/30 snapshot,
+dataset approval, and confirmation of test-set isolation.
+Any previous exposure to holdout data must be documented.
 
 ## 3. Cross-Validation Configuration
 
@@ -48,6 +68,12 @@ All models must use the following configuration:
 | Scoring metrics | Accuracy and F1 |
 | Tuning method | GridSearchCV |
 | Refit metric | F1 |
+
+The five cross-validation folds are created exclusively
+from the 70% training split.
+
+The remaining 30% must not participate in cross-validation
+or hyperparameter tuning.
 
 Preprocessing is fitted independently within each training
 fold to prevent preprocessing leakage.
@@ -88,7 +114,7 @@ from ml.SCRUM7.cv_engine import (
     save_tuning_result
 )
 
-# Load training data
+# Load the frozen training split
 X_train, y_train = load_training_data()
 
 # Create shared CV folds
@@ -150,6 +176,9 @@ JSON-serializable values for result saving.
 All models must use the shared engine instead of
 implementing separate cross-validation or tuning logic.
 
+All models must use the same frozen training split,
+preprocessing pipeline, CV folds, and scoring metrics.
+
 ## 7. Saved Outputs
 
 The engine saves two files for each tuned model:
@@ -176,6 +205,9 @@ The JSON results include:
 The saved Joblib file contains the complete fitted
 pipeline, including preprocessing and the classifier.
 
+After hyperparameter selection, the best pipeline
+is refitted using the complete training split.
+
 ## 8. Input Validation and Data Leakage Prevention
 
 The engine validates training data and CV folds
@@ -189,6 +221,14 @@ It rejects:
 - Invalid model hyperparameters.
 
 Training errors are propagated instead of being hidden.
+
+The final 30% test set must remain excluded from:
+
+- Preprocessing fitting.
+- Model training.
+- Cross-validation.
+- Hyperparameter tuning.
+- Model selection during tuning.
 
 ## 9. Automated Testing
 
@@ -213,7 +253,11 @@ The test suite contains 12 tests:
 11. Training data isolation
 12. Invalid training data rejection
 
-Current test status: 12/12 passed.
+Previous verified test status: 12/12 passed.
+
+The tests must be rerun after the split compatibility
+update and again after the updated SCRUM-6 70/30
+snapshot becomes available.
 
 ## 10. Preliminary Integration Results
 
@@ -233,6 +277,13 @@ Best parameters in this preliminary experiment:
 - max_depth: 3
 
 These are cross-validation results, not final test results.
+
+These results were obtained using the training split
+from the previous SCRUM-6 snapshot.
+
+If the training records, their order, or preprocessing
+configuration change, the experiments must be rerun.
+
 The complete five-model tuning experiments are handled
 in SCRUM-15.
 
@@ -241,8 +292,31 @@ in SCRUM-15.
 SCRUM-7 is responsible for the shared cross-validation
 and hyperparameter tuning infrastructure.
 
+SCRUM-6 is responsible for creating and validating
+the frozen 70/30 data split.
+
 Final model evaluation, comparison, and deployment
 are handled in subsequent project tasks.
 
-The final test set must remain excluded from model
-selection and hyperparameter tuning.
+The final 30% test set must remain excluded from model
+training and hyperparameter tuning.
+
+## 12. Split Compatibility Update
+
+The engine has been updated to support the transition
+from the previous 70/15/15 split to the required
+70/30 train-test split.
+
+Updated components:
+
+- Training data loader.
+- Training data isolation test.
+- Documentation.
+
+The core cross-validation and tuning implementation
+remains unchanged.
+
+No changes have been made to SCRUM-6 files.
+
+Final integration with the updated 70/30 dataset
+is pending the SCRUM-6 handoff.

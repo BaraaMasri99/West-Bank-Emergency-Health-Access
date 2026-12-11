@@ -311,9 +311,11 @@ class TestCVEngine(unittest.TestCase):
             tune_model(model, grid, X, y, wrong_folds)
 
     def test_training_data_isolation(self):
-        train, _, _ = load_frozen_splits(
+        splits = load_frozen_splits(
             resolve_data_path()
         )
+
+        train = splits[0]
 
         expected_X, expected_y = feature_target(train)
 

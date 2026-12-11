@@ -21,7 +21,8 @@ N_SPLITS = 5
 def load_training_data():
     data_path = resolve_data_path()
 
-    train, _, _ = load_frozen_splits(data_path)
+    splits = load_frozen_splits(data_path)
+    train = splits[0]
 
     X_train, y_train = feature_target(train)
 
