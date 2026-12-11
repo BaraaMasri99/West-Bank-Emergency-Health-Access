@@ -7,9 +7,9 @@
         "-m",
         "emergency_health_access.runtime.mcp_server"
       ],
-      "cwd": "${workspaceFolder}\\West-Bank-Emergency-Health-Access-Team-Baseline\\West-Bank-Emergency-Health-Access",
+      "cwd": "${workspaceFolder}",
       "env": {
-        "PYTHONPATH": "${workspaceFolder}\\West-Bank-Emergency-Health-Access-Team-Baseline\\West-Bank-Emergency-Health-Access\\src"
+        "PYTHONPATH": "${workspaceFolder}\\src"
       }
     }
   }
