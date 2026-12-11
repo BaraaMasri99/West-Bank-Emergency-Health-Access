@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Model evaluation metadata handoff (proposed)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "model_id",
+    "target_name",
+    "class_mapping",
+    "positive_class",
+    "probability_threshold",
+    "feature_names",
+    "evaluation"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_name": {
+      "const": "health_access_difficulty"
+    },
+    "class_mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["0", "1"],
+      "properties": {
+        "0": {
+          "type": "string",
+          "minLength": 1
+        },
+        "1": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "positive_class": {
+      "const": 1
+    },
+    "probability_threshold": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "feature_names": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["input", "transformed", "readable"],
+      "properties": {
+        "input": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "transformed": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "readable": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "data_status",
+        "test_size",
+        "split",
+        "metrics",
+        "confusion_matrix",
+        "roc_curve"
+      ],
+      "properties": {
+        "data_status": {
+          "enum": ["synthetic", "real", "mixed"]
+        },
+        "test_size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "split": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "strategy",
+            "test_fraction",
+            "random_state",
+            "stratified",
+            "locked"
+          ],
+          "properties": {
+            "strategy": {
+              "const": "train_test"
+            },
+            "test_fraction": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "exclusiveMaximum": 1
+            },
+            "random_state": {
+              "type": "integer"
+            },
+            "stratified": {
+              "const": true
+            },
+            "locked": {
+              "const": true
+            }
+          }
+        },
+        "metrics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "accuracy",
+            "precision",
+            "recall",
+            "specificity",
+            "f1",
+            "balanced_accuracy",
+            "roc_auc",
+            "average_precision",
+            "brier_score"
+          ],
+          "properties": {
+            "accuracy": { "$ref": "#/$defs/metric" },
+            "precision": { "$ref": "#/$defs/metric" },
+            "recall": { "$ref": "#/$defs/metric" },
+            "specificity": { "$ref": "#/$defs/metric" },
+            "f1": { "$ref": "#/$defs/metric" },
+            "balanced_accuracy": { "$ref": "#/$defs/metric" },
+            "roc_auc": { "$ref": "#/$defs/metric" },
+            "average_precision": { "$ref": "#/$defs/metric" },
+            "brier_score": { "$ref": "#/$defs/metric" }
+          }
+        },
+        "confusion_matrix": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "labels",
+            "true_negative",
+            "false_positive",
+            "false_negative",
+            "true_positive"
+          ],
+          "properties": {
+            "labels": {
+              "const": [0, 1]
+            },
+            "true_negative": { "$ref": "#/$defs/count" },
+            "false_positive": { "$ref": "#/$defs/count" },
+            "false_negative": { "$ref": "#/$defs/count" },
+            "true_positive": { "$ref": "#/$defs/count" }
+          }
+        },
+        "roc_curve": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "false_positive_rate",
+            "true_positive_rate",
+            "thresholds",
+            "auc"
+          ],
+          "properties": {
+            "false_positive_rate": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/metric" }
+            },
+            "true_positive_rate": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/metric" }
+            },
+            "thresholds": {
+              "type": "array",
+              "items": {
+                "type": ["number", "null"]
+              }
+            },
+            "auc": { "$ref": "#/$defs/metric" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "metric": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

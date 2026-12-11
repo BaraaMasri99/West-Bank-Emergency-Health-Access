@@ -1,0 +1,41 @@
+model: xgboost.XGBClassifier
+objective: binary:logistic
+fixed_parameters:
+  random_state: 42
+  n_jobs: 1
+  tree_method: hist
+  eval_metric: logloss
+search:
+  strategy: randomized
+  iterations: 24
+  random_state: 42
+  cross_validation:
+    splitter: StratifiedKFold
+    folds: 5
+    shuffle: true
+    random_state: 42
+  scoring:
+    primary: roc_auc
+    report_also:
+      - average_precision
+  parameter_distributions:
+    n_estimators: [100, 250, 400]
+    max_depth: [2, 3, 5]
+    learning_rate: [0.03, 0.1, 0.2]
+    subsample: [0.8, 1.0]
+    colsample_bytree: [0.8, 1.0]
+    min_child_weight: [1, 5]
+    reg_lambda: [1.0, 5.0]
+imbalance_options:
+  - name: unweighted
+    scale_pos_weight: 1.0
+  - name: balanced
+    scale_pos_weight: negative_count / positive_count
+    compute_from: current_fit_training_partition_only
+final_evaluation:
+  test_fraction: 0.2
+  stratified: true
+  split_random_state: 42
+  threshold: 0.5
+  threshold_policy: fixed_before_final_test
+  primary_metric: roc_auc
