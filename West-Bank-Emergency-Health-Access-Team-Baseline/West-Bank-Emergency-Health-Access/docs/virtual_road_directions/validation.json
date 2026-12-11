@@ -1,0 +1,18 @@
+{
+  "records": 19903,
+  "baseline": {
+    "both": 19877,
+    "closed": 26
+  },
+  "scenario": {
+    "both": 19008,
+    "forward": 415,
+    "reverse": 454,
+    "closed": 26
+  },
+  "multipart": 10,
+  "unique_ids": 19903,
+  "fallback_speed_rows": 28,
+  "topology_verified": false,
+  "real_directions_verified": false
+}

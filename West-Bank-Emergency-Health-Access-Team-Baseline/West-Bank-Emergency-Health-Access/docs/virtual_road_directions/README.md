@@ -1,0 +1,8 @@
+# Virtual road directions — academic simulation only
+Source: processed/common/West_Bank_Road_Network_OSM_Derived_PRCS.geojson and synthetic/Virtual_Road_Class_Speed_Assumptions.csv in the supplied package. Original IDs, properties and geometries retained; original is_synthetic refers to geometry/source, while direction_is_synthetic explicitly describes the new attributes.
+
+Join CSV on road_id. Baseline direction/cost/reverse_cost assumes two-way roads except 26 proposed-road or fence records excluded as a precaution, not verified closures. Experimental scenario_direction/scenario_cost/scenario_reverse_cost assigns nominal 5% of single-part Local and Local_New roads one-way (2.5% each orientation), using deterministic SHA-256 seed 20261210. These rates are arbitrary stress-test parameters, not observed frequencies. Forward follows coordinate order; reverse opposes it. Costs in seconds = geodesic length in metres * 3.6 / assumed km/h; -1 prohibits traversal. Unmapped classes use assumed 25 km/h. No real direction or live closure is asserted.
+
+Use baseline for initial routing and experimental scenario for sensitivity analysis. In pgRouting, use directed=true; source/target must follow geometry order. Split multipart roads (10 records) and build/validate topology first; recompute costs per resulting edge length, retaining parent road_id and direction only where orientation is preserved. Validate reachability, disconnected components, and routes before use. No topology or operational validation performed. Do not use for real emergency dispatch.
+
+Reproduce: pip install pyproj; python generate.py /path/to/original.zip
