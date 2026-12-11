@@ -1,3 +1,7 @@
+# Current handoff update — 12 December 2026
+
+See [READY_HANDOFF.md](READY_HANDOFF.md) and [acceptance_status.md](acceptance_status.md) for the directed virtual-scenario loader, reproducible direction fields and population geographic crosswalk. The sections below describe the earlier baseline; original audit counts and unresolved source-ID evidence remain relevant. The routing CLI now defaults to the explicitly labelled synthetic scenario; use `--mode baseline` for the original comparison.
+
 # West Bank road network — SCRUM-4 working delivery
 
 The files follow the application layout: QGIS projects in `data/qgis/`, road GeoPackages in `data/processed/road_network/`, generated tables in `data/processed/road_network/review/`, builders in `src/emergency_health_access/network/`, and review notes here. The shared source GeoPackage remains in `data/processed/`. This delivery records unresolved data issues and makes no geometry changes.

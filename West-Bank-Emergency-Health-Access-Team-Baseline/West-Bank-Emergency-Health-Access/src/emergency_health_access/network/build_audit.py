@@ -3,6 +3,7 @@
 Uses the completed single-part roads and GRASS component labels. It does not
 edit geometries or infer legal road access/directions from a basemap.
 """
+import argparse
 import csv
 import json
 import sqlite3
@@ -14,9 +15,19 @@ from shapely import wkb
 from shapely.geometry import Point
 from shapely.strtree import STRtree
 
-APP = Path(__file__).resolve().parents[3]
+try:
+    from .direction_rules import VirtualDirectionRules
+except ImportError:
+    from direction_rules import VirtualDirectionRules
+
+_parser = argparse.ArgumentParser(description=__doc__)
+_parser.add_argument("--project-root", type=Path)
+_parser.add_argument("--output-dir", type=Path, help="Optional separate audit-output directory")
+_args = _parser.parse_args()
+
+APP = _args.project_root or Path(__file__).resolve().parents[3]
 ROOT = APP / 'data' / 'processed' / 'road_network'
-OUT = ROOT / 'review'
+OUT = _args.output_dir or ROOT / 'review'
 
 
 def table(path):
@@ -191,7 +202,8 @@ write_csv('obstacle_provenance_audit.csv', obstacle_audit, list(obstacle_audit[0
 review['obstacles'] = len(obstacles)
 review['obstacles_by_source'] = dict(Counter(x['source_dataset'] for x in obstacle_audit))
 
-# A conservative endpoint graph: no guessed crossings, snaps, or one-way rules.
+# Keep the endpoint topology and attach separately labelled virtual directions.
+direction_rules = VirtualDirectionRules(APP)
 # It is an inspectable baseline rather than a certified emergency routing graph.
 nodes = {}
 graph = nx.Graph()
@@ -212,6 +224,7 @@ for r in roads:
         'travel_time_min': r['travel_time_min'],
         'direction_assumption': 'both_unverified',
     }
+    edge.update(direction_rules.fields(r['road_id'], r['_geom'].coords[0], r['_geom'].coords[-1], r['travel_time_min']))
     edges.append(edge)
     graph.add_edge(*endpoints, weight=float(r['travel_time_min']))
 write_csv('road_graph_edges.csv', edges, list(edges[0]))
@@ -224,6 +237,9 @@ review['baseline_graph'] = {
     'excluded_no_speed_segments': len(roads) - len(edges),
     'direction_assumption': 'both_unverified',
     'junction_rule': 'exact endpoints rounded to 0.01 m only',
+    'virtual_direction_counts': dict(Counter(e['direction_sim'] for e in edges)),
+    'virtual_cost_unit': 'seconds',
+    'virtual_directions_verified': False,
 }
 (OUT / 'audit_summary.json').write_text(json.dumps(review, indent=2, ensure_ascii=False), encoding='utf-8')
 print(json.dumps(review, indent=2))

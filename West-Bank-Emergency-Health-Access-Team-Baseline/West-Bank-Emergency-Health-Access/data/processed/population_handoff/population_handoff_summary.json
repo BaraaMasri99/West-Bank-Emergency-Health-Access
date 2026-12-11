@@ -1,0 +1,42 @@
+{
+  "scope": "Academic operational geography; source ID identity remains separate",
+  "point_count": 850,
+  "boundary_count": 566,
+  "geographic_join_status": {
+    "unique_containment": 850
+  },
+  "source_id_match_status": {
+    "name_location_candidate_not_official_equivalence": 5,
+    "no_exact_source_id": 314,
+    "exact_source_id": 510,
+    "exact_id_spatial_conflict": 21
+  },
+  "population_comparison": {
+    "not_same_id_comparison": 319,
+    "equal": 470,
+    "different_numeric_values": 58,
+    "missing_point_population": 3
+  },
+  "boundaries_missing_population": 13,
+  "points_missing_numeric_population": 163,
+  "boundary_geometries_repaired_in_derived_output": 2,
+  "boundaries_with_multiple_places": 143,
+  "boundaries_without_place_points": 29,
+  "snap_status": {
+    "outside_500m_review": 161,
+    "candidate_within_500m": 689
+  },
+  "source_sha256": {
+    "data\\processed\\West_Bank_Emergency_Access_Real_Data.gpkg": "d733d4e6463cdb8568b7862e0ad48ddf64dffb194bc4eb4f3f26fe2d9ce4bf1c",
+    "data\\catalogues\\locality_centroids.csv": "4752b1f5c7f57ee51cd9c4d3dcf29b19bf74f71041209bf3ae158dd7e15d8855"
+  },
+  "policy": {
+    "point_basis": "Use place_id for search and routing. Keep original point populations; do not mix point totals and polygon totals.",
+    "boundary_basis": "Join crosswalk.boundary_id to boundary_population.boundary_id. Count each boundary once and use its source Population value only.",
+    "coverage": "No areal population allocation from intersection fractions. Representative points are proxies only; mixed point coverage within one boundary is mixed, not fully covered.",
+    "missing_values": "NULL means unknown, never zero. No inferred replacement for missing source populations.",
+    "identity": "Geographic assignment does not assert that a hamlet and its containing census boundary are the same locality.",
+    "source_conflicts": "Exact-ID geographic conflicts and population differences remain visible. No claim of source reconciliation or team approval.",
+    "network": "Nearest-node snaps are screening candidates, not proof of entrance access or network reachability."
+  }
+}
