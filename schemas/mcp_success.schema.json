@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MCP tool success envelope",
+  "description": "Every successful MCP tool result. Errors use mcp_error.schema.json instead and are never returned in this shape.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "trace_id",
+    "data"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "trace_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The MCP request ID, or a UUID when the host supplies none. Matches the trace_id in the server's log lines for the same request."
+    },
+    "data": {
+      "description": "Tool-specific payload. Spatial payloads carry CRS, units, source date, limitations and warnings as defined by spatial_layer.schema.json."
+    }
+  }
+}
