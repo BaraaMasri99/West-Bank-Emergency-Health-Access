@@ -24,9 +24,15 @@ def render(*, selection, registry, predictor, **_):
     selection.select_model(model_id)
     if not registry:
         st.info("No model artifacts are registered.")
+    elif model_id is not None and "artifact_file" not in registry[model_id]:
+        st.info("The selected model has metadata only.")
     elif predictor is None:
         st.info("The prediction runtime is awaiting an integration adapter.")
 
+    selected = registry.get(model_id, {})
+    runnable = predictor is not None and "artifact_file" in selected
+    if runnable:
+        st.caption(f"Model version {selected['model_version']}  |  Trained {selected['trained_at']}")
     request_schema = schema("prediction_request")
     feature_schema = request_schema["properties"]["features"]["properties"]
     previous = (selection.request or {}).get("features", {})
@@ -34,7 +40,7 @@ def render(*, selection, registry, predictor, **_):
         st.subheader("Manual prediction inputs")
         features = {field: feature_input(field, spec, previous.get(field))
                     for field, spec in feature_schema.items()}
-        submitted = st.form_submit_button("Validate inputs" if predictor is None or not model_id
+        submitted = st.form_submit_button("Validate inputs" if not runnable
                                           else "Run prediction")
     if not submitted:
         return
@@ -45,7 +51,7 @@ def render(*, selection, registry, predictor, **_):
     try:
         validate_request(request)
         selection.request = request
-        if predictor is not None and model_id is not None:
+        if runnable:
             selection.response = predict(predictor, registry[model_id], request)
             st.json(selection.response)
         else:

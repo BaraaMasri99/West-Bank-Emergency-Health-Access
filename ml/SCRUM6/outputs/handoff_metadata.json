@@ -1,0 +1,55 @@
+{
+  "source_file": "Virtual_PCBS_Compatible_Health_Access_Classification_Dataset.csv",
+  "source_sha256": "9db9bb332ac78a702b86e3c389eb92d839831b2fdbddadfccadb246fdf68694e",
+  "manifest_sha256": "bafb3c73f4712f78d160fa56765d36dccc301350bcf95328421fd13db057c515",
+  "seed": 42,
+  "features": [
+    "locality_type",
+    "physician_clinic_available",
+    "health_center_available",
+    "hospital_available",
+    "pharmacy_available",
+    "mobile_clinic_available",
+    "closest_health_facility_distance_km",
+    "transport_mode",
+    "estimated_travel_time_minutes",
+    "closure_exposure",
+    "household_size",
+    "elderly_members",
+    "disabled_members",
+    "health_insurance",
+    "income_band",
+    "available_facility_types"
+  ],
+  "target": "health_access_difficulty",
+  "synthetic": true,
+  "counts": {
+    "train": 2283,
+    "test": 979
+  },
+  "quality": {
+    "raw_rows": 3278,
+    "clean_rows": 3262,
+    "rejected_rows": 16,
+    "raw_columns": 20,
+    "raw_missing_cells": 0,
+    "clean_missing_cells": 0,
+    "duplicate_raw_rows": 0,
+    "duplicate_ids": 0,
+    "duplicate_clean_rows": 0,
+    "duplicate_predictor_rows": 0,
+    "invalid_elderly": 14,
+    "invalid_disabled": 2,
+    "constant_columns": [
+      "is_synthetic",
+      "source_basis",
+      "generation_seed"
+    ]
+  },
+  "python_version": "3.13.5",
+  "sklearn_version": "1.10.0",
+  "pandas_version": "3.0.1",
+  "numpy_version": "2.4.2",
+  "review_status": "candidate_pending_review",
+  "historical_test_already_seen": true
+}

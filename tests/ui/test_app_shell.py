@@ -100,11 +100,11 @@ class AppShellTest(unittest.TestCase):
         self.assertEqual(config["split"]["proportions"], [0.7, 0.3])
         self.assertEqual(config["cross_validation"]["random_state"], 42)
         linear, rbf, poly = config["param_grid"]
-        self.assertEqual([grid["svc__kernel"][0] for grid in (linear, rbf, poly)],
+        self.assertEqual([grid["model__kernel"][0] for grid in (linear, rbf, poly)],
                          ["linear", "rbf", "poly"])
-        self.assertNotIn("svc__gamma", linear)
-        self.assertNotIn("svc__degree", rbf)
-        self.assertIn("svc__degree", poly)
+        self.assertNotIn("model__gamma", linear)
+        self.assertNotIn("model__degree", rbf)
+        self.assertIn("model__degree", poly)
 
 
     def test_frozen_svm_manifest_preserves_disjoint_stratified_partitions(self):

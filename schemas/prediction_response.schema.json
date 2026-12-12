@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Health-access prediction response (draft)",
+  "title": "Health-access prediction response v1",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -49,6 +49,34 @@
       "items": {
         "type": "string"
       }
+    },
+    "model_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "score": {
+      "type": "number",
+      "description": "Score for target class 1."
+    },
+    "score_method": {
+      "enum": [
+        "decision_function",
+        "predict_proba"
+      ]
     }
+  },
+  "dependentRequired": {
+    "model_version": [
+      "score",
+      "score_method"
+    ],
+    "score": [
+      "model_version",
+      "score_method"
+    ],
+    "score_method": [
+      "model_version",
+      "score"
+    ]
   }
 }
