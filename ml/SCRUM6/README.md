@@ -32,7 +32,7 @@ West-Bank-Emergency-Health-Access/
 ## Outputs
 `outputs/eda/` contains charts (PNG), descriptive and inferential tables (CSV), quality JSON and excluded records. `outputs/` contains `split_manifest.csv`, `excluded_ids.csv`, `column_audit.csv`, `split_summary.csv`, `transformed_features.csv`, `shared_preprocessor.joblib`, `handoff_metadata.json`.
 
-The CSV is included under `data/synthetic/`. All household records and labels are synthetic; no real-world prediction claim is justified. The original full-data EDA and already-viewed holdout records limit claims of independence. The team uses a stratified 70% training, 15% validation, 15% final test split with seed 42. Keep the final test portion out of tuning.
+The CSV is included under `data/synthetic/`. All household records and labels are synthetic; no real-world prediction claim is justified. The original full-data EDA and already-viewed holdout records limit claims of independence. The team uses a stratified 70% training, 30% test split with seed 42. Select and tune models using cross-validation on training data only; use the test portion for final evaluation.
 
 ## Shared team usage
 From `ml/SCRUM6` (or add it to the Python module path):
@@ -42,9 +42,8 @@ from sklearn.pipeline import Pipeline
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedKFold, cross_val_score
 
-train, validation, test = load_frozen_splits(resolve_data_path())
+train, test = load_frozen_splits(resolve_data_path())
 X_train, y_train = feature_target(train)
-X_val, y_val = feature_target(validation)
 # Illustrative model only; not a prescribed final classifier.
 model = Pipeline([('preprocessing', make_preprocessor()),
                   ('model', LogisticRegression(max_iter=1000))])

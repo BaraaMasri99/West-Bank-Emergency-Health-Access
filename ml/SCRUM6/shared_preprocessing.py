@@ -70,12 +70,11 @@ def make_preprocessor():
     ], remainder='drop')
 
 def freeze_split(clean):
-    # Preserve original CSV order to reproduce previous split.
-    train, holdout = train_test_split(clean, test_size=.30, stratify=clean[TARGET], random_state=SEED)
-    val, test = train_test_split(holdout, test_size=.50, stratify=holdout[TARGET], random_state=SEED)
-    manifest = pd.concat([part[[ID]].assign(split=name) for name,part in [('train',train),('validation',val),('test',test)]],ignore_index=True)
+    # Preserve original CSV order for a reproducible 70/30 split.
+    train, test = train_test_split(clean, test_size=.30, stratify=clean[TARGET], random_state=SEED)
+    manifest = pd.concat([part[[ID]].assign(split=name) for name,part in [('train',train),('test',test)]],ignore_index=True)
     assert len(manifest)==len(clean) and manifest[ID].is_unique
-    return train, val, test, manifest
+    return train, test, manifest
 
 def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -84,7 +83,7 @@ def sha256(path):
 CSV_NAME = 'Virtual_PCBS_Compatible_Health_Access_Classification_Dataset.csv'
 FOUNDATIONS_DIR = Path(__file__).resolve().parent
 EXPECTED_COUNTS = {'raw': 3278, 'clean': 3262, 'excluded': 16,
-                   'train': 2283, 'validation': 489, 'test': 490}
+                   'train': 2283, 'test': 979}
 
 
 def resolve_data_path(path=None):
@@ -146,10 +145,10 @@ def load_frozen_splits(data_path, output_dir=None):
     indexed = clean.set_index(ID, drop=False)
     if not manifest[ID].is_unique or set(manifest[ID]) != set(indexed.index):
         raise ValueError('Manifest must cover every cleaned ID exactly once.')
-    if set(manifest['split']) != {'train','validation','test'}:
+    if set(manifest['split']) != {'train','test'}:
         raise ValueError('Unknown or missing split.')
     parts = tuple(indexed.loc[manifest.loc[manifest['split'].eq(name), ID]].reset_index(drop=True)
-                  for name in ('train','validation','test'))
-    if tuple(map(len, parts)) != tuple(EXPECTED_COUNTS[k] for k in ('train','validation','test')):
+                  for name in ('train','test'))
+    if tuple(map(len, parts)) != tuple(EXPECTED_COUNTS[k] for k in ('train','test')):
         raise ValueError('Unexpected split sizes.')
     return parts
