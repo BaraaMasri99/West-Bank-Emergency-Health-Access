@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Model evaluation metadata handoff (proposed)",
+  "title": "Locked final-test evaluation report v1",
+  "description": "Per-model final-test evaluation produced once on the locked 30% test partition. Field names for model ID, class mapping, score method, threshold and data status match the shared model registry entry.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -9,8 +10,11 @@
     "target_name",
     "class_mapping",
     "positive_class",
-    "probability_threshold",
+    "score_method",
+    "threshold",
     "feature_names",
+    "data_status",
+    "split",
     "evaluation"
   ],
   "properties": {
@@ -29,49 +33,57 @@
       "additionalProperties": false,
       "required": ["0", "1"],
       "properties": {
-        "0": {
-          "type": "string",
-          "minLength": 1
-        },
-        "1": {
-          "type": "string",
-          "minLength": 1
-        }
+        "0": { "type": "string", "minLength": 1 },
+        "1": { "type": "string", "minLength": 1 }
       }
     },
     "positive_class": {
       "const": 1
     },
-    "probability_threshold": {
-      "type": "number",
-      "minimum": 0,
-      "maximum": 1
+    "score_method": {
+      "enum": ["predict_proba", "decision_function"]
+    },
+    "threshold": {
+      "type": "number"
     },
     "feature_names": {
       "type": "object",
       "additionalProperties": false,
       "required": ["input", "transformed", "readable"],
       "properties": {
-        "input": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
+        "input": { "$ref": "#/$defs/names" },
+        "transformed": { "$ref": "#/$defs/names" },
+        "readable": { "$ref": "#/$defs/names" }
+      }
+    },
+    "data_status": {
+      "enum": ["synthetic", "real", "mixed"]
+    },
+    "split": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "strategy",
+        "proportions",
+        "random_state",
+        "stratified",
+        "locked",
+        "manifest_sha256",
+        "historical_test_already_seen"
+      ],
+      "properties": {
+        "strategy": { "const": "train_test" },
+        "proportions": { "const": [0.7, 0.3] },
+        "random_state": { "const": 42 },
+        "stratified": { "const": true },
+        "locked": { "const": true },
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
         },
-        "transformed": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
-        },
-        "readable": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
+        "historical_test_already_seen": {
+          "type": "boolean",
+          "description": "Copied from the SCRUM-6 handoff metadata; true means the test rows were viewed during EDA and must be disclosed with the metrics."
         }
       }
     },
@@ -79,51 +91,15 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "data_status",
+        "stage",
         "test_size",
-        "split",
         "metrics",
         "confusion_matrix",
         "roc_curve"
       ],
       "properties": {
-        "data_status": {
-          "enum": ["synthetic", "real", "mixed"]
-        },
-        "test_size": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "split": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "strategy",
-            "test_fraction",
-            "random_state",
-            "stratified",
-            "locked"
-          ],
-          "properties": {
-            "strategy": {
-              "const": "train_test"
-            },
-            "test_fraction": {
-              "type": "number",
-              "exclusiveMinimum": 0,
-              "exclusiveMaximum": 1
-            },
-            "random_state": {
-              "type": "integer"
-            },
-            "stratified": {
-              "const": true
-            },
-            "locked": {
-              "const": true
-            }
-          }
-        },
+        "stage": { "const": "final_test" },
+        "test_size": { "type": "integer", "minimum": 1 },
         "metrics": {
           "type": "object",
           "additionalProperties": false,
@@ -135,8 +111,7 @@
             "f1",
             "balanced_accuracy",
             "roc_auc",
-            "average_precision",
-            "brier_score"
+            "average_precision"
           ],
           "properties": {
             "accuracy": { "$ref": "#/$defs/metric" },
@@ -161,9 +136,7 @@
             "true_positive"
           ],
           "properties": {
-            "labels": {
-              "const": [0, 1]
-            },
+            "labels": { "const": [0, 1] },
             "true_negative": { "$ref": "#/$defs/count" },
             "false_positive": { "$ref": "#/$defs/count" },
             "false_negative": { "$ref": "#/$defs/count" },
@@ -190,9 +163,7 @@
             },
             "thresholds": {
               "type": "array",
-              "items": {
-                "type": ["number", "null"]
-              }
+              "items": { "type": ["number", "null"] }
             },
             "auc": { "$ref": "#/$defs/metric" }
           }
@@ -200,6 +171,32 @@
       }
     }
   },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "score_method": { "const": "predict_proba" } }
+      },
+      "then": {
+        "properties": {
+          "threshold": { "minimum": 0, "maximum": 1 },
+          "evaluation": {
+            "properties": {
+              "metrics": { "required": ["brier_score"] }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "evaluation": {
+            "properties": {
+              "metrics": { "not": { "required": ["brier_score"] } }
+            }
+          }
+        }
+      }
+    }
+  ],
   "$defs": {
     "metric": {
       "type": "number",
@@ -209,6 +206,11 @@
     "count": {
       "type": "integer",
       "minimum": 0
+    },
+    "names": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
     }
   }
 }
