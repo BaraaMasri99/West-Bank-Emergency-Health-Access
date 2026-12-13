@@ -35,6 +35,13 @@
     "connected_components": 270,
     "excluded_no_speed_segments": 28,
     "direction_assumption": "both_unverified",
-    "junction_rule": "exact endpoints rounded to 0.01 m only"
+    "junction_rule": "exact endpoints rounded to 0.01 m only",
+    "virtual_direction_counts": {
+      "both": 19018,
+      "forward": 415,
+      "reverse": 454
+    },
+    "virtual_cost_unit": "seconds",
+    "virtual_directions_verified": false
   }
 }

@@ -13,8 +13,6 @@ from mcp.server.mcpserver import Context
 from emergency_health_access.network.scrum11_engine import METADATA, ScenarioEngine
 
 
-SCENARIO_ID = "VCL_0072"
-
 
 def register_scrum11_tools(
     server: MCPServer,
@@ -33,13 +31,16 @@ def register_scrum11_tools(
     def closure_summary() -> dict[str, Any]:
         return json.loads((project_root / "data/processed/scenario_4/closure_summary.json").read_text(encoding="utf-8"))
 
+    def selected_id():
+        return closure_summary()["closure"]["virtual_closure_id"]
+
     def scenario_graph(scenario_id: str, request_id: str):
         gis = engine()
         if scenario_id == "baseline":
             return gis.graph
-        if scenario_id == SCENARIO_ID:
+        if scenario_id == selected_id():
             return gis.closed_graph(int(closure_summary()["closure"]["segment_fid"]))
-        fail("INVALID_SCENARIO", f"Use baseline or {SCENARIO_ID}.", request_id)
+        fail("INVALID_SCENARIO", f"Use baseline or {selected_id()}.", request_id)
 
     def snap(longitude: float, latitude: float, request_id: str):
         try:
@@ -75,8 +76,8 @@ def register_scrum11_tools(
     def calculate_alternative_route(longitude: float, latitude: float, facility_id: str, scenario_id: str, ctx: Context) -> dict[str, Any]:
         """Route with one hypothetical synthetic road segment removed."""
         rid = trace_id(ctx)
-        if scenario_id != SCENARIO_ID:
-            fail("INVALID_SCENARIO", f"Only {SCENARIO_ID} is available.", rid)
+        if scenario_id != selected_id():
+            fail("INVALID_SCENARIO", f"Only {selected_id()} is available.", rid)
         return success(rid, route(longitude, latitude, facility_id, scenario_id, rid))
 
     @server.tool()

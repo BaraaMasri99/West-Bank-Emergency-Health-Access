@@ -73,7 +73,7 @@ def inspect_graph() -> tuple[nx.MultiGraph, dict[str, object]]:
         cost_difference_max_min = max(cost_difference_max_min, difference)
         if difference > 0.001:
             inconsistent_cost_segments += 1
-        direction = row["direction_assumption"]
+        direction = row["direction_sim"]
         directions[direction] += 1
         graph.add_edge(
             start,
@@ -186,7 +186,27 @@ def prepare_facilities(graph: nx.MultiGraph, component_by_node: dict[int, int]) 
     return selected, audit, summary
 
 
+def verified_centres(rows):
+    from datetime import date
+
+    accepted = []
+    for row in rows:
+        if (row["operational_availability"] != "operational"
+                or row["emergency_capability_verification"] != "verified"):
+            continue
+        date.fromisoformat(row["source_date"])
+        if row["source_dataset"].strip().lower() in {"", "unknown"}:
+            raise ValueError("Missing verification source")
+        accepted.append(row)
+    return accepted
+
+
 def main() -> None:
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--verified-only", action="store_true")
+    args = parser.parse_args()
     graph, network = inspect_graph()
     expected = json.loads((REVIEW / "audit_summary.json").read_text(encoding="utf-8"))["baseline_graph"]
     for field in ("node_count", "edge_segments", "connected_components"):
@@ -194,6 +214,14 @@ def main() -> None:
             raise ValueError(f"Graph audit mismatch for {field}: {network[field]} != {expected[field]}")
     component_by_node = network.pop("component_by_node")
     selected, audit, facilities = prepare_facilities(graph, component_by_node)
+    verified = verified_centres(selected)
+    facilities["verified_count"] = len(verified)
+    facilities["centre_mode"] = "verified_only" if args.verified_only else "provisional"
+    if args.verified_only:
+        if not verified:
+            raise ValueError("No dated, verified operational centres. Previous outputs unchanged.")
+        selected = verified
+    facilities["active_count"] = len(selected)
     OUTPUT.mkdir(parents=True, exist_ok=True)
     write_csv(OUTPUT / "facility_selection_audit.csv", audit)
     write_csv(OUTPUT / "provisional_centres.csv", selected)
@@ -202,7 +230,7 @@ def main() -> None:
         "analysis_status": "provisional_not_operationally_verified",
         "network": network,
         "facilities": facilities,
-        "population_join_status": "not_resolved; no population coverage calculated in phases A-D",
+        "population_join_status": "SCRUM-4 geographic crosswalk, official ID differences retained",
         "closure_status": "not_applied; no obstacle automatically blocks an edge",
     }
     (OUTPUT / "input_readiness.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

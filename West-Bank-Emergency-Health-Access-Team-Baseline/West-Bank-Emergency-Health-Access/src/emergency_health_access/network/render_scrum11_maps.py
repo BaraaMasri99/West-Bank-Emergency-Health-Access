@@ -59,11 +59,13 @@ def coverage():
     ax.scatter([p["geometry"]["coordinates"][0] for p in centres], [p["geometry"]["coordinates"][1] for p in centres], marker="+", s=14, color="#172b4d", linewidths=0.65, zorder=4, label=f"Provisional centres ({len(centres)})")
     ax.set_title("Estimated emergency access — baseline\nReachable road portions within 10 / 20 / 30 minutes", fontweight="bold")
     ax.legend(loc="lower left", bbox_to_anchor=(1.01, 0.02), fontsize=8, framealpha=0.95)
-    ax.text(0.01, 0.01, "Provisional: unverified centre availability, speed and road direction.\n56 distant community snaps are unassessed; 45 are network-unreachable.", transform=ax.transAxes, fontsize=8, bbox={"facecolor":"white", "alpha":0.95, "edgecolor":"#cccccc"})
+    ax.text(0.01, 0.01, "Provisional: unverified centre availability, speed and road direction.\nGrey points exceed 500 m. Red points have no route.", transform=ax.transAxes, fontsize=8, bbox={"facecolor":"white", "alpha":0.95, "edgecolor":"#cccccc"})
     save(ax, fig, "01_estimated_coverage.png")
 
 
 def closure():
+    summary = load("data/processed/scenario_4/closure_summary.json")
+    sample = summary["example_route_same_facility"]
     fig, ax = plt.subplots(figsize=(11, 8))
     baseline = "data/processed/scenario_4/baseline_example_route.geojson"
     detour = "data/processed/scenario_4/detour_example_route.geojson"
@@ -94,8 +96,8 @@ def closure():
     inset.set_title("Closed segment detail", fontsize=9)
     from matplotlib.lines import Line2D
     ax.legend(handles=[Line2D([0],[0],color="#12708a",lw=3,label="Baseline route"), Line2D([0],[0],color="#a7337f",lw=2,label="Hypothetical detour"), Line2D([0],[0],color="#d83939",lw=3,label="Hypothetical closed segment")], loc="upper right")
-    ax.set_title("Hypothetical closure VCL_0072 — route to the same provisional centre\nFasayil: +111.52 m, +0.223 min; 3 communities have longer access", fontweight="bold")
-    ax.text(0.01, 0.01, "Synthetic closure; not an observed current blockage.\nNo community crossed the 10/20/30-minute coverage thresholds.", transform=ax.transAxes, fontsize=9, bbox={"facecolor":"white", "alpha":0.9, "edgecolor":"#cccccc"})
+    ax.set_title(f"Hypothetical closure {summary['closure']['virtual_closure_id']} — route to the same provisional centre\n{sample['community_name']}  {sample['delta_length_m']:+.2f} m, {sample['delta_time_min']:+.3f} min", fontweight="bold")
+    ax.text(0.01, 0.01, "Synthetic closure; not an observed current blockage.\nTravel times exclude access to the road node.", transform=ax.transAxes, fontsize=9, bbox={"facecolor":"white", "alpha":0.9, "edgecolor":"#cccccc"})
     save(ax, fig, "02_hypothetical_closure_detour.png")
 
 
@@ -106,15 +108,15 @@ def comparison():
     before = [summary["baseline"][f"within_{x}_min_communities"] for x in thresholds]
     after = [summary["after_closure"][f"within_{x}_min_communities"] for x in thresholds]
     bars1 = ax.bar([x-1.6 for x in thresholds], before, width=3.2, color="#12627a", label="Baseline")
-    bars2 = ax.bar([x+1.6 for x in thresholds], after, width=3.2, color="#b14386", label="Closure VCL_0072")
+    bars2 = ax.bar([x+1.6 for x in thresholds], after, width=3.2, color="#b14386", label=summary["closure"]["virtual_closure_id"])
     ax.bar_label(bars1, padding=3)
     ax.bar_label(bars2, padding=3)
     ax.set_xticks(thresholds, [f"Within {x} min" for x in thresholds])
     ax.set_ylim(0, 850)
     ax.set_ylabel("Communities reached")
-    ax.set_title("Coverage comparison — no threshold change\n3 communities have longer travel time", fontweight="bold")
+    ax.set_title("Coverage before and after closure\nCommunity counts by access time", fontweight="bold")
     ax.legend()
-    fig.text(0.01, 0.01, "Estimated times; synthetic closure. 56 unassessed snaps are separate from 45 unreachable communities.", fontsize=8)
+    fig.text(0.01, 0.01, "Estimated times; synthetic closure. Points beyond 500 m excluded.", fontsize=8)
     fig.savefig(OUT / "03_coverage_before_after.png", dpi=220, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 

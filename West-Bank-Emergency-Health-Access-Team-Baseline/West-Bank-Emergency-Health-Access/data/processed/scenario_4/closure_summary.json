@@ -5,16 +5,24 @@
     "output_geometry_crs": "EPSG:4326",
     "time_unit": "minutes",
     "distance_unit": "metres",
+    "review_date": "2026-12-13",
+    "source_dates": {
+      "facilities": "unknown",
+      "roads": "unknown",
+      "population": "2017"
+    },
+    "population_method": "Unique linked boundaries with at least one qualifying point, proxy only",
+    "access_direction": "origin_to_centre",
     "population_reference_year": 2017,
     "speed_source": "synthetic road-class assumptions in SCRUM-4 graph",
-    "direction_assumption": "both_unverified",
+    "direction_assumption": "virtual_scenario",
     "facility_availability": "unknown",
     "obstacle_policy": "no historical obstacle automatically blocks a road"
   },
   "closure": {
-    "virtual_closure_id": "VCL_0072",
-    "road_id": "WB_ROAD_009671",
-    "segment_fid": 9677,
+    "virtual_closure_id": "VCL_0018",
+    "road_id": "WB_ROAD_007609",
+    "segment_fid": 7615,
     "mapping_distance_m": 0.0,
     "source_type": "synthetic full_closure",
     "scenario_status": "hypothetical_not_observed",
@@ -22,77 +30,81 @@
   },
   "baseline": {
     "communities_total": 850,
-    "known_population_2017_total": 2889714,
+    "known_population_2017_total": 2861049,
+    "linked_boundaries": 537,
+    "missing_population_linked_boundaries": 2,
     "unknown_population_2017_communities": 163,
-    "community_snap_threshold_m": 1000.0,
+    "community_snap_threshold_m": 500.0,
     "coverage_bands": {
-      "unassessed_snap_too_far": 56,
-      "within_10_min": 505,
-      "within_30_min": 39,
-      "within_20_min": 201,
-      "unreachable": 45,
-      "over_30_min": 4
+      "unassessed_snap_too_far": 161,
+      "within_10_min": 455,
+      "within_30_min": 27,
+      "within_20_min": 158,
+      "unreachable": 46,
+      "over_30_min": 3
     },
-    "within_10_min_communities": 505,
-    "within_10_min_known_population_2017": 2390773,
-    "within_20_min_communities": 706,
-    "within_20_min_known_population_2017": 2795863,
-    "within_30_min_communities": 745,
-    "within_30_min_known_population_2017": 2815186
+    "within_10_min_communities": 455,
+    "within_10_min_known_population_2017": 2390932,
+    "within_20_min_communities": 613,
+    "within_20_min_known_population_2017": 2753770,
+    "within_30_min_communities": 640,
+    "within_30_min_known_population_2017": 2774580
   },
   "after_closure": {
     "communities_total": 850,
-    "known_population_2017_total": 2889714,
+    "known_population_2017_total": 2861049,
+    "linked_boundaries": 537,
+    "missing_population_linked_boundaries": 2,
     "unknown_population_2017_communities": 163,
-    "community_snap_threshold_m": 1000.0,
+    "community_snap_threshold_m": 500.0,
     "coverage_bands": {
-      "unassessed_snap_too_far": 56,
-      "within_10_min": 505,
-      "within_30_min": 39,
-      "within_20_min": 201,
-      "unreachable": 45,
-      "over_30_min": 4
+      "unassessed_snap_too_far": 161,
+      "within_10_min": 454,
+      "within_30_min": 27,
+      "within_20_min": 159,
+      "unreachable": 46,
+      "over_30_min": 3
     },
-    "within_10_min_communities": 505,
-    "within_10_min_known_population_2017": 2390773,
-    "within_20_min_communities": 706,
-    "within_20_min_known_population_2017": 2795863,
-    "within_30_min_communities": 745,
-    "within_30_min_known_population_2017": 2815186
+    "within_10_min_communities": 454,
+    "within_10_min_known_population_2017": 2387308,
+    "within_20_min_communities": 613,
+    "within_20_min_known_population_2017": 2753770,
+    "within_30_min_communities": 640,
+    "within_30_min_known_population_2017": 2774580
   },
   "effect": {
     "communities_with_increased_or_lost_access": 3,
     "communities_with_finite_detour": 3,
     "new_unreachable_communities": 0,
     "lost_coverage_communities": {
-      "10": 0,
+      "10": 1,
       "20": 0,
       "30": 0
     }
   },
   "example_route_same_facility": {
-    "place_id": "WB_PLACE_PRCS_351510_FF69A13947",
-    "community_name": "Fasayil",
-    "facility_id": "WB_FAC_00455",
-    "baseline_length_m": 21779.24,
-    "detour_length_m": 21890.76,
-    "delta_length_m": 111.52,
-    "baseline_time_min": 22.3337,
-    "detour_time_min": 22.5567,
-    "delta_time_min": 0.223,
+    "place_id": "WB_PLACE_PRCS_151160_654B5C20DB",
+    "community_name": "Urif",
+    "facility_id": "WB_FAC_00430",
+    "baseline_length_m": 5109.92,
+    "detour_length_m": 5309.55,
+    "delta_length_m": 199.63,
+    "baseline_time_min": 9.4337,
+    "detour_time_min": 10.1075,
+    "delta_time_min": 0.6738,
     "baseline_route_file": "data/processed/scenario_4/baseline_example_route.geojson",
     "detour_route_file": "data/processed/scenario_4/detour_example_route.geojson"
   },
   "service_area_line_feature_counts": {
     "baseline": {
-      "10": 15141,
-      "20": 18773,
-      "30": 19408
+      "10": 14550,
+      "20": 18495,
+      "30": 19152
     },
     "closure": {
-      "10": 15141,
-      "20": 18773,
-      "30": 19407
+      "10": 14547,
+      "20": 18494,
+      "30": 19151
     }
   },
   "candidate_full_closures_evaluated": 44,

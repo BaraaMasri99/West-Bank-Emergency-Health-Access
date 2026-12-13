@@ -1,85 +1,28 @@
-# SCRUM-11 input preparation (phases A-D)
+# SCRUM-11 handoff for Basel and Hamza
 
-## Status and scope
+Reviewed 2026-12-13 against SCRUM-4 commit 095eaa3 and the SCRUM-3 facility catalogue. Review dates do not establish source observation dates.
 
-This is a reproducible **provisional** input set for coverage and closure simulation.
-It is not an operational emergency-access assessment. Phases A-D do not calculate
-service areas, population coverage, or the effect of a road closure.
+## Data and assumptions
 
-## Runtime
+- PRCS GIS facilities and OSM-derived PRCS roads have unknown observation dates. The 802-facility inventory yields 244 candidates with indicated emergency capability within 500 m. Zero have confirmed operational availability. An official source alone cannot establish this.
+- Hamza should supply dated evidence for each eligible facility ID. The preparation script accepts --verified-only when the snap audit records operational_availability=operational and the inventory has emergency_capability_verification=verified, an ISO source_date and a named source_dataset. With no eligible records it stops before writing. Run the remaining build steps only on success. Restart MCP after regeneration.
+- SCRUM-4 supplies 19,887 physical segments across 270 weak components. The baseline uses synthetic directions and class speeds. Negative traversal costs exclude that direction. Seconds become minutes once. Dijkstra runs on the reversed graph from centres to estimate travel **toward** centres. Partial road lines extend from reachable exits only along legal incoming arcs. The 28 excluded segments remain outside the graph.
+- Community and origin snaps beyond 500 m are excluded. Snap travel is omitted. The 161 unassessed places are separate from 46 unreachable and three over 30 minutes. Unreachable places have no network-nearest centre or time. Rank by known 2017 point population descending, unknown last, then place_id.
+- PCBS point values are for individual rankings. GeoMOLG 2017 boundary totals use the SCRUM-4 geographic crosswalk. Of 566 polygons, 537 have linked points and two of those lack population. Count each polygon once if any linked point qualifies. This proxy cannot establish access for every resident. Keep missing values null and preserve source ID conflicts.
+- Virtual_Road_Closure_What_If_Scenarios.csv contains simulated events with no observation date. Among matched full closures with finite detours, the build prioritizes losses at 30, 20, then 10 minutes. Historical OCHA records do not establish current closures.
 
-Use Python 3.12 from the local ignored `.venv` and install `requirements.txt`.
-The root `.vscode/mcp.json` points to this interpreter when the repository root
-is opened as the VS Code workspace. Basel's imported MCP server exposes source
-metadata only at this preparation stage. The subsequent provisional coverage and closure implementation, results, and limitations are documented in [README.md](README.md).
+## MCP fixtures
 
-To regenerate the phase C-D files from the application directory:
+Pass longitude then latitude in EPSG:4326. Network calculations use EPSG:32636, metres and minutes. Output GeoJSON uses EPSG:4326. Restart the server after changing inputs. The current closure ID comes from closure_summary.json.
 
-```powershell
-& '.\.venv\Scripts\python.exe' 'src\emergency_health_access\network\prepare_scrum11_inputs.py'
-```
+| Tool | Example arguments | Expected result |
+|---|---|---|
+| calculate_emergency_route | longitude=35.22524267, latitude=32.15811384, facility_id=WB_FAC_00430 | 9.4337 min |
+| calculate_alternative_route | same plus scenario_id=VCL_0018 | 10.1075 min without segment 7615 |
+| nearest_network_distance | same coordinates, scenario_id=baseline | nearest by metres, independent of speed |
+| get_service_area | threshold_min=10, scenario_id=baseline | 455 communities and relative LineString layer path |
+| simulate_road_closure | scenario_id=VCL_0018 | closed segment and same-centre comparison |
+| compare_coverage | scenario_id=VCL_0018 | one loss at 10 minutes |
+| get_uncovered_communities | limit=5 | first five of 49 |
 
-## Identifiers, coordinates, costs
-
-- Hamza's catalogue coordinates are EPSG:4326 in longitude, latitude order.
-  The audited graph nodes use EPSG:32636 easting/northing in metres.
-- Source `facility_id` is opaque. Graph `node_id`, road `road_id` and
-  `segment_fid` retain their separate meanings. Do not join on row order.
-- The existing SCRUM-4 snap audit transformed catalogue positions to the graph
-  CRS and screened the nearest node within **500 m**. This is a proximity
-  screen, not evidence of an accessible entrance.
-- The graph uses source segment length in metres and synthetic road-class
-  speeds in km/h; `travel_time_min = length_m / 1000 / speed_kmh * 60`.
-  The input checker allows 0.001 minute of rounding difference.
-- All 19,887 retained segments have `direction_assumption=both_unverified`.
-  They must not be described as legally bidirectional. The 28 segments without
-  supported speed estimates remain outside the graph.
-- Junctions come only from matching road endpoints rounded to 0.01 m.
-  Crossings without shared endpoints and nearby disconnected roads are not
-  connected by assumption.
-
-## Provisional facility rule
-
-Select a catalogue facility only when
-`emergency_capability_indicated=true` **and** its audited snap distance is at
-most 500 m. The script cross-checks each catalogue ID, class, coordinates,
-capability indicator, snap threshold, and routable graph node against the
-SCRUM-4 audit. Each selected facility remains `candidate_needs_review`.
-
-The current inputs yield **244** candidates from 802 catalogue facilities:
-202 hospitals, 29 ambulance centres, 12 emergency centres and 1 clinic.
-240 candidates are on the largest graph component; 4 are on smaller ones.
-Operational availability is unknown for all 244. This selection does not
-assert present emergency service capability, capacity, opening hours, legal
-road access or ambulance dispatch suitability.
-
-The selection rule excludes 551 facilities with no indicated emergency
-capability and 7 indicated facilities beyond 500 m. The source snap audit
-reports 537 `capability_not_indicated` and 21 `snap_too_far` because that
-older audit labels all far facilities `snap_too_far`, including 14 without
-indicated capability. Both views retain the same **244** candidates.
-
-## Known boundaries for later phases
-
-- The graph has 15,685 nodes and 270 connected components. SCRUM-4 also
-  catalogued 406 road segments outside its main GRASS component; these are a
-  distinct audit from the graph component count.
-- The population point/boundary review has 319 points without exact boundary-ID
-  matches and 61 conflicting population values among exact matches. Later
-  coverage must use a documented population rule and preserve unknown values.
-- Dated OCHA/PRCS obstacles are provenance, not a live closure feed. A later
-  closure simulation must name the selected `segment_fid` and label the block
-  hypothetical unless its current status and road-edge mapping are verified.
-
-## Outputs
-
-- `data/processed/scenario_3/provisional_centres.csv`: the 244 candidate
-  centres with graph node, snap distance, component, source and caveats.
-- `data/processed/scenario_3/facility_selection_audit.csv`: all 802 decisions
-  and source snap-review statuses.
-- `data/processed/scenario_3/input_readiness.json`: machine-readable graph
-  and facility checks. These files are inputs for the later 10/20/30-minute
-  coverage calculation, not coverage results.
-
-Presentation screenshots are deferred until the service-area and before/after
-closure maps exist and have been checked. No screenshot is needed for A-D.
+Use the data envelope for success and schemas/mcp_error.schema.json for errors. The service area accepts 10, 20 or 30 minutes. Treat all estimates as academic scenarios.

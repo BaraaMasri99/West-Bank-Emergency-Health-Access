@@ -88,7 +88,7 @@ def example_route(
                         "route_status": label,
                         "distance_m": route["total_length_m"],
                         "estimated_time_min": route["total_time_min"],
-                        "direction_assumption": "both_unverified",
+                        "direction_assumption": "virtual_scenario",
                     },
                     "geometry": route["geometry"],
                 }],

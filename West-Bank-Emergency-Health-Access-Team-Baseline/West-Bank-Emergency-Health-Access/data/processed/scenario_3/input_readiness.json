@@ -8,7 +8,9 @@
     "connected_components": 270,
     "largest_component_nodes": 15008,
     "direction_assumptions": {
-      "both_unverified": 19887
+      "both": 19018,
+      "forward": 415,
+      "reverse": 454
     },
     "max_travel_cost_difference_min": 5e-05,
     "cost_disagreements_over_0_001_min": 0
@@ -41,8 +43,11 @@
       "68": 1
     },
     "selected_with_unknown_operational_availability": 244,
-    "snap_warning": "A nearest graph node does not establish a legal entrance or road access."
+    "snap_warning": "A nearest graph node does not establish a legal entrance or road access.",
+    "verified_count": 0,
+    "centre_mode": "provisional",
+    "active_count": 244
   },
-  "population_join_status": "not_resolved; no population coverage calculated in phases A-D",
+  "population_join_status": "SCRUM-4 geographic crosswalk, official ID differences retained",
   "closure_status": "not_applied; no obstacle automatically blocks an edge"
 }

@@ -10,6 +10,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
+from emergency_health_access.network.route_demo import load_graph
 import networkx as nx
 from pyproj import Transformer
 from scipy.spatial import cKDTree
@@ -23,16 +24,20 @@ REVIEW = Path("data/processed/road_network/review")
 OUTPUT = Path("data/processed/scenario_3")
 CLOSURE_OUTPUT = Path("data/processed/scenario_4")
 THRESHOLDS = (10, 20, 30)
-MAX_COMMUNITY_SNAP_M = 1000.0
+MAX_COMMUNITY_SNAP_M = 500.0
 METADATA = {
     "analysis_status": "provisional_not_operationally_verified",
     "network_crs": "EPSG:32636",
     "output_geometry_crs": "EPSG:4326",
     "time_unit": "minutes",
     "distance_unit": "metres",
+    "review_date": "2026-12-13",
+    "source_dates": {"facilities": "unknown", "roads": "unknown", "population": "2017"},
+    "population_method": "Unique linked boundaries with at least one qualifying point, proxy only",
+    "access_direction": "origin_to_centre",
     "population_reference_year": 2017,
     "speed_source": "synthetic road-class assumptions in SCRUM-4 graph",
-    "direction_assumption": "both_unverified",
+    "direction_assumption": "virtual_scenario",
     "facility_availability": "unknown",
     "obstacle_policy": "no historical obstacle automatically blocks a road",
 }
@@ -86,7 +91,9 @@ class Community:
 class ScenarioEngine:
     def __init__(self, root: Path = PROJECT_ROOT):
         self.root = root
-        self.graph = nx.MultiGraph()
+        self.graph = load_graph(root / REVIEW)
+        for _, _, key, arc in self.graph.edges(keys=True, data=True):
+            arc.update(segment_fid=key, travel_time_min=arc["minutes"])
         self.nodes: dict[int, tuple[float, float]] = {}
         for row in read_csv(root / REVIEW / "road_graph_nodes.csv"):
             node_id = int(row["node_id"])
@@ -104,10 +111,11 @@ class ScenarioEngine:
                 "length_m": float(row["length_m"]),
                 "travel_time_min": float(row["travel_time_min"]),
             }
-            self.graph.add_edge(start, end, key=segment_id, **data)
+            if segment_id in self.edges:
+                raise ValueError("Duplicate segment")
             self.edges[segment_id] = (start, end, data)
             self.edges_by_road[row["road_id"]].append(segment_id)
-        if self.graph.number_of_nodes() != len(self.nodes) or self.graph.number_of_edges() != len(self.edges):
+        if self.graph.number_of_nodes() != len(self.nodes):
             raise ValueError("SCRUM-11 graph input contains duplicate IDs")
 
         self.centres = {
@@ -129,11 +137,17 @@ class ScenarioEngine:
         self.node_tree = cKDTree([self.nodes[node_id] for node_id in self.node_ids])
         self.to_metric = Transformer.from_crs("EPSG:4326", "EPSG:32636", always_xy=True)
         self.to_wgs84 = Transformer.from_crs("EPSG:32636", "EPSG:4326", always_xy=True)
+        handoff = root / "data/processed/population_handoff"
+        links = read_csv(handoff / "community_access_points.csv")
+        boundaries = read_csv(handoff / "boundary_population.csv")
+        self.links = {r["place_id"]: r for r in links}
+        self.population = {r["boundary_id"]: population_value(r["population_2017"]) for r in boundaries}
+        if len(self.links) != len(links) or len(self.population) != len(boundaries):
+            raise ValueError("Duplicate population key")
         self.communities = []
         for row in read_csv(root / "data/catalogues/locality_centroids.csv"):
             longitude, latitude = float(row["longitude"]), float(row["latitude"])
-            x, y = self.to_metric.transform(longitude, latitude)
-            distance, index = self.node_tree.query((x, y))
+            link = self.links[row["place_id"]]
             self.communities.append(
                 Community(
                     place_id=row["place_id"],
@@ -142,15 +156,15 @@ class ScenarioEngine:
                     population_2017=population_value(row["population_2017"]),
                     longitude=longitude,
                     latitude=latitude,
-                    node_id=self.node_ids[int(index)],
-                    snap_distance_m=round(float(distance), 2),
+                    node_id=int(link["nearest_node_id"]),
+                    snap_distance_m=float(link["snap_distance_m"]),
                 )
             )
         if len({place.place_id for place in self.communities}) != len(self.communities):
             raise ValueError("Duplicate proposed place ID")
 
         gpkg = root / "data/processed/road_network/West_Bank_Roads_Singleparts.gpkg"
-        with sqlite3.connect(f"file:{gpkg.as_posix()}?mode=ro", uri=True) as connection:
+        with sqlite3.connect(gpkg.resolve().as_uri() + "?mode=ro", uri=True) as connection:
             self.geometry = {
                 int(segment_id): gpkg_geometry(blob)
                 for segment_id, blob in connection.execute(
@@ -172,27 +186,29 @@ class ScenarioEngine:
             raise ValueError(f"Nearest road node is {distance:.1f} m away, beyond the {max_snap_m:.1f} m threshold")
         return self.node_ids[int(index)], round(float(distance), 2)
 
-    def closed_graph(self, segment_fid: int) -> nx.MultiGraph:
+    def closed_graph(self, segment_fid: int) -> nx.MultiDiGraph:
         if segment_fid not in self.edges:
             raise ValueError(f"Unknown segment_fid: {segment_fid}")
         graph = self.graph.copy()
         start, end, _ = self.edges[segment_fid]
-        graph.remove_edge(start, end, key=segment_fid)
+        for a, b in ((start, end), (end, start)):
+            if graph.has_edge(a, b, segment_fid):
+                graph.remove_edge(a, b, key=segment_fid)
         return graph
 
-    def nearest_times(self, graph: nx.MultiGraph | None = None) -> tuple[dict[int, float], dict[int, list[int]]]:
+    def nearest_times(self, graph: nx.MultiDiGraph | None = None) -> tuple[dict[int, float], dict[int, list[int]]]:
         graph = graph or self.graph
         return nx.multi_source_dijkstra(
-            graph,
-            set(self.centres_by_node),
+            graph.reverse(copy=False),
+            sorted(self.centres_by_node),
             weight="travel_time_min",
         )
 
-    def nearest_distances(self, graph: nx.MultiGraph | None = None) -> tuple[dict[int, float], dict[int, list[int]]]:
+    def nearest_distances(self, graph: nx.MultiDiGraph | None = None) -> tuple[dict[int, float], dict[int, list[int]]]:
         graph = graph or self.graph
         return nx.multi_source_dijkstra(
-            graph,
-            set(self.centres_by_node),
+            graph.reverse(copy=False),
+            sorted(self.centres_by_node),
             weight="length_m",
         )
 
@@ -206,6 +222,7 @@ class ScenarioEngine:
             centre_id = self.centres_by_node[paths[place.node_id][0]][0] if minutes is not None else None
             results.append({
                 "place_id": place.place_id,
+                "boundary_id": self.links[place.place_id]["boundary_id"],
                 "community_name": place.name,
                 "governorate": place.governorate,
                 "population_2017": place.population_2017,
@@ -223,10 +240,15 @@ class ScenarioEngine:
         return results
 
     def summary(self, results: list[dict[str, object]]) -> dict[str, object]:
-        known_population = sum(row["population_2017"] for row in results if row["population_2017"] is not None)
+        def total(rows):
+            ids = {r["boundary_id"] for r in rows}
+            return sum(self.population[k] for k in ids if self.population[k] is not None)
+
         summary = {
             "communities_total": len(results),
-            "known_population_2017_total": known_population,
+            "known_population_2017_total": total(results),
+            "linked_boundaries": len({r["boundary_id"] for r in results}),
+            "missing_population_linked_boundaries": len({r["boundary_id"] for r in results if self.population[r["boundary_id"]] is None}),
             "unknown_population_2017_communities": sum(row["population_2017"] is None for row in results),
             "community_snap_threshold_m": MAX_COMMUNITY_SNAP_M,
             "coverage_bands": dict(Counter(str(row["coverage_band"]) for row in results)),
@@ -234,9 +256,7 @@ class ScenarioEngine:
         for threshold in THRESHOLDS:
             served = [row for row in results if row[f"within_{threshold}_min"]]
             summary[f"within_{threshold}_min_communities"] = len(served)
-            summary[f"within_{threshold}_min_known_population_2017"] = sum(
-                row["population_2017"] for row in served if row["population_2017"] is not None
-            )
+            summary[f"within_{threshold}_min_known_population_2017"] = total(served)
         return summary
 
     def closure_candidates(self) -> list[dict[str, object]]:
@@ -309,7 +329,7 @@ class ScenarioEngine:
             "lost_coverage_communities": {str(k): v for k, v in lost_coverage.items()},
         }
 
-    def route(self, start_node: int, end_node: int, graph: nx.MultiGraph | None = None) -> dict[str, object]:
+    def route(self, start_node: int, end_node: int, graph: nx.MultiDiGraph | None = None) -> dict[str, object]:
         graph = graph or self.graph
         if start_node not in graph or end_node not in graph:
             raise ValueError("Unknown graph node")
@@ -330,7 +350,10 @@ class ScenarioEngine:
                 "length_m": data["length_m"],
                 "travel_time_min": data["travel_time_min"],
             })
-            lines.append(transform(self.to_wgs84.transform, self.geometry[segment_id]))
+            line = self.geometry[segment_id]
+            if Point(line.coords[-1]).distance(Point(self.nodes[first])) < Point(line.coords[0]).distance(Point(self.nodes[first])):
+                line = LineString(list(line.coords)[::-1])
+            lines.append(transform(self.to_wgs84.transform, line))
         return {
             "start_node": start_node,
             "end_node": end_node,
@@ -340,16 +363,23 @@ class ScenarioEngine:
             "total_time_min": round(sum(leg["travel_time_min"] for leg in legs), 4),
             "geometry": mapping(MultiLineString(lines)) if lines else None,
             "geometry_crs": "EPSG:4326",
-            "direction_assumption": "both_unverified",
+            "direction_assumption": "virtual_scenario",
         }
 
     def reachable_parts(
         self, segment_id: int, threshold: int, distances: dict[int, float]
     ) -> list[tuple[str, LineString]]:
         first, second, data = self.edges[segment_id]
-        minutes = float(data["travel_time_min"])
-        start = max(0.0, min(1.0, (threshold - distances.get(first, math.inf)) / minutes))
-        end = max(0.0, min(1.0, (threshold - distances.get(second, math.inf)) / minutes))
+        # Origins along the road must be able to travel toward the exit node.
+        def fraction(entry, exit_node):
+            arc = self.graph.get_edge_data(entry, exit_node, segment_id)
+            remaining = threshold - distances.get(exit_node, math.inf)
+            if arc is None or remaining < 0:
+                return 0.0
+            return min(1.0, remaining / arc["minutes"]) if arc["minutes"] else 1.0
+
+        start = fraction(second, first)
+        end = fraction(first, second)
         if start <= 0 and end <= 0:
             return []
         geometry = self.geometry[segment_id]
