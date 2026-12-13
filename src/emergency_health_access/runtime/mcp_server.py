@@ -14,6 +14,7 @@ from mcp.server import MCPServer
 from mcp.server.mcpserver import Context
 from mcp.server.mcpserver.exceptions import ResourceNotFoundError, ToolError
 
+from emergency_health_access.gis.routing import GISError, routing_service
 from emergency_health_access.registry.gis_catalog import (
     CatalogError,
     GISSource,
@@ -239,6 +240,52 @@ def create_server(project_root: Path = PROJECT_ROOT) -> MCPServer:
             },
         )
         return _success(trace_id, results)
+
+    service = routing_service(project_root)
+
+    def gis_result(ctx, operation, *args):
+        trace_id = _trace_id(ctx)
+        try:
+            return _success(trace_id, operation(*args))
+        except GISError as exc:
+            _raise_tool_error(exc.code, str(exc), trace_id)
+        except (OSError, ValueError):
+            logger.exception("GIS data could not be loaded", extra={"trace_id": trace_id})
+            _raise_tool_error("GIS_UNAVAILABLE", "Routing data is unavailable.", trace_id)
+
+    @server.tool()
+    def resolve_place(query: str, ctx: Context) -> dict[str, Any]:
+        """Resolve a catalogue locality name, place ID or longitude, latitude in EPSG:4326."""
+        return gis_result(ctx, service.resolve_place, query)
+
+    @server.tool()
+    def search_facilities(ctx: Context, query: str = "", facility_class: str | None = None,
+                          emergency_only: bool = True, limit: int = 20) -> dict[str, Any]:
+        """Find matching facility records and their emergency indications and provenance."""
+        return gis_result(ctx, service.search_facilities, query, facility_class, emergency_only, limit)
+
+    @server.tool()
+    def nearest_facility(origin: dict[str, float | str], ctx: Context,
+                         facility_class: str | None = None) -> dict[str, Any]:
+        """Estimate the nearest reachable emergency-indicated facility by network travel time."""
+        return gis_result(ctx, service.nearest_facility, origin, facility_class)
+
+    @server.tool()
+    def calculate_emergency_route(origin: dict[str, float | str], destination_facility_id: str,
+                                  ctx: Context) -> dict[str, Any]:
+        """Calculate a modelled directed route to an emergency-indicated facility."""
+        return gis_result(ctx, service.calculate_emergency_route, origin, destination_facility_id)
+
+    @server.tool()
+    def calculate_alternative_route(origin: dict[str, float | str], destination_facility_id: str,
+                                    ctx: Context) -> dict[str, Any]:
+        """Calculate a distinct directed route to the same facility if available."""
+        return gis_result(ctx, service.calculate_alternative_route, origin, destination_facility_id)
+
+    @server.tool()
+    def describe_spatial_layer(layer_id: str, ctx: Context) -> dict[str, Any]:
+        """Return spatial layer CRS, units, provenance, source dates and warnings."""
+        return gis_result(ctx, service.describe_spatial_layer, layer_id)
 
     return server
 

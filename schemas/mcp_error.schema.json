@@ -26,7 +26,17 @@
             "INVALID_LIMIT",
             "INVALID_QUERY",
             "INVALID_STATUS",
-            "SOURCE_NOT_FOUND"
+            "SOURCE_NOT_FOUND",
+            "INVALID_COORDINATE",
+            "PLACE_NOT_FOUND",
+            "AMBIGUOUS_PLACE",
+            "INVALID_FACILITY_CLASS",
+            "FACILITY_NOT_FOUND",
+            "NO_FACILITY",
+            "SNAP_TOO_FAR",
+            "DISCONNECTED",
+            "NO_ALTERNATE",
+            "GIS_UNAVAILABLE"
           ]
         },
         "message": {

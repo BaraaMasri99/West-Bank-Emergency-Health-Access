@@ -34,7 +34,7 @@ PAGES = {
 }
 
 
-def render(root: Path, predictor: Predictor | None = None):
+def render(root: Path, predictor: Predictor | None = None, *, scenario_handlers=None):
     if "selections" not in st.session_state:
         st.session_state.selections = Selections()
     selection = st.session_state.selections
@@ -56,4 +56,7 @@ def render(root: Path, predictor: Predictor | None = None):
                                 key="ml_page_widget")
         selection.ml_page = page
     st.title(page)
-    PAGES[page].render(root=root, selection=selection, registry=registry, predictor=predictor)
+    if mode == "GIS":
+        gis_assistant.render(root=root, selection=selection, scenario_handlers=scenario_handlers)
+    else:
+        PAGES[page].render(root=root, selection=selection, registry=registry, predictor=predictor)

@@ -1,1 +1,53 @@
-{}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resolved locality or coordinate",
+  "type": "object",
+  "properties": {
+    "longitude": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+    },
+    "latitude": {
+      "type": "number",
+      "minimum": -90,
+      "maximum": 90
+    },
+    "crs": {
+      "const": "EPSG:4326"
+    },
+    "place_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "community_name_en": {
+      "type": "string",
+      "minLength": 1
+    },
+    "community_name_ar": {
+      "type": "string",
+      "minLength": 1
+    },
+    "governorate": {
+      "type": "string",
+      "minLength": 1
+    },
+    "verification_status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_dataset": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_date": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "longitude",
+    "latitude",
+    "crs"
+  ]
+}

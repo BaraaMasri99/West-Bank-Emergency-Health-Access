@@ -7,3 +7,5 @@ pandas>=2.2,<4
 numpy>=1.26,<3
 joblib>=1.3,<2
 xgboost==3.4.1
+networkx>=3.3,<4
+pyproj>=3.7,<4

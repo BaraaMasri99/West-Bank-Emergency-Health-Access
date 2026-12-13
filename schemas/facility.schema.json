@@ -1,1 +1,68 @@
-{}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SCRUM-3 facility record",
+  "type": "object",
+  "properties": {
+    "longitude": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+    },
+    "latitude": {
+      "type": "number",
+      "minimum": -90,
+      "maximum": 90
+    },
+    "crs": {
+      "const": "EPSG:4326"
+    },
+    "facility_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "facility_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "facility_class": {
+      "enum": [
+        "ambulance_center",
+        "clinic",
+        "emergency_center",
+        "hospital"
+      ]
+    },
+    "emergency_capability_indicated": {
+      "type": "boolean"
+    },
+    "emergency_capability_verification": {
+      "type": "string",
+      "minLength": 1
+    },
+    "verification_status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_dataset": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_date": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "longitude",
+    "latitude",
+    "crs",
+    "facility_id",
+    "facility_name",
+    "facility_class",
+    "emergency_capability_indicated",
+    "emergency_capability_verification",
+    "verification_status",
+    "source_dataset",
+    "source_date"
+  ]
+}
