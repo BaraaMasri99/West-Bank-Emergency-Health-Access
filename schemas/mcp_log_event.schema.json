@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MCP server structured log event",
+  "description": "One JSON line written to stderr by the MCP server. stdout is reserved for the MCP protocol.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "timestamp",
+    "level",
+    "logger",
+    "event"
+  ],
+  "properties": {
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC time in ISO 8601 format."
+    },
+    "level": {
+      "enum": ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
+    },
+    "logger": {
+      "type": "string",
+      "pattern": "^emergency_health_access\\."
+    },
+    "event": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable snake_case event name, e.g. source_search or mcp_tool_error."
+    },
+    "trace_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Same value as the trace_id in the tool's success or error envelope. Omitted for static resource reads, which receive no request context."
+    },
+    "error_code": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Present on rejected requests; one of the codes in mcp_error.schema.json."
+    },
+    "dataset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "result_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "exception": {
+      "type": "string",
+      "description": "Server-side stack trace. Never returned to the MCP client."
+    }
+  }
+}
