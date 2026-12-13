@@ -8,7 +8,7 @@
 | Remove IDs and leakage variables | Shared feature allowlist, 01 §8 | Team review on actual CSV |
 | Publish EDA (class balance, missingness, duplicates, categories, distributions, charts and notes) | Executed 01 §§2–10, `outputs/eda/` | Team review of results |
 | Shared imputation, encoding, scaling | Module, executed 02 §4, `outputs/transformed_features.csv` | Team review of feature contract and dependency versions |
-| Stratified 70/15/15 train/validation/test split, seed 42 | Executed 02 §§3, 6, `outputs/split_manifest.csv`, `outputs/handoff_metadata.json` | Distribute manifest and checksum; confirm this split with the team because the original ticket specified 70/30 |
+| Stratified 70/30 train/test split, seed 42 | Executed 02 §§3, 6, `outputs/split_manifest.csv`, `outputs/handoff_metadata.json` | Distribute the approved manifest and checksum to the team |
 | Train-only preprocessing | Module, 02 §4, README | Teammates fit fresh pipelines in each CV fold |
 | Prediction input and validation schema | JSON Schema, module, 02 §5, tests | Integration review |
 | Handoff to Ali, Basel and Hamza | README, outputs | Share files and get acknowledgement |
