@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scenario 5 candidate-centre ranking tool data",
+  "description": "The data member of a rank_candidate_centers success envelope. Every result is indicative.",
+  "type": "object",
+  "required": ["scenario_id", "recommendation_status", "threshold_min", "weights", "weighting_method", "ranked", "ranked_total", "excluded", "layer", "crs", "units", "travel_time_type", "coverage_source", "warnings", "limitations"],
+  "properties": {
+    "scenario_id": {"const": "candidate_centres"},
+    "recommendation_status": {"const": "indicative"},
+    "threshold_min": {"enum": [10, 20, 30]},
+    "weights": {
+      "type": "object",
+      "required": ["additional_population", "time_reduction", "risk_benefit", "planning"],
+      "additionalProperties": {"type": "number", "minimum": 0, "maximum": 1}
+    },
+    "ranked": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["candidate_id", "rank", "score", "score_components", "benefits", "road_connection", "planning", "explanation", "recommendation_status", "longitude", "latitude"],
+        "properties": {
+          "rank": {"type": "integer", "minimum": 1},
+          "score": {"type": "number", "minimum": 0, "maximum": 1},
+          "recommendation_status": {"const": "indicative"},
+          "road_connection": {"type": "object", "properties": {"status": {"const": "connected"}}},
+          "planning": {"type": "object", "properties": {"status": {"enum": ["suitable", "caution"]}}},
+          "benefits": {
+            "type": "object",
+            "required": ["additional_population_covered", "newly_covered_communities", "population_weighted_minutes_saved", "communities_with_time_reduction", "newly_reachable_communities", "risk_weighted_population_covered"]
+          },
+          "explanation": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+        }
+      }
+    },
+    "excluded": {
+      "type": "array",
+      "items": {"type": "object", "required": ["candidate_id", "exclusion_reasons"], "properties": {"exclusion_reasons": {"type": "array", "minItems": 1}}}
+    },
+    "layer": {"type": "object", "required": ["type", "features"], "properties": {"type": {"const": "FeatureCollection"}}},
+    "crs": {"const": "EPSG:4326"},
+    "network_crs": {"const": "EPSG:32636"},
+    "units": {"type": "object", "required": ["time", "distance", "population"]},
+    "travel_time_type": {"const": "estimated_modelled_not_live"},
+    "coverage_source": {"type": "object", "required": ["task", "origin", "relative_path"], "properties": {"origin": {"enum": ["merged", "snapshot"]}}},
+    "warnings": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "limitations": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+  }
+}

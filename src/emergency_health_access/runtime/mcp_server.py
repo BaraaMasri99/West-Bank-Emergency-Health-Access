@@ -15,6 +15,7 @@ from mcp.server.mcpserver import Context
 from mcp.server.mcpserver.exceptions import ResourceNotFoundError, ToolError
 
 from emergency_health_access.gis.routing import GISError, routing_service
+from emergency_health_access.runtime.member_tools import register_member_tools
 from emergency_health_access.registry.gis_catalog import (
     CatalogError,
     GISSource,
@@ -287,6 +288,10 @@ def create_server(project_root: Path = PROJECT_ROOT) -> MCPServer:
         """Return spatial layer CRS, units, provenance, source dates and warnings."""
         return gis_result(ctx, service.describe_spatial_layer, layer_id)
 
+    register_member_tools(
+        server, project_root, trace_id=_trace_id, success=_success,
+        raise_error=_raise_tool_error, logger=logger,
+    )
     return server
 
 
