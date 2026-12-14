@@ -13,6 +13,7 @@ from emergency_health_access.ui.pages.results_explainability import (
     CAUSALITY_NOTE,
     cv_comparison_frame,
     cv_rationale,
+    final_rationale,
     model_family,
 )
 from tests.ml.test_evaluation import SCRUM6_FEATURES, SCRUM6_TRANSFORMED
@@ -111,8 +112,74 @@ class ResultsPageTests(unittest.TestCase):
             good.unlink()
             bad.unlink()
 
+    def test_unregistered_final_models_use_comparison_cv_and_show_selection(self):
+        report = self.write_final_report("random_forest", "random_forest.json")
+        comparison = self.root / "artifacts/evaluation/final_comparison.json"
+        comparison.write_text(json.dumps(COMPARISON), encoding="utf-8")
+        try:
+            app = self.open_results()
+            gaps = next(f.value for f in app.dataframe if "CV − test" in f.value.columns)
+            row = gaps[gaps["Model"] == "random_forest"].iloc[0]
+            self.assertAlmostEqual(row["CV F1 mean"], 0.7729)
+            self.assertTrue(any("**random_forest** ranks first" in t.value for t in app.markdown))
+            self.assertTrue(any("Feature importance · random_forest" in t.value
+                                for t in app.markdown))
+            self.assertTrue(any(CAUSALITY_NOTE in info.value for info in app.info))
+        finally:
+            report.unlink()
+            comparison.unlink()
+
+
+def comparison_row(model_id, rank, test_f1, cv_f1, cv_sd):
+    return {
+        "rank": rank, "model_id": model_id, "score_method": "predict_proba", "threshold": 0.5,
+        "training_cv": {"f1_mean": cv_f1, "f1_std": cv_sd, "accuracy_mean": 0.79,
+                        "accuracy_std": 0.02},
+        "final_test": {"accuracy": 0.8, "precision": 0.82, "recall": 0.74, "specificity": 0.86,
+                       "f1": test_f1, "balanced_accuracy": 0.8, "roc_auc": 0.86,
+                       "average_precision": 0.88},
+        "cv_minus_test_f1": cv_f1 - test_f1, "cv_minus_test_accuracy": 0.0,
+        "gap_within_one_cv_sd": abs(cv_f1 - test_f1) <= cv_sd, "best_params": {},
+    }
+
+
+COMPARISON = {
+    "schema_version": "1.0", "task": "SCRUM-17", "stage": "final_test",
+    "data_status": "synthetic", "historical_test_already_seen": True,
+    "selected_model": "random_forest",
+    "models": [comparison_row("random_forest", 1, 0.78, 0.7729, 0.0307),
+               comparison_row("svm", 2, 0.775, 0.7707, 0.0274),
+               comparison_row("decision_tree", 3, 0.70, 0.7603, 0.0199)],
+    "best_vs_others_paired_bootstrap": {"resamples": 2000, "seed": 42, "comparisons": {
+        "svm": {"f1_difference": 0.005, "ci95_low": -0.02, "ci95_high": 0.03,
+                "share_of_resamples_best_ahead": 0.64},
+        "decision_tree": {"f1_difference": 0.08, "ci95_low": 0.04, "ci95_high": 0.12,
+                          "share_of_resamples_best_ahead": 1.0},
+    }},
+    "selected_model_importance": {
+        "model_id": "random_forest", "data": "training partition, five CV folds",
+        "permutation_importance": {"features": [
+            {"feature": "estimated_travel_time_minutes", "mean_drop": 0.25, "std_drop": 0.04},
+            {"feature": "income_band", "mean_drop": 0.01, "std_drop": 0.01},
+        ]},
+        "limitations": ["Importance is association, not a causal effect."],
+    },
+}
+
 
 class PageHelperTests(unittest.TestCase):
+    def test_final_rationale_separates_noise_from_clear_leads(self):
+        text = final_rationale(COMPARISON)
+        self.assertIn("**random_forest** ranks first", text)
+        self.assertIn("lead over **svm** is within sampling noise", text)
+        self.assertIn("ahead of **decision_tree** beyond sampling noise", text)
+        self.assertIn("no sign of overfitting", text)
+
+    def test_final_rationale_flags_a_large_cv_test_gap(self):
+        comparison = json.loads(json.dumps(COMPARISON))
+        comparison["models"][0] = comparison_row("random_forest", 1, 0.70, 0.7729, 0.0307)
+        self.assertIn("treat its test score with caution", final_rationale(comparison))
+
     def test_model_family_handles_registry_ids_and_aliases(self):
         cases = {
             "xgboost-20261212T143752Z-4fc04b9b": "xgboost",
