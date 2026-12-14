@@ -1,0 +1,5 @@
+,closest_health_facility_distance_km,closest_health_facility_distance_km,closest_health_facility_distance_km,estimated_travel_time_minutes,estimated_travel_time_minutes,estimated_travel_time_minutes
+,mean,median,std,mean,median,std
+health_access_difficulty,,,,,,
+0,2.335535607420706,1.87,1.5197274211218914,7.175463794135249,5.3,6.003819842727451
+1,4.616323067253299,3.54,3.495137357945726,35.43293526084224,23.2,42.66220540399061
