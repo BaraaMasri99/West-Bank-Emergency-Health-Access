@@ -1,7 +1,7 @@
 {
   "source_file": "Virtual_PCBS_Compatible_Health_Access_Classification_Dataset.csv",
   "source_sha256": "9db9bb332ac78a702b86e3c389eb92d839831b2fdbddadfccadb246fdf68694e",
-  "manifest_sha256": "9ebfb91d2786804e50b116d20dc4d6c622509cfc6ca0c53feb574551afce1233",
+  "manifest_sha256": "bafb3c73f4712f78d160fa56765d36dccc301350bcf95328421fd13db057c515",
   "seed": 42,
   "features": [
     "locality_type",
@@ -25,8 +25,7 @@
   "synthetic": true,
   "counts": {
     "train": 2283,
-    "validation": 489,
-    "test": 490
+    "test": 979
   },
   "quality": {
     "raw_rows": 3278,

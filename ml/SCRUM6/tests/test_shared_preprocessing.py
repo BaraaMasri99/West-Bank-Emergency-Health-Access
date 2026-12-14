@@ -36,11 +36,11 @@ class FoundationsTests(unittest.TestCase):
     def test_stratified_split_reproducible(self):
         data=pd.DataFrame([dict(example(),synthetic_household_id=f'ID{i}',health_access_difficulty=i%2,
                                 available_facility_types=2) for i in range(100)])
-        train,val,test,manifest=shared.freeze_split(data)
-        self.assertEqual((len(train),len(val),len(test)),(70,15,15))
+        train,test,manifest=shared.freeze_split(data)
+        self.assertEqual((len(train),len(test)),(70,30))
         self.assertTrue(manifest[shared.ID].is_unique)
         self.assertEqual(set(manifest[shared.ID]),set(data[shared.ID]))
-        pd.testing.assert_frame_equal(manifest,shared.freeze_split(data)[3])
+        pd.testing.assert_frame_equal(manifest,shared.freeze_split(data)[2])
         self.assertEqual(train[shared.TARGET].mean(),.5)
 
     def test_train_only_scaler_and_unknown_category(self):
