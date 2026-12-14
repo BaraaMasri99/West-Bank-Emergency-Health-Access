@@ -1,0 +1,35 @@
+schema_version: "1.0"
+estimator: sklearn.svm.SVC
+estimator_params:
+  probability: false
+  random_state: 42
+score_method: decision_function
+preprocessing:
+  source: ml/SCRUM6/shared_preprocessing.py
+  factory: make_preprocessor
+  numeric_scaler: RobustScaler
+  pipeline_step: model
+split:
+  manifest: ml/SCRUM6/outputs/split_manifest.csv
+  random_state: 42
+  proportions: [0.70, 0.30]
+cross_validation:
+  splitter: StratifiedKFold
+  n_splits: 5
+  shuffle: true
+  random_state: 42
+selection_metric: f1
+param_grid:
+  - model__kernel: [linear]
+    model__C: [0.1, 1, 10, 100]
+    model__class_weight: [null, balanced]
+  - model__kernel: [rbf]
+    model__C: [0.1, 1, 10, 100]
+    model__gamma: [scale, auto, 0.01, 0.1]
+    model__class_weight: [null, balanced]
+  - model__kernel: [poly]
+    model__C: [0.1, 1, 10]
+    model__gamma: [scale, 0.01, 0.1]
+    model__degree: [2, 3]
+    model__coef0: [0.0, 1.0]
+    model__class_weight: [null, balanced]

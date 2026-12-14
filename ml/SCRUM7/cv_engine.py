@@ -138,21 +138,39 @@ def summarize_tuning(search):
     }
 
 def save_tuning_result(search, model_name, output_dir):
+
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
     model_path = output_dir / f"{model_name}.joblib"
     results_path = output_dir / f"{model_name}_results.json"
 
-    joblib.dump(search.best_estimator_, model_path)
-
     results = summarize_tuning(search)
 
-    results["experiment_settings"] = get_experiment_settings(search)
+    settings = get_experiment_settings(search)
 
-    with open(results_path, "w", encoding="utf-8") as file:
-        json.dump(results, file, indent=4)
+    model_params = settings["model_params"]
 
+    missing = model_params.get("missing")
+
+    if isinstance(missing, (float, np.floating)):
+        if np.isnan(missing):
+            model_params["missing"] = "nan"
+
+    results["experiment_settings"] = settings
+
+    content = json.dumps(
+        results,
+        indent=4,
+        allow_nan=False
+    )
+
+    joblib.dump(search.best_estimator_, model_path)
+
+    results_path.write_text(
+        content,
+        encoding="utf-8"
+    )
 
 
 def get_experiment_settings(search):

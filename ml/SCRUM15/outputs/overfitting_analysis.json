@@ -1,0 +1,54 @@
+{
+    "decision_tree": {
+        "baseline": {
+            "accuracy": {
+                "train_mean": 1.0,
+                "validation_mean": 0.6951408883258475,
+                "gap": 0.30485911167415247
+            },
+            "f1": {
+                "train_mean": 1.0,
+                "validation_mean": 0.6916530821533219,
+                "gap": 0.3083469178466781
+            }
+        },
+        "tuned": {
+            "accuracy": {
+                "train_mean": 0.7941298557418207,
+                "validation_mean": 0.7787890130139352,
+                "gap": 0.015340842727885495
+            },
+            "f1": {
+                "train_mean": 0.7771947865620922,
+                "validation_mean": 0.760343374079518,
+                "gap": 0.016851412482574157
+            }
+        }
+    },
+    "random_forest": {
+        "baseline": {
+            "accuracy": {
+                "train_mean": 1.0,
+                "validation_mean": 0.778787093554455,
+                "gap": 0.22121290644554503
+            },
+            "f1": {
+                "train_mean": 1.0,
+                "validation_mean": 0.7614082320206721,
+                "gap": 0.2385917679793279
+            }
+        },
+        "tuned": {
+            "accuracy": {
+                "train_mean": 0.8914801166151396,
+                "validation_mean": 0.7923643901877231,
+                "gap": 0.0991157264274165
+            },
+            "f1": {
+                "train_mean": 0.881505513467473,
+                "validation_mean": 0.7729499705716305,
+                "gap": 0.10855554289584246
+            }
+        }
+    }
+}

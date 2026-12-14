@@ -1,0 +1,76 @@
+{
+    "best_params": {
+        "model__max_depth": 10,
+        "model__max_features": "sqrt",
+        "model__min_samples_leaf": 1,
+        "model__min_samples_split": 5,
+        "model__n_estimators": 50
+    },
+    "accuracy_mean": 0.7923643901877231,
+    "accuracy_std": 0.025766326498010327,
+    "f1_mean": 0.7729499705716305,
+    "f1_std": 0.030713386429578445,
+    "experiment_settings": {
+        "cv_seed": 42,
+        "folds_hash": "c756a7ab2ad039bb07812b26e984b737222dcc398cd9c72d66c1361e8cd95a4e",
+        "training_data_hash": "3751d15b8e1b65f220929aa1a6beb7ac9b7242dda9c2319212adeb549f4610a2",
+        "n_splits": 5,
+        "shuffle": true,
+        "scoring": [
+            "accuracy",
+            "f1"
+        ],
+        "refit_metric": "f1",
+        "search_method": "GridSearchCV",
+        "param_grid": {
+            "model__n_estimators": [
+                50,
+                100,
+                200
+            ],
+            "model__max_depth": [
+                5,
+                10,
+                null
+            ],
+            "model__min_samples_split": [
+                2,
+                5
+            ],
+            "model__min_samples_leaf": [
+                1,
+                2
+            ],
+            "model__max_features": [
+                "sqrt",
+                "log2"
+            ]
+        },
+        "model_params": {
+            "bootstrap": true,
+            "categorical_features": null,
+            "ccp_alpha": 0.0,
+            "class_weight": null,
+            "criterion": "gini",
+            "max_depth": null,
+            "max_features": "sqrt",
+            "max_leaf_nodes": null,
+            "max_samples": null,
+            "min_impurity_decrease": 0.0,
+            "min_samples_leaf": 1,
+            "min_samples_split": 2,
+            "min_weight_fraction_leaf": 0.0,
+            "monotonic_cst": null,
+            "n_estimators": 100,
+            "n_jobs": -1,
+            "oob_score": false,
+            "random_state": 42,
+            "verbose": 0,
+            "warm_start": false
+        },
+        "python_version": "3.14.0",
+        "sklearn_version": "1.10.0",
+        "numpy_version": "2.5.5",
+        "pandas_version": "3.1.2"
+    }
+}
