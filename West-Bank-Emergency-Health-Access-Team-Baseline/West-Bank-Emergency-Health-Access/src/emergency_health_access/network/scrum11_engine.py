@@ -31,7 +31,7 @@ METADATA = {
     "output_geometry_crs": "EPSG:4326",
     "time_unit": "minutes",
     "distance_unit": "metres",
-    "review_date": "2026-12-13",
+    "review_date": "2026-12-14",
     "source_dates": {"facilities": "unknown", "roads": "unknown", "population": "2017"},
     "population_method": "Unique linked boundaries with at least one qualifying point, proxy only",
     "access_direction": "origin_to_centre",
@@ -71,7 +71,7 @@ def coverage_band(minutes: float | None, snap_ok: bool) -> str:
     if minutes is None:
         return "unreachable"
     for threshold in THRESHOLDS:
-        if minutes <= threshold + 1e-9:
+        if minutes <= threshold:
             return f"within_{threshold}_min"
     return "over_30_min"
 
@@ -110,6 +110,8 @@ class ScenarioEngine:
                 "road_id": row["road_id"],
                 "length_m": float(row["length_m"]),
                 "travel_time_min": float(row["travel_time_min"]),
+                "cost_sim_sec": float(row["cost_sim_sec"]),
+                "reverse_cost_sim_sec": float(row["reverse_cost_sim_sec"]),
             }
             if segment_id in self.edges:
                 raise ValueError("Duplicate segment")
@@ -371,15 +373,21 @@ class ScenarioEngine:
     ) -> list[tuple[str, LineString]]:
         first, second, data = self.edges[segment_id]
         # Origins along the road must be able to travel toward the exit node.
-        def fraction(entry, exit_node):
+        def fraction(entry, exit_node, cost_field):
             arc = self.graph.get_edge_data(entry, exit_node, segment_id)
             remaining = threshold - distances.get(exit_node, math.inf)
             if arc is None or remaining < 0:
                 return 0.0
-            return min(1.0, remaining / arc["minutes"]) if arc["minutes"] else 1.0
+            # A loop has identical endpoint IDs. Its two directional costs must
+            # stay separate even when the graph stores one keyed self-loop.
+            seconds = data.get(cost_field)
+            minutes = seconds / 60 if seconds is not None else arc["minutes"]
+            if minutes < 0:
+                return 0.0
+            return min(1.0, remaining / minutes) if minutes else 1.0
 
-        start = fraction(second, first)
-        end = fraction(first, second)
+        start = fraction(second, first, "reverse_cost_sim_sec")
+        end = fraction(first, second, "cost_sim_sec")
         if start <= 0 and end <= 0:
             return []
         geometry = self.geometry[segment_id]

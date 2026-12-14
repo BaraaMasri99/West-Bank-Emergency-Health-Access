@@ -47,6 +47,8 @@ The seven read-only MCP tools are `calculate_emergency_route`, `calculate_altern
 
 ## Verification required before operational use
 
+SCRUM-20 verified these outputs on 2026-12-14. Time bands use inclusive exact limits before rounding. Partial coverage of the one-way ring on segment 7702 has been corrected in the 30-minute layers. Community totals remain unchanged. See the [verification notes](../scrum-20/README.md) for tests, changes and remaining review.
+
 See [Basel and Hamza handoff](input_assumptions.md) for spatial contracts, source dates, verification requirements and fixtures. No candidate has documented operational availability. This academic simulation uses synthetic directions and speeds.
 
 ![Estimated coverage](figures/01_estimated_coverage.png)
