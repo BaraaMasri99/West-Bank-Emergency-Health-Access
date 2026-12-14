@@ -48,7 +48,6 @@
         },
         "model_params": {
             "bootstrap": true,
-            "categorical_features": null,
             "ccp_alpha": 0.0,
             "class_weight": null,
             "criterion": "gini",
@@ -68,8 +67,8 @@
             "verbose": 0,
             "warm_start": false
         },
-        "python_version": "3.14.0",
-        "sklearn_version": "1.10.0",
+        "python_version": "3.14.10",
+        "sklearn_version": "1.8.0",
         "numpy_version": "2.5.5",
         "pandas_version": "3.1.2"
     }
