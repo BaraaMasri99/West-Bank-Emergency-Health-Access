@@ -124,10 +124,12 @@ def draw_map(service, primary, alternate, extra, picked, *, coverage_rows=None):
 
     event = st.pydeck_chart(
         pdk.Deck(layers=layers, map_style=None, initial_view_state=pdk.ViewState(
-            longitude=center["longitude"] if center else 35.24,
-            latitude=center["latitude"] if center else 31.93, zoom=11 if center else 8,
+            longitude=center["longitude"] if center else 35.23,
+            latitude=center["latitude"] if center else 31.95,
+            zoom=11 if center else 8.25,
+            min_zoom=7.75,
         ), tooltip={"text": "{name}"}),
-        key="gis_map", selection_mode="single-object", on_select="rerun",
+        key="gis_map", height=660, selection_mode="single-object", on_select="rerun",
     )
     if labels:
         st.caption("  |  ".join(labels))
