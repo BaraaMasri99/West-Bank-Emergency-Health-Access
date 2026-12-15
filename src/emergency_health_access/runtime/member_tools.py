@@ -49,8 +49,8 @@ def register_member_tools(server, project_root: Path, *, trace_id: Callable, suc
                                    model_id: str | None = None) -> dict[str, Any]:
         """Predict health-access difficulty (class and probability) for one record.
 
-        features must match schemas/prediction_request.schema.json. Without model_id the
-        stored prediction fixtures are used until the evaluated model is handed off.
+        Features must match schemas/prediction_request.schema.json. The default is the
+        evaluated GIS registry model. A decision score can be returned without a probability.
         """
         return run(ctx, "risk_predicted",
                    lambda: access_risk.predict_risk(root, features, community_id=community_id,

@@ -56,7 +56,8 @@ def show_document_evidence(result):
 
 def risk_panel(result):
     model = result["model"]
-    st.caption(f"{model['model_id']} · {model['mode']} · Historical PCBS context")
+    stage = " · Final synthetic test" if model["evaluation_stage"] == "final_test" else ""
+    st.caption(f"{model['model_id']} · {model['mode']}{stage} · Historical PCBS context")
     for warning in result["warnings"]:
         st.warning(warning)
     if "aggregation_level" in result:

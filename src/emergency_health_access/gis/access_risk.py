@@ -1,8 +1,8 @@
 """Scenario 2: health-access risk prediction, explanation and aggregation.
 
 The module validates inputs against the frozen SCRUM-6 prediction schema,
-scores them with a registered SCRUM-14 pipeline (or, until the evaluated
-SCRUM-17 runtime is handed off, with stored prediction fixtures), explains
+scores them with the selected SCRUM-17 pipeline or an explicitly configured
+registry model, explains
 each prediction, and aggregates predictions to community or governorate level.
 
 Households are never mapped. A record is placed on a map only through the
@@ -40,9 +40,11 @@ SCHEMA_VERSION = "1.0"
 REGISTRY_DIR = Path("artifacts/models")
 SCENARIO_DIR = Path("data/processed/scenario_2")
 FIXTURE_FILE = SCENARIO_DIR / "prediction_fixtures.json"
+EVALUATED_MODEL = SCENARIO_DIR / "evaluated_model.json"
 REFERENCE_FILE = SCENARIO_DIR / "feature_reference.json"
 PLACES_FILE = Path("data/catalogues/locality_centroids.csv")
 MODEL_ENV = "EHA_RISK_MODEL_ID"
+FIXTURE_MODE = "fixture"
 DEFAULT_CLASS_MAPPING = {"0": "No Difficulty", "1": "Access Difficulty"}
 FLOAT_FIELDS = ("closest_health_facility_distance_km", "estimated_travel_time_minutes")
 INTEGER_FIELDS = ("household_size", "elderly_members", "disabled_members")
@@ -130,8 +132,7 @@ class FixturePredictor:
         if score is None:
             raise ScenarioError(
                 "MODEL_UNAVAILABLE",
-                "No evaluated model has been handed off (SCRUM-17), and these inputs are not in "
-                "the prediction fixtures. Pass model_id for a registered model to score new inputs.",
+                "These inputs are not in the prediction fixtures. Choose a registered model to score new inputs.",
             )
         return {
             "schema_version": SCHEMA_VERSION,
@@ -153,10 +154,25 @@ def _fixture_payload(path: str) -> dict:
 
 
 def resolve_model(root: Path, model_id: str | None = None):
-    """Return (predictor, registry entry, mode) for an explicit, configured or fixture model."""
+    """Prefer an explicit override, then the packaged evaluated model, then legacy fixtures."""
     root = Path(root)
     requested = model_id or os.environ.get(MODEL_ENV)
-    if requested:
+    selection_path = root / EVALUATED_MODEL
+    selection = None
+    if not requested:
+        try:
+            selection = json.loads(selection_path.read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            pass
+        except (OSError, ValueError) as exc:
+            raise ScenarioError("MODEL_UNAVAILABLE", f"Could not read the evaluated GIS model: {exc}") from exc
+        else:
+            if (not isinstance(selection, dict) or selection.get("schema_version") != SCHEMA_VERSION
+                or not isinstance(selection.get("model_id"), str) or not selection["model_id"].strip()
+                or selection["model_id"] == FIXTURE_MODE):
+                raise ScenarioError("MODEL_UNAVAILABLE", "The evaluated GIS model selection is invalid.")
+            requested = selection["model_id"]
+    if requested and requested != FIXTURE_MODE:
         directory = root / REGISTRY_DIR
         try:
             registry = load_registry(directory) if directory.is_dir() else {}
@@ -165,6 +181,13 @@ def resolve_model(root: Path, model_id: str | None = None):
         entry = registry.get(requested)
         if entry is None or "artifact_file" not in entry:
             raise ScenarioError("MODEL_UNAVAILABLE", f"No runnable model is registered as {requested}.")
+        if selection is not None and (
+            entry.get("evaluation_stage") != "final_test"
+            or entry["artifact_sha256"] != selection.get("artifact_sha256")
+            or (entry.get("training_summary") or {}).get("evaluation_comparison_sha256")
+            != selection.get("evaluation_comparison_sha256")
+        ):
+            raise ScenarioError("MODEL_UNAVAILABLE", "The registry entry differs from the evaluated GIS model.")
         return RegistryPredictor(directory), entry, "registry"
     path = root / FIXTURE_FILE
     if not path.is_file():
@@ -203,9 +226,11 @@ def _mode_warnings(entry: dict, mode: str, response: dict) -> list[str]:
     warnings = list(BASE_WARNINGS)
     if mode == "fixture":
         warnings.append(
-            f"Fixture mode: scores were stored from {entry.get('source_model_id')} because the "
-            "evaluated runtime (SCRUM-17) has not been handed off."
+            f"Fixture mode: scores are recorded examples from {entry.get('source_model_id')}."
         )
+    if (entry.get("training_summary") or {}).get("historical_test_already_seen"):
+        warnings.append("Earlier project analysis saw this synthetic test split. "
+                        "The final evaluation is not independent validation.")
     if entry["score_method"] != "predict_proba":
         warnings.append("This model returns a decision score, not a probability.")
     for warning in response.get("warnings", []):
@@ -316,7 +341,9 @@ def _global_importance(entry: dict) -> dict | None:
             {"feature": item["feature"], "mean_drop": item["mean_drop"], "std_drop": item.get("std_drop")}
             for item in permutation.get("features", [])
         ],
-        "source": "SCRUM-13 out-of-fold permutation importance stored with the model",
+        "source": ("SCRUM-17 training-fold permutation importance"
+                   if entry.get("evaluation_stage") == "final_test"
+                   else "SCRUM-13 out-of-fold permutation importance stored with the model"),
     }
 
 

@@ -21,7 +21,7 @@ PLACE_ID = "WB_PLACE_PRCS_0_0EA3380D26"  # An Nabi Musa (Jericho)
 
 
 def _no_env():
-    return mock.patch.dict("os.environ", {access_risk.MODEL_ENV: ""})
+    return mock.patch.dict("os.environ", {access_risk.MODEL_ENV: access_risk.FIXTURE_MODE})
 
 
 class ValidationTests(unittest.TestCase):

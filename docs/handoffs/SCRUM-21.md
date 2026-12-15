@@ -2,7 +2,7 @@
 
 [SCRUM-21 acceptance criteria](https://baraamasri99.atlassian.net/browse/SCRUM-21)
 
-The shared GIS Assistant runs all five scenarios locally. The automated browserless Streamlit rehearsal exercised the five workflows in one session, and a live in-process MCP client exercised their data contracts. Scenario 2 uses the packaged SCRUM-16 risk fixtures by default. Final model parity requires the selected evaluated registry bundle and SCRUM-23 handoff.
+The shared GIS Assistant runs all five scenarios locally. The automated browserless Streamlit rehearsal exercised the five workflows in one session, and a live in-process MCP client exercised their data contracts. Scenario 2 uses the SVM selected by the completed SCRUM-17 evaluation. The GIS screen and MCP wrappers use the same packaged registry bundle.
 
 ## Scenario 1 and interface architecture
 
@@ -17,7 +17,7 @@ Both the dashboard and the MCP wrappers call the domain modules in-process. Rout
 | Scenario | Interface and evidence | Verified behavior |
 | --- | --- | --- |
 | 1. Nearest facility | Route and alternate overlays, endpoints, facility class, evidence and dated provenance | Nablus hospital filtering, distinct alternate, invalid or duplicate places, missing coordinates, directed disconnection and no alternative. |
-| 2. Historical access risk | Prediction and training-reference contributions, community or governorate aggregation and historical PCBS citations | All 15 features shown for a packaged synthetic example. Community aggregation uses stable IDs and centroid points. Small groups suppress their risk values, and household locations are never mapped. The dependency suite also checks parity with a saved test pipeline. |
+| 2. Historical access risk | Prediction and training-reference contributions, community or governorate aggregation and historical PCBS citations | All 15 contributions render. GIS, MCP, and the fitted SVM agree on model ID, class, decision score and threshold. Class shares are available for community aggregates. Small groups suppress their risk values and household locations are never mapped. |
 | 3. Coverage gaps | 10/20/30-minute toggles, community statuses and optional reachable-road overlays | 455/613/640 communities within thresholds. All 850 table and map IDs agree. The loader respects exact upstream flags at rounded boundaries. The map distinguishes unreachable and unassessed communities. |
 | 4. Road-closure comparison | Hypothetical closed segment, Urif baseline and detour, affected community table and optional before/after service areas | Three communities had longer modelled trips. The 10-minute count fell from 455 to 454. Urif went from 9.4337 to 10.1075 minutes with the same facility. Affected-only and all-community map/table IDs agree. |
 | 5. Candidate ranking | Indicative ranks, excluded candidates with reasons, planning and road-network evidence | At the default 30-minute cutoff, the reviewed baseline yields 36 ranked and 14 excluded points. The leading zone is VCZ_015. All 50 map IDs match table rows. The existing backend tests cover alternate cutoffs, unsupported criteria, exclusions and supplied community risk. |
@@ -38,10 +38,10 @@ python -m streamlit run app.py
 ```
 
 1. Open **GIS**. Submit `Nearest hospital from Nablus`, check route geometry and facility type, and toggle route layers.
-2. Select **Analyze access risk** with blank risk inputs to load the packaged example. Check the score, contributions and historical evidence. For community aggregation, enter a JSON array of objects with `community_id` and `features`. Use the fifteen raw fields from the [prediction schema](../../schemas/prediction_request.schema.json). The default community suppression threshold is five records.
+2. Select **Analyze access risk** with blank risk inputs to score the packaged synthetic example using the evaluated SVM. Check the decision score, contributions and historical evidence. For community aggregation, enter a JSON array of objects with `community_id` and `features`. Use the fifteen raw fields from the [prediction schema](../../schemas/prediction_request.schema.json). The default community suppression threshold is five records.
 3. Select **Show coverage gaps**, switch all three thresholds, and reveal **Show reachable road segments**.
 4. Select **Compare road closure** and switch between affected-only and all communities. Display both service areas at ten minutes and compare Urif's baseline and detour. The published simulation is VCL_0018.
-5. Select **Rank candidate centres**. Compare the table to the map and inspect an excluded candidate. If reportable community probabilities exist, enable **Use the last community risk aggregate for ranking** to include them.
+5. Select **Rank candidate centres**. Compare the table to the map and inspect an excluded candidate. Enable **Use the last community risk aggregate for ranking** only when a separately configured probability model produced reportable community probabilities. The default SVM supplies decision scores, so ranking uses coverage, travel time and planning when the option is off.
 6. Review **Cited documents** and try an unrelated evidence query to see the insufficiency response.
 
 The following command rehearses all five scenarios through the Streamlit test harness and checks the MCP calls and the pinned closure inputs.
@@ -51,7 +51,7 @@ python -B -m unittest tests.gis.test_five_scenario_integration -v
 python -B -m unittest discover -s tests -t . -v
 ```
 
-The full suite passed **117 tests** on Python 3.14.3, Streamlit 1.68.0, and scikit-learn 1.8.0, using the packaged reviewed snapshots and risk fixtures. The Streamlit check validates the generated map payload, results and controls. It complements the in-process MCP client rehearsal.
+The application regression suite passed **137 tests**, and the SCRUM-6/7/15 dependency suites passed **23 tests** on Python 3.14.3, Streamlit 1.68.0 and scikit-learn 1.8.0. The Streamlit rehearsal verified the generated map data, controls and results. The in-process MCP rehearsal independently matched the evaluated model and verified all five tools and typed errors. The app also fails visibly when the configured evaluated bundle is missing.
 
 ## Changed files
 
@@ -59,6 +59,13 @@ The full suite passed **117 tests** on Python 3.14.3, Streamlit 1.68.0, and scik
 | --- | --- |
 | `src/emergency_health_access/ui/pages/gis_assistant.py` | Wired the five scenario flows to the shared map, option controls, result panels, and evidence panel. |
 | `src/emergency_health_access/ui/pages/gis_results.py` | Added risk, closure and ranking renderers, upstream adapters and cited documents. |
+| `src/emergency_health_access/gis/access_risk.py` | Selected the evaluated GIS registry bundle by default and checked registry provenance. |
+| `src/emergency_health_access/runtime/member_tools.py` | Documented the evaluated default and decision-score response in the risk MCP tool. |
+| `src/emergency_health_access/ui/pages/results_explainability.py` | Rendered the selected SVM report and its permutation importance without assuming tree gain importance. |
+| `data/processed/scenario_2/evaluated_model.json` and `artifacts/models/svm-scrum17-5a67d4878bf4/` | Selected GIS model, final-evaluation provenance, registry metadata and exact fitted pipeline bytes. |
+| `artifacts/evaluation/` and `.gitattributes` | Five aggregate evaluation reports, comparison, single-run lock and consistent line endings for verified hashes. |
+| `tests/gis/test_access_risk.py` and `tests/runtime/test_member_tools.py` | Kept explicit fixture coverage while the full integration tests exercise the evaluated default. |
+| [GIS demo slides](SCRUM-21-GIS-Demo.pptx) | Updated routing, coverage, detour, ranking and evaluated risk demo slides. |
 | `src/emergency_health_access/gis/closure.py` | Added the pinned baseline/closure consistency checks and service-area reader. |
 | `src/emergency_health_access/runtime/mcp_server.py` | Added coverage and closure snapshot MCP tools and kept the SCRUM-10 route signatures. |
 | `schemas/mcp_error.schema.json` | Added the typed error for unsupported closure IDs. |
@@ -71,6 +78,10 @@ The full suite passed **117 tests** on Python 3.14.3, Streamlit 1.68.0, and scik
 
 Scenario 3's earlier changes are documented in [SCRUM-21-Scenario-3.md](SCRUM-21-Scenario-3.md). Scenario 1 uses [SCRUM-10](https://github.com/BaraaMasri99/West-Bank-Emergency-Health-Access/commit/accdf51012177b821beb34ed40ba84d466e3dfb8). Coverage and closure inputs come from [SCRUM-20](https://github.com/BaraaMasri99/West-Bank-Emergency-Health-Access/commit/6df86169636f34ff79b7689bdf45c0eca047cf99). This branch integrates [SCRUM-16](https://github.com/BaraaMasri99/West-Bank-Emergency-Health-Access/commit/79daec4145eb983c5eed2d45bd0804b0fcbb4fb3) with its recorded ranking, risk, catalogue, RAG and model registry prerequisites. Its commit lists the upstream files separately from this handoff's integration changes.
 
-## Final acceptance dependency
+## Evaluated model handoff
 
-[SCRUM-17](https://baraamasri99.atlassian.net/browse/SCRUM-17) and [SCRUM-23](https://baraamasri99.atlassian.net/browse/SCRUM-23) still show To Do. When the selected evaluated model and backend handoff land, configure `EHA_RISK_MODEL_ID` with the handed-off registry ID and verify the dashboard and MCP against the same saved pipeline, including class mapping, score or probability, threshold, and aggregate behavior. Repeat the team rehearsal against that handoff before final Jira acceptance.
+Integrated the [SCRUM-17 evaluation code](https://github.com/BaraaMasri99/West-Bank-Emergency-Health-Access/commit/ae4dd3ad8d7cc9d122a9ec57c3b4331e30753f2f) and the [SCRUM-15 scikit-learn 1.8.0 exports](https://github.com/BaraaMasri99/West-Bank-Emergency-Health-Access/commit/8aef8183b84d0aed786efd2e00833cb2318f209d). The preflight checked the dataset and split hashes, every pipeline hash, feature ordering and fixed thresholds before the single protocol run on 979 rows. The completed lock and five schema-validated reports accompany the [comparison](../../artifacts/evaluation/final_comparison.json).
+
+The SVM ranked first under the prescribed rule with **F1 0.7777**, **ROC AUC 0.8733** and a **0.0 decision threshold**. Its F1 lead over XGBoost was 0.0048 and the paired bootstrap interval included zero. The data are synthetic and earlier project analysis had already seen the split, so this result does not establish independent or field accuracy. The source-verified SVM is the default for GIS, and `EHA_RISK_MODEL_ID` can explicitly select another compatible registry model. `EHA_RISK_MODEL_ID=fixture` is available for historical demo or test use.
+
+Scope covers the completed GIS verification and local rehearsal for SCRUM-21. Application deployment, registry publication for the other four models, and their Jira workflows remain on their own tickets.

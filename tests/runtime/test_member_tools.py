@@ -7,7 +7,7 @@ from unittest import mock
 
 from mcp import Client
 
-from emergency_health_access.gis.access_risk import FIXTURE_EXAMPLES, MODEL_ENV
+from emergency_health_access.gis.access_risk import FIXTURE_EXAMPLES, FIXTURE_MODE, MODEL_ENV
 from emergency_health_access.runtime.member_tools import MEMBER_TOOLS
 from emergency_health_access.runtime.mcp_server import JSONFormatter, create_server
 from tests.runtime.test_mcp_contracts import PROJECT_ROOT, _error_envelope, _validator
@@ -16,7 +16,7 @@ from tests.runtime.test_mcp_server import _structured_payload
 
 class MemberToolTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
-        patcher = mock.patch.dict("os.environ", {MODEL_ENV: ""})
+        patcher = mock.patch.dict("os.environ", {MODEL_ENV: FIXTURE_MODE})
         patcher.start()
         self.addCleanup(patcher.stop)
         self.server = create_server(PROJECT_ROOT)

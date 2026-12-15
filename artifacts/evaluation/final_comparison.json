@@ -1,0 +1,330 @@
+{
+  "schema_version": "1.0",
+  "task": "SCRUM-17",
+  "stage": "final_test",
+  "data_status": "synthetic",
+  "historical_test_already_seen": true,
+  "ranking_rule": "test F1, then ROC AUC, then average precision, then model ID",
+  "selected_model": "svm",
+  "models": [
+    {
+      "rank": 1,
+      "model_id": "svm",
+      "score_method": "decision_function",
+      "threshold": 0.0,
+      "training_cv": {
+        "f1_mean": 0.7706734501867393,
+        "f1_std": 0.027435545104160373,
+        "accuracy_mean": 0.7941274137202963,
+        "accuracy_std": 0.021945414187435733
+      },
+      "final_test": {
+        "accuracy": 0.7967313585291114,
+        "precision": 0.8325358851674641,
+        "recall": 0.7295597484276729,
+        "specificity": 0.8605577689243028,
+        "f1": 0.7776536312849162,
+        "balanced_accuracy": 0.7950587586759879,
+        "roc_auc": 0.8733451936488845,
+        "average_precision": 0.8931740254134967
+      },
+      "cv_minus_test_f1": -0.006980181098176885,
+      "cv_minus_test_accuracy": -0.002603944808815095,
+      "gap_within_one_cv_sd": true,
+      "best_params": {
+        "model__C": 1,
+        "model__class_weight": "balanced",
+        "model__kernel": "linear"
+      }
+    },
+    {
+      "rank": 2,
+      "model_id": "xgboost",
+      "score_method": "predict_proba",
+      "threshold": 0.5,
+      "training_cv": {
+        "f1_mean": 0.7731066695855624,
+        "f1_std": 0.029817187034032952,
+        "accuracy_mean": 0.7954355253560597,
+        "accuracy_std": 0.025812179739631295
+      },
+      "final_test": {
+        "accuracy": 0.7946884576098059,
+        "precision": 0.8382352941176471,
+        "recall": 0.7169811320754716,
+        "specificity": 0.8685258964143426,
+        "f1": 0.7728813559322033,
+        "balanced_accuracy": 0.7927535142449071,
+        "roc_auc": 0.8727062400294002,
+        "average_precision": 0.8893866825033611
+      },
+      "cv_minus_test_f1": 0.0002253136533590938,
+      "cv_minus_test_accuracy": 0.0007470677462537711,
+      "gap_within_one_cv_sd": true,
+      "best_params": {
+        "model__colsample_bytree": 1.0,
+        "model__learning_rate": 0.05,
+        "model__max_depth": 2,
+        "model__min_child_weight": 5,
+        "model__n_estimators": 300,
+        "model__scale_pos_weight": 1.0,
+        "model__subsample": 0.8
+      }
+    },
+    {
+      "rank": 3,
+      "model_id": "random_forest",
+      "score_method": "predict_proba",
+      "threshold": 0.5,
+      "training_cv": {
+        "f1_mean": 0.7729499705716305,
+        "f1_std": 0.030713386429578445,
+        "accuracy_mean": 0.7923643901877231,
+        "accuracy_std": 0.025766326498010327
+      },
+      "final_test": {
+        "accuracy": 0.7906026557711952,
+        "precision": 0.8222748815165877,
+        "recall": 0.7274633123689728,
+        "specificity": 0.850597609561753,
+        "f1": 0.7719688542825361,
+        "balanced_accuracy": 0.7890304609653629,
+        "roc_auc": 0.8666132117233373,
+        "average_precision": 0.8800426607524725
+      },
+      "cv_minus_test_f1": 0.0009811162890943637,
+      "cv_minus_test_accuracy": 0.001761734416527938,
+      "gap_within_one_cv_sd": true,
+      "best_params": {
+        "model__max_depth": 10,
+        "model__max_features": "sqrt",
+        "model__min_samples_leaf": 1,
+        "model__min_samples_split": 5,
+        "model__n_estimators": 50
+      }
+    },
+    {
+      "rank": 4,
+      "model_id": "gaussian_nb",
+      "score_method": "predict_proba",
+      "threshold": 0.5,
+      "training_cv": {
+        "f1_mean": 0.7525755711288455,
+        "f1_std": 0.021318335849303045,
+        "accuracy_mean": 0.7805443587085876,
+        "accuracy_std": 0.017488822860948425
+      },
+      "final_test": {
+        "accuracy": 0.7936670071501533,
+        "precision": 0.8481012658227848,
+        "recall": 0.7023060796645703,
+        "specificity": 0.8804780876494024,
+        "f1": 0.768348623853211,
+        "balanced_accuracy": 0.7913920836569863,
+        "roc_auc": 0.8503553918497916,
+        "average_precision": 0.8754412813639538
+      },
+      "cv_minus_test_f1": -0.015773052724365466,
+      "cv_minus_test_accuracy": -0.013122648441565632,
+      "gap_within_one_cv_sd": true,
+      "best_params": {
+        "model__var_smoothing": 1e-12
+      }
+    },
+    {
+      "rank": 5,
+      "model_id": "decision_tree",
+      "score_method": "predict_proba",
+      "threshold": 0.5,
+      "training_cv": {
+        "f1_mean": 0.760343374079518,
+        "f1_std": 0.019912207317374024,
+        "accuracy_mean": 0.7787890130139352,
+        "accuracy_std": 0.01794235414383774
+      },
+      "final_test": {
+        "accuracy": 0.7844739530132788,
+        "precision": 0.8292079207920792,
+        "recall": 0.7023060796645703,
+        "specificity": 0.8625498007968128,
+        "f1": 0.7604994324631101,
+        "balanced_accuracy": 0.7824279402306915,
+        "roc_auc": 0.8428257619417509,
+        "average_precision": 0.8355622253526546
+      },
+      "cv_minus_test_f1": -0.000156058383592117,
+      "cv_minus_test_accuracy": -0.005684939999343608,
+      "gap_within_one_cv_sd": true,
+      "best_params": {
+        "model__criterion": "entropy",
+        "model__max_depth": 3,
+        "model__min_samples_leaf": 1,
+        "model__min_samples_split": 2
+      }
+    }
+  ],
+  "best_vs_others_paired_bootstrap": {
+    "resamples": 2000,
+    "seed": 42,
+    "comparisons": {
+      "gaussian_nb": {
+        "f1_difference": 0.009305007431705148,
+        "ci95_low": -0.004719757049689108,
+        "ci95_high": 0.024341956952844104,
+        "share_of_resamples_best_ahead": 0.9015
+      },
+      "decision_tree": {
+        "f1_difference": 0.01715419882180602,
+        "ci95_low": 0.0017770770476507325,
+        "ci95_high": 0.034603110767600316,
+        "share_of_resamples_best_ahead": 0.985
+      },
+      "random_forest": {
+        "f1_difference": 0.005684777002380015,
+        "ci95_low": -0.008970912840836804,
+        "ci95_high": 0.020870134707603846,
+        "share_of_resamples_best_ahead": 0.788
+      },
+      "xgboost": {
+        "f1_difference": 0.00477227535271274,
+        "ci95_low": -0.01102126960581506,
+        "ci95_high": 0.021042179361741242,
+        "share_of_resamples_best_ahead": 0.732
+      }
+    }
+  },
+  "locked_run": {
+    "task": "SCRUM-17",
+    "status": "completed",
+    "started_at": "2026-12-15T13:31:21.665440+00:00",
+    "handoff_sha256": "fe43fe865ef12a8e9f19152305b17bad8798dde113bef05a252de1c435e71836",
+    "pipelines_sha256": {
+      "gaussian_nb": "f7ebbf4f2837e88913f5b33f16793990ef4d5733420dc390679e5e20bbf8d006",
+      "decision_tree": "502b1288e3c6d290a9fd47946bf4e056baf8fe992375d9e89e05149489aface0",
+      "random_forest": "0e717d9fe6ba37fd7d2cdc2443a1ff67c98914f348c8a8c1dc09caf8c2368b1f",
+      "xgboost": "ad7be88e3ce246eb2dd2c0c64da99a6df1c70e307625e6a2855157ffa076d0b2",
+      "svm": "5a67d4878bf40242627676a028a3c20e47963a343ed638a1e295cffba1750f48"
+    },
+    "environment": {
+      "python": "3.14.3",
+      "scikit_learn": "1.8.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2"
+    },
+    "completed_at": "2026-12-15T13:31:22.766964+00:00"
+  },
+  "selected_model_importance": {
+    "model_id": "svm",
+    "data": "training partition, five CV folds (the test set is not used)",
+    "permutation_importance": {
+      "method": "permutation_on_cv_validation_folds",
+      "scoring": "roc_auc",
+      "repeats_per_fold": 10,
+      "folds": 5,
+      "features": [
+        {
+          "feature": "estimated_travel_time_minutes",
+          "mean_drop": 0.10990228392507116,
+          "std_drop": 0.02839678969919463,
+          "observations": 50
+        },
+        {
+          "feature": "closest_health_facility_distance_km",
+          "mean_drop": 0.060601611564678616,
+          "std_drop": 0.020631765711899275,
+          "observations": 50
+        },
+        {
+          "feature": "closure_exposure",
+          "mean_drop": 0.027739909156506908,
+          "std_drop": 0.008981518002191232,
+          "observations": 50
+        },
+        {
+          "feature": "transport_mode",
+          "mean_drop": 0.023139442140866356,
+          "std_drop": 0.011526441981969475,
+          "observations": 50
+        },
+        {
+          "feature": "income_band",
+          "mean_drop": 0.007900590218283038,
+          "std_drop": 0.006256333390846397,
+          "observations": 50
+        },
+        {
+          "feature": "disabled_members",
+          "mean_drop": 0.003978883438361145,
+          "std_drop": 0.002745146235326402,
+          "observations": 50
+        },
+        {
+          "feature": "health_insurance",
+          "mean_drop": 0.002203790174112956,
+          "std_drop": 0.0030992787828169692,
+          "observations": 50
+        },
+        {
+          "feature": "mobile_clinic_available",
+          "mean_drop": 0.0011156370200039545,
+          "std_drop": 0.0013124936989030566,
+          "observations": 50
+        },
+        {
+          "feature": "elderly_members",
+          "mean_drop": 0.0009567524241594638,
+          "std_drop": 0.001662184147956382,
+          "observations": 50
+        },
+        {
+          "feature": "available_facility_types",
+          "mean_drop": 0.0005213687528590016,
+          "std_drop": 0.00196514087832062,
+          "observations": 50
+        },
+        {
+          "feature": "hospital_available",
+          "mean_drop": 9.209550203413741e-05,
+          "std_drop": 0.00020170658704850557,
+          "observations": 50
+        },
+        {
+          "feature": "health_center_available",
+          "mean_drop": 1.4281099463677726e-05,
+          "std_drop": 0.0014279636616635236,
+          "observations": 50
+        },
+        {
+          "feature": "physician_clinic_available",
+          "mean_drop": -8.066217837381596e-05,
+          "std_drop": 0.002321208633534332,
+          "observations": 50
+        },
+        {
+          "feature": "household_size",
+          "mean_drop": -0.00013164665775376117,
+          "std_drop": 0.0005214720517344945,
+          "observations": 50
+        },
+        {
+          "feature": "pharmacy_available",
+          "mean_drop": -0.00025150540826359704,
+          "std_drop": 0.0005922001363549788,
+          "observations": 50
+        },
+        {
+          "feature": "locality_type",
+          "mean_drop": -0.000528178389280387,
+          "std_drop": 0.0008221267140385276,
+          "observations": 50
+        }
+      ]
+    },
+    "limitations": [
+      "Importance is association in a synthetic training table, not a causal effect.",
+      "Gain importance describes how the fitted model split on features; it favours features with many possible split points and does not measure generalisation.",
+      "Permutation importance shuffles one source field at a time on held-out CV folds; correlated fields (for example distance and travel time) can mask each other.",
+      "available_facility_types is derived from the five facility flags; permuting a flag does not update the derived count, so their importances overlap."
+    ]
+  }
+}

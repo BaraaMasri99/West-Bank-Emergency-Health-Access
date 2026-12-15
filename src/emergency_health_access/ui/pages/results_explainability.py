@@ -417,19 +417,20 @@ def render_explainability(summary: dict) -> None:
     st.info(CAUSALITY_NOTE)
     permutation = pd.DataFrame(explainability["permutation"]["features"]).rename(
         columns={"feature": "Feature", "mean_drop": "Mean ROC AUC drop", "std_drop": "SD"})
-    gain = pd.DataFrame(explainability["gain"]["by_source_field"]).rename(
-        columns={"feature": "Feature", "share": "Share of total gain"})
-    left, right = st.columns(2)
-    left.markdown("**Permutation importance** — held-out CV folds")
-    left.altair_chart(importance_chart(permutation, "Mean ROC AUC drop", error="SD",
-                                       title="Mean drop in ROC AUC when shuffled"),
-                      width="stretch")
-    right.markdown("**Gain importance** — fitted model, per source field")
-    right.altair_chart(importance_chart(gain, "Share of total gain", title="Share of total gain"),
-                       width="stretch")
+    charts = [("Permutation importance · held-out CV folds", permutation,
+               importance_chart(permutation, "Mean ROC AUC drop", error="SD",
+                                title="Mean drop in ROC AUC when shuffled"))]
+    if "gain" in explainability:
+        gain = pd.DataFrame(explainability["gain"]["by_source_field"]).rename(
+            columns={"feature": "Feature", "share": "Share of total gain"})
+        charts.append(("Gain importance · fitted model, per source field", gain,
+                       importance_chart(gain, "Share of total gain", title="Share of total gain")))
+    for column, (label, _, chart) in zip(st.columns(len(charts)), charts):
+        column.markdown(f"**{label}**")
+        column.altair_chart(chart, width="stretch")
     with st.expander("Importance tables and limitations"):
-        st.dataframe(permutation, hide_index=True, width="stretch")
-        st.dataframe(gain, hide_index=True, width="stretch")
+        for _, table, _ in charts:
+            st.dataframe(table, hide_index=True, width="stretch")
         for limitation in explainability.get("limitations", []):
             st.markdown(f"- {limitation}")
 
@@ -482,7 +483,13 @@ def render(*, root, selection, registry, **_):
     options = list(registry)
     current = selection.model_id if selection.model_id in registry else options[0]
     model_id = st.selectbox("Model to explain", options, index=options.index(current))
-    render_model_detail(registry[model_id], final_reports.get(model_id))
+    entry = registry[model_id]
+    report_id = model_id
+    if final_comparison and entry.get("evaluation_stage") == "final_test":
+        family = entry.get("training_summary", {}).get("source_model_family")
+        if family and family == final_comparison["selected_model"]:
+            report_id = family
+    render_model_detail(entry, final_reports.get(report_id))
 
     if selection.response is not None and selection.model_id == model_id:
         st.subheader("Latest prediction")
