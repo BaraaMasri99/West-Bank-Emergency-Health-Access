@@ -7,9 +7,12 @@ import streamlit as st
 from emergency_health_access.gis.coverage import (
     COVERAGE_COLORS, THRESHOLDS, coverage_view, load_coverage,
 )
+from emergency_health_access.gis.candidate_ranking import community_risk_from_aggregate
+from emergency_health_access.gis.errors import ScenarioError
 from emergency_health_access.gis.routing import FACILITY_CLASSES, GISError, routing_service
 from emergency_health_access.gis.scenario_requests import SCENARIOS, dispatch
 from emergency_health_access.registry.gis_catalog import CatalogError
+from emergency_health_access.ui.pages import gis_results
 
 
 def show_evidence(sources):
@@ -40,7 +43,7 @@ def route_panel(data):
         st.warning(warning)
 
 
-def coverage_panel(coverage):
+def coverage_panel(root, coverage):
     threshold = st.radio("Coverage threshold (minutes)", THRESHOLDS, horizontal=True,
                          key="gis_coverage_threshold")
     rows = coverage_view(coverage, threshold)
@@ -58,7 +61,10 @@ def coverage_panel(coverage):
         "Community", "Governorate", "Coverage", "Estimated minutes", "Network snap (m)",
         "Community ID", "Nearest centre ID",
     ])
-    return rows
+    overlay = None
+    if st.checkbox("Show reachable road segments", key="coverage_show_service_area"):
+        overlay = gis_results.service_area_overlay(root, threshold)
+    return rows, overlay
 
 
 def draw_map(service, primary, alternate, extra, picked, *, coverage_rows=None):
@@ -75,7 +81,7 @@ def draw_map(service, primary, alternate, extra, picked, *, coverage_rows=None):
                                 get_position="position", get_fill_color=[99, 112, 128],
                                 get_radius=95, radius_min_pixels=3, pickable=True))
         labels.append("Grey · locality")
-    center = primary["origin"] if primary else picked
+    center = primary["origin"] if primary else (None if extra else picked)
     for route_data, color, label in ((alternate, [216, 132, 32], "Orange · alternate route"),
                                      (primary, [38, 99, 188], "Blue · main route")):
         if show_routes and route_data and route_data["geometry"] is not None:
@@ -93,12 +99,14 @@ def draw_map(service, primary, alternate, extra, picked, *, coverage_rows=None):
                                 get_fill_color="color", get_radius=130, radius_min_pixels=6))
         labels.append("Blue dot · origin  |  Red dot · facility")
     for i, layer in enumerate(extra):
-        if st.checkbox(layer["label"], value=True, key=f"gis_overlay_{i}_{layer['label']}"):
-            color = [102, 51, 153]
-            layers.append(pdk.Layer("GeoJsonLayer", layer["geometry"], id=f"gis-overlay-{i}",
-                                    get_line_color=color, get_fill_color=[*color, 70],
-                                    line_width_min_pixels=2, point_radius_min_pixels=4))
-            labels.append(f"Purple · {layer['label']}")
+        layer_id = layer.get("key", f"gis-overlay-{i}")
+        if st.checkbox(layer["label"], value=True, key=f"gis_overlay_{layer_id}"):
+            color = layer.get("color", [102, 51, 153])
+            layers.append(pdk.Layer("GeoJsonLayer", layer["geometry"], id=layer_id,
+                                    pickable=layer.get("interactive", True),
+                                    get_line_color=color, get_fill_color=[*color, 140],
+                                    line_width_min_pixels=layer.get("line_width", 3), point_radius_min_pixels=5))
+            labels.append(f"{layer.get('legend', 'Purple')} · {layer['label']}")
     if coverage_rows:
         points = [{
             "place_id": row["Community ID"],
@@ -167,20 +175,51 @@ def _render(service, selection, scenario_handlers):
 
     with st.form("gis_request"):
         query = st.text_input("GIS request", placeholder="Nearest hospital from Nablus")
+        with st.expander("Risk, ranking and evidence options"):
+            risk_input = st.text_area("Risk inputs (JSON)",
+                                      help="Enter one feature object or a list of community records. "
+                                           "A blank input uses a packaged synthetic example.")
+            risk_level = st.selectbox("Risk aggregation", ["community", "governorate"])
+            ranking_threshold = st.selectbox("Candidate coverage threshold (minutes)", THRESHOLDS, index=2)
+            use_risk = st.checkbox("Use the last community risk aggregate for ranking")
+            evidence_question = st.text_input("Evidence question",
+                                              placeholder="Use the default evidence query for the selected scenario")
         facility_class = st.selectbox("Facility class", [None, *FACILITY_CLASSES],
                                       format_func=lambda value: value.replace("_", " ").title()
                                       if value else "Any emergency-indicated facility")
         find_alternate = st.checkbox("Show an alternate route if available", value=True)
         submitted = st.form_submit_button("Run GIS request")
         show_coverage = st.form_submit_button("Show coverage gaps")
+        show_closure = st.form_submit_button("Compare road closure")
+        show_risk = st.form_submit_button("Analyze access risk")
+        show_ranking = st.form_submit_button("Rank candidate centres")
     if show_coverage:
         query = "coverage"
-    if submitted or show_coverage:
+    if show_closure:
+        query = "road closure"
+    if show_risk:
+        query = "access risk"
+    if show_ranking:
+        query = "candidate centres"
+
+    def rank(_request):
+        risk = st.session_state.get("gis_community_risk") if use_risk else None
+        if use_risk and not risk:
+            raise GISError("INVALID_RISK", "Run a community aggregation with reportable probabilities first.")
+        return {"ranking": gis_results.rank_sites(service.root, ranking_threshold, risk)}
+
+    handlers = {
+        "access_risk": lambda _request: {"risk": gis_results.risk_result(service.root, risk_input, risk_level)},
+        "road_closure": lambda request: {"closure": gis_results.closure_result(service.root, request["query"])},
+        "candidate_centres": rank,
+        **scenario_handlers,
+    }
+    if submitted or show_coverage or show_closure or show_risk or show_ranking:
         st.session_state.pop("gis_result", None)
         try:
             if query.strip():
                 result = dispatch(service, query, origin=place, facility_class=facility_class,
-                                  handlers=scenario_handlers)
+                                  handlers=handlers)
             elif place:
                 result = {"scenario_id": "nearest_facility", "status": "complete",
                           "route": service.nearest_facility(place, facility_class)}
@@ -196,13 +235,22 @@ def _render(service, selection, scenario_handlers):
                     if exc.code != "NO_ALTERNATE":
                         raise
                     result["alternate_warning"] = str(exc)
+            risk = result.get("risk")
+            if risk and risk.get("aggregation_level") == "community":
+                st.session_state["gis_community_risk"] = community_risk_from_aggregate(risk)
+            result["cited_documents"] = gis_results.scenario_evidence(
+                service.root, result["scenario_id"], evidence_question,
+            )
             st.session_state["gis_result"] = result
-        except GISError as exc:
+        except (GISError, ScenarioError) as exc:
             st.error(str(exc))
+        except (OSError, ValueError, KeyError) as exc:
+            st.error(f"GIS scenario could not run. {exc}")
 
     result = st.session_state.get("gis_result", {})
     primary, alternate = result.get("route"), result.get("alternate")
     coverage_rows = None
+    overlays = list(result.get("layers", []))
     if result:
         st.subheader(SCENARIOS[result["scenario_id"]])
         if primary:
@@ -219,11 +267,19 @@ def _render(service, selection, scenario_handlers):
             for warning in result.get("warnings", []):
                 st.warning(warning)
             if result.get("coverage") is not None:
-                coverage_rows = coverage_panel(result["coverage"])
+                coverage_rows, coverage_overlay = coverage_panel(service.root, result["coverage"])
+                if coverage_overlay:
+                    overlays.append(coverage_overlay)
             if result.get("rows"):
                 st.dataframe(result["rows"])
             show_evidence(result.get("evidence", []))
-    draw_map(service, primary, alternate, result.get("layers", []), place, coverage_rows=coverage_rows)
+            if "closure" in result:
+                overlays.extend(gis_results.closure_panel(service.root, result["closure"]))
+            for key, panel in (("risk", gis_results.risk_panel), ("ranking", gis_results.ranking_panel)):
+                if key in result:
+                    overlays.extend(panel(result[key]))
+        gis_results.show_document_evidence(result.get("cited_documents"))
+    draw_map(service, primary, alternate, overlays, place, coverage_rows=coverage_rows)
 
     spatial = [s for s in service.sources.values() if s.geometry_type != "none"]
     if spatial:

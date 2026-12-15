@@ -228,3 +228,6 @@ Assets/
 *.gpkg-shm
 .env.*
 !.env.example
+
+# Locally generated model bundles
+/artifacts/models/

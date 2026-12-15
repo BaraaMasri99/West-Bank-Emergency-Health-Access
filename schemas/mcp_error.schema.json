@@ -36,7 +36,20 @@
             "SNAP_TOO_FAR",
             "DISCONNECTED",
             "NO_ALTERNATE",
-            "GIS_UNAVAILABLE"
+            "GIS_UNAVAILABLE",
+            "INVALID_FEATURES",
+            "MODEL_UNAVAILABLE",
+            "PREDICTION_FAILED",
+            "COMMUNITY_NOT_FOUND",
+            "INVALID_AGGREGATION",
+            "INVALID_RECORDS",
+            "COVERAGE_UNAVAILABLE",
+            "INVALID_CANDIDATE",
+            "INVALID_THRESHOLD",
+            "INVALID_CLOSURE",
+            "INVALID_WEIGHTS",
+            "INVALID_RISK",
+            "SCENARIO_UNAVAILABLE"
           ]
         },
         "message": {

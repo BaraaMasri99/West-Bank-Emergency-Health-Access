@@ -4,7 +4,7 @@ import math
 from pathlib import Path
 from typing import Protocol
 
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import ValidationError
 
 SCHEMA_ROOT = Path(__file__).resolve().parents[3] / "schemas"
@@ -32,12 +32,15 @@ def validate_request(request):
 
 def load_registry(directory):
     """Load versioned model metadata from a trusted local registry."""
-    validator = Draft202012Validator(schema("model_registry_entry"))
+    validator = Draft202012Validator(schema("model_registry_entry"), format_checker=FormatChecker())
     entries = {}
-    for path in sorted(directory.glob("*.json")):
+    paths = [*directory.glob("*.json"), *directory.glob("*/model.json")]
+    for path in sorted(paths):
         try:
             entry = json.loads(path.read_text(encoding="utf-8"))
             validator.validate(entry)
+            if path.parent != directory and path.parent.name != entry["model_id"]:
+                raise ValueError("Bundle directory must match the model ID.")
             if entry["model_id"] in entries:
                 raise ValueError(f"Duplicate model ID: {entry['model_id']}")
             if not all(math.isfinite(value) for value in

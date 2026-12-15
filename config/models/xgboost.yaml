@@ -1,0 +1,42 @@
+schema_version: "1.0"
+estimator: xgboost.XGBClassifier
+estimator_params:
+  objective: "binary:logistic"
+  eval_metric: logloss
+  tree_method: hist
+  n_jobs: 1
+  random_state: 42
+score_method: predict_proba
+threshold: 0.5
+threshold_policy: fixed_before_final_test
+preprocessing:
+  source: ml/SCRUM6/shared_preprocessing.py
+  factory: make_preprocessor
+  pipeline_step: model
+split:
+  manifest: ml/SCRUM6/outputs/split_manifest.csv
+  random_state: 42
+  proportions: [0.70, 0.30]
+  stratified: true
+cross_validation:
+  splitter: StratifiedKFold
+  n_splits: 5
+  shuffle: true
+  random_state: 42
+# The SCRUM-7 engine scores accuracy and F1 and refits on F1. ROC AUC and
+# average precision are reported in the final evaluation, not used for tuning.
+selection_metric: f1
+imbalance:
+  parameter: model__scale_pos_weight
+  options:
+    unweighted: 1.0
+    balanced: negative_count / positive_count
+  computed_from: training_partition_only
+param_grid:
+  model__n_estimators: [100, 300]
+  model__max_depth: [2, 3, 5]
+  model__learning_rate: [0.05, 0.1]
+  model__subsample: [0.8, 1.0]
+  model__colsample_bytree: [0.8, 1.0]
+  model__min_child_weight: [1, 5]
+  model__scale_pos_weight: [unweighted, balanced]

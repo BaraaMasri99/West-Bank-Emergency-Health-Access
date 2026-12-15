@@ -1,0 +1,44 @@
+{
+  "metadata": {
+    "analysis_status": "provisional_not_operationally_verified",
+    "network_crs": "EPSG:32636",
+    "output_geometry_crs": "EPSG:4326",
+    "time_unit": "minutes",
+    "distance_unit": "metres",
+    "review_date": "2026-12-13",
+    "source_dates": {
+      "facilities": "unknown",
+      "roads": "unknown",
+      "population": "2017"
+    },
+    "population_method": "Unique linked boundaries with at least one qualifying point, proxy only",
+    "access_direction": "origin_to_centre",
+    "population_reference_year": 2017,
+    "speed_source": "synthetic road-class assumptions in SCRUM-4 graph",
+    "direction_assumption": "virtual_scenario",
+    "facility_availability": "unknown",
+    "obstacle_policy": "no historical obstacle automatically blocks a road"
+  },
+  "baseline": {
+    "communities_total": 850,
+    "known_population_2017_total": 2861049,
+    "linked_boundaries": 537,
+    "missing_population_linked_boundaries": 2,
+    "unknown_population_2017_communities": 163,
+    "community_snap_threshold_m": 500.0,
+    "coverage_bands": {
+      "unassessed_snap_too_far": 161,
+      "within_10_min": 455,
+      "within_30_min": 27,
+      "within_20_min": 158,
+      "unreachable": 46,
+      "over_30_min": 3
+    },
+    "within_10_min_communities": 455,
+    "within_10_min_known_population_2017": 2390932,
+    "within_20_min_communities": 613,
+    "within_20_min_known_population_2017": 2753770,
+    "within_30_min_communities": 640,
+    "within_30_min_known_population_2017": 2774580
+  }
+}
