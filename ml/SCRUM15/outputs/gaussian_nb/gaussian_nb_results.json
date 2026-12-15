@@ -1,0 +1,41 @@
+{
+    "best_params": {
+        "model__var_smoothing": 1e-12
+    },
+    "accuracy_mean": 0.7805443587085876,
+    "accuracy_std": 0.017488822860948425,
+    "f1_mean": 0.7525755711288455,
+    "f1_std": 0.021318335849303045,
+    "experiment_settings": {
+        "cv_seed": 42,
+        "folds_hash": "c756a7ab2ad039bb07812b26e984b737222dcc398cd9c72d66c1361e8cd95a4e",
+        "training_data_hash": "3751d15b8e1b65f220929aa1a6beb7ac9b7242dda9c2319212adeb549f4610a2",
+        "n_splits": 5,
+        "shuffle": true,
+        "scoring": [
+            "accuracy",
+            "f1"
+        ],
+        "refit_metric": "f1",
+        "search_method": "GridSearchCV",
+        "param_grid": {
+            "model__var_smoothing": [
+                1e-12,
+                1e-09,
+                1e-06,
+                0.0001,
+                0.01,
+                0.1,
+                1.0
+            ]
+        },
+        "model_params": {
+            "priors": null,
+            "var_smoothing": 1e-09
+        },
+        "python_version": "3.14.0",
+        "sklearn_version": "1.10.0",
+        "numpy_version": "2.5.5",
+        "pandas_version": "3.1.2"
+    }
+}

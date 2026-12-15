@@ -24,6 +24,7 @@ from emergency_health_access.ml.evaluation import compare_model_evaluations
 
 
 FINAL_TEST_DIR = Path("artifacts/evaluation/final_test")
+FINAL_COMPARISON = Path("artifacts/evaluation/final_comparison.json")
 REQUIRED_FAMILIES = ("naive_bayes", "decision_tree", "random_forest", "xgboost", "svm")
 # Fixed categorical order from the reference palette; assigned by model family,
 # never by rank, so a model keeps its colour when others are added.
@@ -92,6 +93,55 @@ def load_final_reports(root: Path) -> tuple[dict, list[str]]:
             detail = exc.message if isinstance(exc, ValidationError) else str(exc)
             problems.append(f"{path.name}: {detail}")
     return reports, problems
+
+
+def load_final_comparison(root: Path) -> tuple[dict | None, list[str]]:
+    """Read the SCRUM-17 comparison (CV vs test, selection, importance) if present."""
+    path = root / FINAL_COMPARISON
+    if not path.is_file():
+        return None, []
+    try:
+        comparison = json.loads(path.read_text(encoding="utf-8"))
+        if comparison.get("stage") != "final_test" or not comparison.get("models"):
+            raise ValueError("not a final-test comparison")
+        return comparison, []
+    except (OSError, ValueError) as exc:
+        return None, [f"{path.name}: {exc}"]
+
+
+def final_rationale(comparison: dict) -> str:
+    """Explain the final selection from measured numbers only."""
+    rows = comparison["models"]
+    best = rows[0]
+    test = best["final_test"]
+    notes = [
+        f"**{best['model_id']}** ranks first on the locked test set with F1 {test['f1']:.4f} "
+        f"(ROC AUC {test['roc_auc']:.4f}, recall {test['recall']:.4f}, precision "
+        f"{test['precision']:.4f}). F1 is the protocol's selection metric, fixed before the test."
+    ]
+    bootstrap = comparison.get("best_vs_others_paired_bootstrap", {}).get("comparisons", {})
+    tied = [name for name, row in bootstrap.items() if row["ci95_low"] <= 0 <= row["ci95_high"]]
+    clear = [name for name in bootstrap if name not in tied]
+    if tied:
+        notes.append(
+            "Its F1 lead over " + ", ".join(f"**{name}**" for name in tied) + " is within "
+            "sampling noise: the 95% paired-bootstrap interval for the F1 difference includes "
+            "zero, so the test set does not show these models are worse."
+        )
+    if clear:
+        notes.append(
+            "It is ahead of " + ", ".join(f"**{name}**" for name in clear) + " beyond "
+            "sampling noise (the 95% interval excludes zero)."
+        )
+    gap = best["cv_minus_test_f1"]
+    notes.append(
+        f"Its CV F1 was {best['training_cv']['f1_mean']:.4f} ± {best['training_cv']['f1_std']:.4f}; "
+        f"the CV − test gap of {gap:+.4f} is "
+        + ("within one CV standard deviation, so there is no sign of overfitting."
+           if best["gap_within_one_cv_sd"]
+           else "larger than one CV standard deviation; treat its test score with caution.")
+    )
+    return " ".join(notes)
 
 
 def cv_comparison_frame(registry: dict) -> pd.DataFrame:
@@ -232,14 +282,17 @@ def importance_chart(data: pd.DataFrame, value: str, *, error: str | None = None
 # ------------------------------------------------------------------ sections
 
 
-def render_comparison(registry: dict, final_reports: dict) -> None:
+def render_comparison(registry: dict, final_reports: dict,
+                      final_comparison: dict | None = None) -> None:
     st.header("Model comparison")
-    frame = cv_comparison_frame(registry)
-    st.subheader("Training cross-validation")
-    st.caption("Five-fold stratified CV on the 2,283-row training partition. Ranked by mean F1, "
-               "the shared selection metric. OOF ROC AUC uses out-of-fold scores where available.")
-    st.dataframe(frame, hide_index=True, width="stretch")
-    st.markdown(cv_rationale(frame))
+    if registry:
+        frame = cv_comparison_frame(registry)
+        st.subheader("Training cross-validation")
+        st.caption("Five-fold stratified CV on the 2,283-row training partition. Ranked by mean "
+                   "F1, the shared selection metric. OOF ROC AUC uses out-of-fold scores where "
+                   "available.")
+        st.dataframe(frame, hide_index=True, width="stretch")
+        st.markdown(cv_rationale(frame))
 
     st.subheader("Locked final test")
     if not final_reports:
@@ -257,17 +310,56 @@ def render_comparison(registry: dict, final_reports: dict) -> None:
     if any(report["split"]["historical_test_already_seen"] for report in final_reports.values()):
         st.warning("SCRUM-6 records that the test rows were viewed during EDA. "
                    "Report this exposure with any final-test result.")
+    # CV numbers come from the registry entry, or else from the SCRUM-17
+    # comparison, which carries the SCRUM-15 CV results for unregistered models.
+    handoff_cv = {row["model_id"]: row["training_cv"]
+                  for row in (final_comparison or {}).get("models", [])}
     gaps = []
     for model_id in final_reports:
-        cv = registry.get(model_id, {}).get("metrics", {}).get("f1_mean")
+        metrics = registry.get(model_id, {}).get("metrics", {})
+        cv = metrics.get("f1_mean", handoff_cv.get(model_id, {}).get("f1_mean"))
+        sd = metrics.get("f1_std", handoff_cv.get(model_id, {}).get("f1_std"))
         test = evaluations[model_id]["metrics"]["f1"]
-        gaps.append({"Model": model_id, "CV F1 mean": cv, "Test F1": test,
-                     "CV − test": None if cv is None else cv - test})
+        gaps.append({"Model": model_id, "CV F1 mean": cv, "CV F1 SD": sd, "Test F1": test,
+                     "CV − test": None if cv is None else cv - test,
+                     "Gap within 1 CV SD": None if cv is None or sd is None
+                     else abs(cv - test) <= sd})
     st.markdown("**CV vs test (overfitting check)** — a large positive gap suggests the "
                 "tuned model fits the training folds better than unseen data.")
     st.dataframe(pd.DataFrame(gaps), hide_index=True, width="stretch")
     st.altair_chart(roc_chart({m: r["evaluation"]["roc_curve"] for m, r in final_reports.items()}),
                     width="stretch")
+    if final_comparison:
+        st.subheader("Selected model")
+        st.markdown(final_rationale(final_comparison))
+        render_selected_importance(final_comparison.get("selected_model_importance"))
+
+
+def render_selected_importance(importance: dict | None) -> None:
+    if not importance:
+        st.info("Feature importance for the selected model has not been computed yet.")
+        return
+    st.markdown(f"**Feature importance · {importance['model_id']}** — {importance['data']}.")
+    st.info(CAUSALITY_NOTE)
+    permutation = pd.DataFrame(importance["permutation_importance"]["features"]).rename(
+        columns={"feature": "Feature", "mean_drop": "Mean ROC AUC drop", "std_drop": "SD"})
+    charts = [("Permutation importance — held-out CV folds",
+               importance_chart(permutation, "Mean ROC AUC drop", error="SD",
+                                title="Mean drop in ROC AUC when shuffled"), permutation)]
+    if "gain_importance" in importance:
+        gain = pd.DataFrame(importance["gain_importance"]["by_source_field"]).rename(
+            columns={"feature": "Feature", "share": "Share of total gain"})
+        charts.append(("Gain importance — fitted model, per source field",
+                       importance_chart(gain, "Share of total gain", title="Share of total gain"),
+                       gain))
+    for column, (label, chart, _) in zip(st.columns(len(charts)), charts):
+        column.markdown(f"**{label}**")
+        column.altair_chart(chart, width="stretch")
+    with st.expander("Selected-model importance tables and limitations"):
+        for _, _, table in charts:
+            st.dataframe(table, hide_index=True, width="stretch")
+        for limitation in importance.get("limitations", []):
+            st.markdown(f"- {limitation}")
 
 
 def render_model_detail(entry: dict, final_report: dict | None) -> None:
@@ -372,13 +464,17 @@ def render_tuning(summary: dict) -> None:
 
 def render(*, root, selection, registry, **_):
     final_reports, problems = load_final_reports(Path(root))
-    for problem in problems:
+    final_comparison, comparison_problems = load_final_comparison(Path(root))
+    for problem in problems + comparison_problems:
         st.error(f"Final-test report rejected: {problem}")
-    if not registry:
+    if not registry and not final_reports:
         st.info("No tuned models are registered yet. Train a model to populate this page.")
         return
 
-    render_comparison(registry, final_reports)
+    render_comparison(registry, final_reports, final_comparison)
+    if not registry:
+        st.info("Model detail appears once the evaluated pipelines are registered (SCRUM-18).")
+        return
 
     # Default to the model chosen on Registry & Prediction, but keep this
     # picker page-local: browsing results must not change the shared selection

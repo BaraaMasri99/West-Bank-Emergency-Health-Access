@@ -86,11 +86,14 @@ def out_of_fold_analysis(
     *,
     threshold: float,
     repeats: int = PERMUTATION_REPEATS,
+    score_method: str = "predict_proba",
 ) -> dict[str, Any]:
     """Refit the selected configuration per CV fold; score and permute held-out folds.
 
     Returns the out-of-fold evaluation (confusion matrix and ROC from training
     CV, never the test set) and per-source-field permutation importance.
+    ``score_method`` is ``predict_proba`` (class-1 probability) or
+    ``decision_function`` (margin, e.g. SVM); ROC AUC accepts either.
     """
     scores = np.full(len(X_train), np.nan)
     drops: dict[str, list[float]] = {feature: [] for feature in X_train.columns}
@@ -100,7 +103,10 @@ def out_of_fold_analysis(
         )
         X_validation = X_train.iloc[validation_index]
         y_validation = y_train.iloc[validation_index]
-        scores[validation_index] = model.predict_proba(X_validation)[:, 1]
+        if score_method == "predict_proba":
+            scores[validation_index] = model.predict_proba(X_validation)[:, 1]
+        else:
+            scores[validation_index] = model.decision_function(X_validation)
         result = permutation_importance(
             model,
             X_validation,
@@ -115,7 +121,7 @@ def out_of_fold_analysis(
     if np.isnan(scores).any():
         raise ValueError("CV folds did not cover every training row exactly once.")
     evaluation = evaluate_binary_classifier(
-        y_train.tolist(), scores.tolist(), threshold=threshold
+        y_train.tolist(), scores.tolist(), threshold=threshold, score_method=score_method
     )
     permutation = sorted(
         (
