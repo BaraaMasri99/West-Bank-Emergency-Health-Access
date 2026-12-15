@@ -4,6 +4,6 @@
   "model_family": "svm",
   "evaluation_completed_at": "2026-12-15T13:31:22.766964+00:00",
   "artifact_sha256": "5a67d4878bf40242627676a028a3c20e47963a343ed638a1e295cffba1750f48",
-  "evaluation_comparison_sha256": "79c4c0f40057924f86ac62deaf166379ef0efb501d21f2bc65c456f1c1dcab85",
+  "evaluation_comparison_sha256": "93d24ecf8f31f2387e5d0f0a78ea7f9a269b12f4070e6cf2bfd5e802a3aa3006",
   "historical_test_already_seen": true
 }

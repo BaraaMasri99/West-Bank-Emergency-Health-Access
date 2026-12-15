@@ -74,7 +74,7 @@
   },
   "training_summary": {
     "source_model_family": "svm",
-    "evaluation_comparison_sha256": "79c4c0f40057924f86ac62deaf166379ef0efb501d21f2bc65c456f1c1dcab85",
+    "evaluation_comparison_sha256": "93d24ecf8f31f2387e5d0f0a78ea7f9a269b12f4070e6cf2bfd5e802a3aa3006",
     "registered_at": "2026-12-15T13:31:22.766964+00:00",
     "training_time_note": "The fitting time is not recorded by SCRUM-15. The registry timestamp records the evaluated bundle handoff.",
     "historical_test_already_seen": true,
