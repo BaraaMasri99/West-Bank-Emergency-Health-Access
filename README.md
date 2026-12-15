@@ -1,12 +1,37 @@
-# West-Bank-Emergency-Health-Access
-A GIS and machine learning tool for the West Bank that maps emergency facilities, estimates travel times and service coverage, simulates road closures, and predicts barriers to healthcare access.
+# West Bank Emergency Health Access
 
-## Shared data baseline
+This research prototype combines a Streamlit dashboard with a GIS Assistant. It uses historical GIS layers and synthetic PCBS-compatible household data. Travel estimates, simulated closures and model predictions are research outputs.
 
-The supplied data package is preserved under `data/`, including its original relative paths. Read [data/README.md](data/README.md) and [data/TEAM_DATA_NOTES.md](data/TEAM_DATA_NOTES.md) before use. This is a scaffold, not a completed application.
+## Run locally
 
-## MCP GIS data server
+Use Python 3.14 in an isolated environment. Install dependencies and launch the application from the repository root.
 
-Install dependencies with `python -m pip install -r requirements.txt`, then use this repository's `.vscode/mcp.json` in VS Code (or run `python -m emergency_health_access.runtime.mcp_server` from this project directory with `PYTHONPATH=src`). The server uses MCP stdio; its stdout is reserved for the protocol.
+```powershell
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
 
-The server exposes a validated source catalogue and read-only search tools. It does not publish raw geometries or make operational routing or clinical decisions. Read [docs/architecture/MCP_GIS_Core.md](docs/architecture/MCP_GIS_Core.md) for the architecture, data cautions, and draft contracts.
+- **Data Explorer** previews the packaged dataset or a synthetic CSV upload. Uploads stay in the current session and are used for preview only.
+- **Training & Tuning** shows recorded cross-validation and permits experiments on the frozen training partition.
+- **Results & Explainability** displays the published locked evaluation and its limits.
+- **Registry & Prediction** loads five evaluated bundles and selects the SVM winner by default.
+- **GIS Assistant** runs five scenarios. Its risk scenario defaults to the same SVM registry bundle as the prediction dashboard.
+
+## Streamlit Community Cloud
+
+Deploy `app.py` from `BaraaMasri99/West-Bank-Emergency-Health-Access`, branch `SCRUM-18-deploy-integrated-ml-gis-and-verify-predictions`. Set **Python 3.14** in Advanced settings. Keep `requirements.txt`, `packages.txt`, `artifacts` and the supplied data paths with the entrypoint. No app secrets are required for this research demo. [Streamlit deployment instructions](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
+
+The [SCRUM-18 release handoff](docs/handoffs/SCRUM-18.md) contains the registry contract, tested cases, screenshots and deployment status.
+
+## MCP and model runtime
+
+The stdio MCP server uses the same GIS services and prediction registry. Run it from the repository root.
+
+```powershell
+$env:PYTHONPATH = 'src;.'
+python -m emergency_health_access.runtime.mcp_server
+```
+
+The [runtime registry index](artifacts/evaluation/runtime_registry.json) identifies each versioned bundle and its load-test result. For a custom integration, initialize `RegistryPredictor` with `artifacts/models` and pass the selected model ID and a request matching [the prediction schema](schemas/prediction_request.schema.json). Keep each bundle's metadata and fitted pipeline together.
+
+See [GIS sources and limitations](data/TEAM_DATA_NOTES.md), [MCP architecture](docs/architecture/MCP_GIS_Core.md), and [SCRUM-21 GIS verification](docs/handoffs/SCRUM-21.md).

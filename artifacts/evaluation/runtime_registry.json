@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "selected_model_id": "svm-scrum17-5a67d4878bf4",
+  "comparison_sha256": "93d24ecf8f31f2387e5d0f0a78ea7f9a269b12f4070e6cf2bfd5e802a3aa3006",
+  "models": [
+    {
+      "model_id": "gaussian-nb-scrum17-f7ebbf4f2837",
+      "family": "gaussian_nb",
+      "selected": false,
+      "artifact_sha256": "f7ebbf4f2837e88913f5b33f16793990ef4d5733420dc390679e5e20bbf8d006",
+      "report": "artifacts/evaluation/final_test/gaussian_nb.json",
+      "score_method": "predict_proba",
+      "threshold": 0.5,
+      "load_test_status": "passed",
+      "parity_examples": 4,
+      "score_absolute_tolerance": 1e-12
+    },
+    {
+      "model_id": "decision-tree-scrum17-502b1288e3c6",
+      "family": "decision_tree",
+      "selected": false,
+      "artifact_sha256": "502b1288e3c6d290a9fd47946bf4e056baf8fe992375d9e89e05149489aface0",
+      "report": "artifacts/evaluation/final_test/decision_tree.json",
+      "score_method": "predict_proba",
+      "threshold": 0.5,
+      "load_test_status": "passed",
+      "parity_examples": 4,
+      "score_absolute_tolerance": 1e-12
+    },
+    {
+      "model_id": "random-forest-scrum17-0e717d9fe6ba",
+      "family": "random_forest",
+      "selected": false,
+      "artifact_sha256": "0e717d9fe6ba37fd7d2cdc2443a1ff67c98914f348c8a8c1dc09caf8c2368b1f",
+      "report": "artifacts/evaluation/final_test/random_forest.json",
+      "score_method": "predict_proba",
+      "threshold": 0.5,
+      "load_test_status": "passed",
+      "parity_examples": 4,
+      "score_absolute_tolerance": 1e-12
+    },
+    {
+      "model_id": "xgboost-scrum17-ad7be88e3ce2",
+      "family": "xgboost",
+      "selected": false,
+      "artifact_sha256": "ad7be88e3ce246eb2dd2c0c64da99a6df1c70e307625e6a2855157ffa076d0b2",
+      "report": "artifacts/evaluation/final_test/xgboost.json",
+      "score_method": "predict_proba",
+      "threshold": 0.5,
+      "load_test_status": "passed",
+      "parity_examples": 4,
+      "score_absolute_tolerance": 1e-12
+    },
+    {
+      "model_id": "svm-scrum17-5a67d4878bf4",
+      "family": "svm",
+      "selected": true,
+      "artifact_sha256": "5a67d4878bf40242627676a028a3c20e47963a343ed638a1e295cffba1750f48",
+      "report": "artifacts/evaluation/final_test/svm.json",
+      "score_method": "decision_function",
+      "threshold": 0.0,
+      "load_test_status": "passed",
+      "parity_examples": 4,
+      "score_absolute_tolerance": 1e-12
+    }
+  ]
+}

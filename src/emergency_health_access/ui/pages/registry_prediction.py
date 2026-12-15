@@ -16,11 +16,12 @@ def feature_input(field, spec, previous):
     return st.number_input(label, min_value=minimum, value=value, step=1)
 
 
-def render(*, selection, registry, predictor, **_):
+def render(*, selection, registry, predictor, preferred_model_id=None, **_):
     options = [None, *registry]
-    current = selection.model_id if selection.model_id in registry else None
-    model_id = st.selectbox("Registered model", options, index=options.index(current),
-                            format_func=lambda value: value or "Select a model")
+    current = selection.model_id if selection.model_id in registry else preferred_model_id
+    model_id = st.selectbox("Registered model", options, index=options.index(current) if current in options else 0,
+                            format_func=lambda value: f"{value} (selected by evaluation)"
+                            if value and value == preferred_model_id else value or "Select a model")
     selection.select_model(model_id)
     if not registry:
         st.info("No model artifacts are registered.")
@@ -32,7 +33,9 @@ def render(*, selection, registry, predictor, **_):
     selected = registry.get(model_id, {})
     runnable = predictor is not None and "artifact_file" in selected
     if runnable:
-        st.caption(f"Model version {selected['model_version']}  |  Trained {selected['trained_at']}")
+        date_label = ("Evaluated bundle registered" if selected.get("evaluation_stage") == "final_test"
+                      else "Trained")
+        st.caption(f"Model version {selected['model_version']} · {date_label} {selected['trained_at']}")
     request_schema = schema("prediction_request")
     feature_schema = request_schema["properties"]["features"]["properties"]
     previous = (selection.request or {}).get("features", {})
@@ -53,6 +56,7 @@ def render(*, selection, registry, predictor, **_):
         selection.request = request
         if runnable:
             selection.response = predict(predictor, registry[model_id], request)
+            st.success("Prediction completed.")
             st.json(selection.response)
         else:
             st.success("Prediction inputs validated.")

@@ -1,10 +1,12 @@
 """Shared navigation and per-browser-session selections."""
 from dataclasses import dataclass
+import json
 from pathlib import Path
 
 import streamlit as st
 
 from emergency_health_access.contracts.model_runtime import Predictor, load_registry
+from emergency_health_access.gis.access_risk import EVALUATED_MODEL
 from emergency_health_access.ui.pages import (
     data_explorer, gis_assistant, registry_prediction, results_explainability, training_tuning,
 )
@@ -59,4 +61,11 @@ def render(root: Path, predictor: Predictor | None = None, *, scenario_handlers=
     if mode == "GIS":
         gis_assistant.render(root=root, selection=selection, scenario_handlers=scenario_handlers)
     else:
-        PAGES[page].render(root=root, selection=selection, registry=registry, predictor=predictor)
+        preferred_model_id = None
+        if page == "Registry & Prediction" and (root / EVALUATED_MODEL).is_file():
+            try:
+                preferred_model_id = json.loads((root / EVALUATED_MODEL).read_text(encoding="utf-8"))["model_id"]
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                st.error(f"Selected model metadata unavailable. {exc}")
+        PAGES[page].render(root=root, selection=selection, registry=registry, predictor=predictor,
+                           preferred_model_id=preferred_model_id)
