@@ -199,7 +199,10 @@ class ScenarioRehearsal(unittest.TestCase):
         last_risk.set_value(True)
         next(button for button in app.button if button.label == "Rank candidate centres").click().run()
         self.assertFalse(app.exception)
-        self.assertTrue(any("last risk model returns decision scores" in item.value for item in app.error))
+        self.assertFalse(app.error)
+        ranking = app.session_state.gis_result["ranking"]
+        self.assertEqual(ranking["communities"]["with_risk_value"], 1)
+        self.assertGreater(ranking["weights"]["risk_benefit"], 0)
         last_risk = next(box for box in app.checkbox if box.label == "Use the last community risk aggregate for ranking")
         last_risk.set_value(False)
         self.button(app, "Rank candidate centres")

@@ -6,7 +6,7 @@ This task evaluates the five tuned pipelines from SCRUM-15 once on the locked 97
 
 All data is synthetic and PCBS-compatible. The results demonstrate the method. They are not PCBS observations or operational accuracy.
 
-> **Status: code ready, evaluation not run yet.** The five SCRUM-15 pipelines were saved with scikit-learn 1.10.0, but the team pin and the prediction runtime use 1.8.0. Under 1.8.0 the Decision Tree and Random Forest pipelines fail to load, and the other three load only with version warnings. The evaluation refuses to run until the installed version matches the saved pipelines. The team must agree on one version for both evaluation and deployment before the run.
+> **Status: evaluation completed once on 15 December 2026** with scikit-learn 1.8.0, using the SCRUM-15 pipelines re-saved under that version. Hamza ran it during SCRUM-21. The selected model is the SVM, registered in SCRUM-18 as `svm-scrum17-5a67d4878bf4`.
 
 ## Inputs
 
@@ -60,7 +60,24 @@ Runtime parity to review together: probabilities or margins and labels from `Reg
 
 ## Results
 
-_To be filled in after the single run._
+979 test rows, from `artifacts/evaluation/final_comparison.json`:
+
+| Rank | Model | Accuracy | Precision | Recall | F1 | ROC AUC | CV F1 | SVM's F1 lead (95% interval) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | SVM (selected) | 0.7967 | 0.8325 | 0.7296 | 0.7777 | 0.8733 | 0.7707 | — |
+| 2 | XGBoost | 0.7947 | 0.8382 | 0.7170 | 0.7729 | 0.8727 | 0.7731 | 0.0048 (-0.0110 to 0.0210) |
+| 3 | Random Forest | 0.7906 | 0.8223 | 0.7275 | 0.7720 | 0.8666 | 0.7729 | 0.0057 (-0.0090 to 0.0209) |
+| 4 | Gaussian Naive Bayes | 0.7937 | 0.8481 | 0.7023 | 0.7683 | 0.8504 | 0.7526 | 0.0093 (-0.0047 to 0.0243) |
+| 5 | Decision Tree | 0.7845 | 0.8292 | 0.7023 | 0.7605 | 0.8428 | 0.7603 | 0.0172 (0.0018 to 0.0346) |
+
+- **Selection.** The SVM ranks first on test F1, the metric fixed before the test. Its lead is clear only over the Decision Tree. The intervals for XGBoost, Random Forest and Gaussian Naive Bayes include zero, so those leads are within sampling noise.
+- **Overfitting.** Every model's CV-to-test F1 gap is within one CV standard deviation, so there is no sign of overfitting.
+- **Disclosure.** Earlier project analysis had already seen this test split (`historical_test_already_seen: true`). The result is not independent validation.
+
+## Report and slides
+
+- Report section: [M3_xgboost_final_evaluation.md](../report/M3_xgboost_final_evaluation.md)
+- Slides with speaker notes: [SCRUM-17-ML-Evaluation.pptx](SCRUM-17-ML-Evaluation.pptx)
 
 ## Files
 

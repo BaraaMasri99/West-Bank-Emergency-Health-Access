@@ -1,0 +1,74 @@
+{
+  "model_id": "svm-scrum17-5a67d4878bf4",
+  "records": 4,
+  "runtime_consistent": true,
+  "ready_for_handoff": true,
+  "checks": [
+    {
+      "check": "registered",
+      "passed": true,
+      "detail": "svm-scrum17-5a67d4878bf4 (scrum17-5a67d4878bf4)",
+      "handoff_only": false
+    },
+    {
+      "check": "sklearn_version",
+      "passed": true,
+      "detail": "registry 1.8.0, runtime 1.8.0",
+      "handoff_only": false
+    },
+    {
+      "check": "protocol_threshold",
+      "passed": true,
+      "detail": "decision_function with threshold 0.0",
+      "handoff_only": false
+    },
+    {
+      "check": "class_mapping",
+      "passed": true,
+      "detail": "{\"0\": \"No reported access difficulty\", \"1\": \"Reported access difficulty\"}",
+      "handoff_only": false
+    },
+    {
+      "check": "training_date",
+      "passed": true,
+      "detail": "2026-12-15T13:31:22.766964+00:00 The fitting time is not recorded by SCRUM-15. The registry timestamp records the evaluated bundle handoff.",
+      "handoff_only": false
+    },
+    {
+      "check": "load_test",
+      "passed": true,
+      "detail": "passed",
+      "handoff_only": false
+    },
+    {
+      "check": "evaluated_model",
+      "passed": true,
+      "detail": "evaluation_stage is 'final_test'; the handoff needs the SCRUM-17 final-test model",
+      "handoff_only": true
+    },
+    {
+      "check": "score_parity",
+      "passed": true,
+      "detail": "4 records; largest difference between tool, runtime and pipeline 0",
+      "handoff_only": false
+    },
+    {
+      "check": "class_parity",
+      "passed": true,
+      "detail": "0 class mismatch(es)",
+      "handoff_only": false
+    },
+    {
+      "check": "provenance_fields",
+      "passed": true,
+      "detail": "model, dates and warnings present on every record",
+      "handoff_only": false
+    },
+    {
+      "check": "explanation",
+      "passed": true,
+      "detail": "15 contributions for 15 inputs",
+      "handoff_only": false
+    }
+  ]
+}

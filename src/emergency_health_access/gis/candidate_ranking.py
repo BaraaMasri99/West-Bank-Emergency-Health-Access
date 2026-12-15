@@ -72,7 +72,8 @@ LIMITATIONS = [
     "Each candidate is assessed alone, added to the SCRUM-11 provisional centres; candidates are not combined.",
     "Communities that SCRUM-11 could not snap to the road network are excluded and reported, not treated as covered.",
     "Road connection means a road node within the snap limit and reachable communities; it does not verify site access.",
-    "Access risk enters the score only when community risk values are supplied by the caller.",
+    "Access risk enters the score only when community risk values are supplied by the caller. From Scenario 2 "
+    "it is the share of supplied records predicted to have access difficulty, not a population estimate.",
     "Candidate zones come from a synthetic pre-screening file and carry its warning.",
 ]
 
@@ -201,7 +202,7 @@ def _resolve_risk(root: Path, community_risk: Any, communities: list[dict]) -> t
     if community_risk is None:
         return {}, []
     if not isinstance(community_risk, dict):
-        raise ScenarioError("INVALID_RISK", "community_risk must map community IDs to probabilities.")
+        raise ScenarioError("INVALID_RISK", "community_risk must map community IDs to values from 0 to 1.")
     from emergency_health_access.gis.access_risk import resolve_community
 
     known = {c["place_id"] for c in communities}
@@ -209,7 +210,7 @@ def _resolve_risk(root: Path, community_risk: Any, communities: list[dict]) -> t
     for key, value in community_risk.items():
         if (not isinstance(value, (int, float)) or isinstance(value, bool)
                 or not math.isfinite(value) or not 0 <= value <= 1):
-            raise ScenarioError("INVALID_RISK", f"community_risk[{key}] must be a probability from 0 to 1.")
+            raise ScenarioError("INVALID_RISK", f"community_risk[{key}] must be a number from 0 to 1.")
         place = resolve_community(root, str(key))
         if place is None or place["place_id"] not in known:
             unknown += 1
@@ -220,11 +221,15 @@ def _resolve_risk(root: Path, community_risk: Any, communities: list[dict]) -> t
 
 
 def community_risk_from_aggregate(result: dict) -> dict:
-    """Convert a Scenario 2 community aggregate into community_risk input (unsuppressed only)."""
-    return {row["group_id"]: row["mean_probability_access_difficulty"]
+    """Convert a Scenario 2 community aggregate into community_risk input (unsuppressed only).
+
+    Uses the share of records predicted to have access difficulty. Every model
+    provides it, including the selected SVM, which returns no probability.
+    """
+    return {row["group_id"]: row["share_predicted_access_difficulty"]
             for row in result.get("rows", [])
             if result.get("aggregation_level") == "community" and not row["suppressed"]
-            and row["mean_probability_access_difficulty"] is not None}
+            and row["share_predicted_access_difficulty"] is not None}
 
 
 # --------------------------------------------------------------------------- network

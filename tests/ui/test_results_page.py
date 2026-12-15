@@ -187,10 +187,31 @@ class PageHelperTests(unittest.TestCase):
             "naive-bayes-20261212T101500Z-1a2b3c4d": "naive_bayes",
             "rf-20261212T101500Z-1a2b3c4d": "random_forest",
             "svm-test": "svm",
+            "gaussian-nb-scrum17-f7ebbf4f2837": "naive_bayes",
+            "decision-tree-scrum17-502b1288e3c6": "decision_tree",
+            "random-forest-scrum17-0e717d9fe6ba": "random_forest",
         }
         for model_id, family in cases.items():
             with self.subTest(model_id=model_id):
                 self.assertEqual(model_family(model_id), family)
+
+    def test_released_registry_page_is_complete_and_shows_every_final_report(self):
+        root = Path(__file__).resolve().parents[2]
+        index = json.loads((root / "artifacts/evaluation/runtime_registry.json").read_text(encoding="utf-8"))
+        app = app_for(root).run()
+        app.sidebar.radio[1].set_value("Results & Explainability").run()
+        for model in index["models"]:
+            with self.subTest(model=model["model_id"]):
+                picker = next(box for box in app.selectbox if box.label == "Model to explain")
+                picker.set_value(model["model_id"]).run()
+                self.assertFalse(app.exception, app.exception)
+                text = " ".join(item.value for item in [*app.markdown, *app.info])
+                self.assertNotIn("comparison is incomplete", text)
+                self.assertNotIn("provisional", text)
+                self.assertNotIn("no confusion matrix", text)
+                self.assertIn("Confusion matrix and ROC (locked final test)",
+                              [item.value for item in app.subheader])
+                self.assertEqual("No feature-importance analysis" not in text, model["selected"])
 
     def test_rationale_does_not_overclaim_a_gap_within_one_sd(self):
         frame = cv_comparison_frame({

@@ -159,8 +159,10 @@ class PlanningAndInputTests(unittest.TestCase):
 
     def test_scenario2_aggregate_converts_to_community_risk(self):
         aggregate = {"aggregation_level": "community", "rows": [
-            {"group_id": "A", "suppressed": False, "mean_probability_access_difficulty": 0.7},
-            {"group_id": "B", "suppressed": True, "mean_probability_access_difficulty": None},
+            {"group_id": "A", "suppressed": False, "share_predicted_access_difficulty": 0.7,
+             "mean_probability_access_difficulty": None},
+            {"group_id": "B", "suppressed": True, "share_predicted_access_difficulty": None,
+             "mean_probability_access_difficulty": None},
         ]}
         self.assertEqual(cr.community_risk_from_aggregate(aggregate), {"A": 0.7})
 

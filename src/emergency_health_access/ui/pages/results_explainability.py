@@ -44,7 +44,7 @@ CAUSALITY_NOTE = (
 )
 
 
-VERSION_SUFFIX = re.compile(r"^(?P<name>.+)-\d{8}T\d{6}Z-[0-9a-f]{8}$")
+VERSION_SUFFIX = re.compile(r"^(?P<name>.+)-(?:\d{8}T\d{6}Z-[0-9a-f]{8}|scrum17-[0-9a-f]{12})$")
 FAMILY_ALIASES = {
     "xgboost": "xgboost", "xgb": "xgboost",
     "svm": "svm", "svc": "svm",
@@ -59,7 +59,8 @@ def model_family(model_id: str) -> str:
 
     ``save_model`` IDs are ``<name>-<YYYYMMDDTHHMMSSZ>-<8 hex>`` and names may
     contain hyphens only, so ``random-forest-20261212T101500Z-1a2b3c4d`` maps to
-    ``random_forest``. IDs without a version suffix use their first segment.
+    ``random_forest``. The evaluated models SCRUM-18 registers are
+    ``<name>-scrum17-<12 hex>``. IDs without a version suffix use their first segment.
     """
     match = VERSION_SUFFIX.match(model_id)
     name = match.group("name") if match else model_id.split("-", 1)[0]
@@ -167,8 +168,8 @@ def cv_comparison_frame(registry: dict) -> pd.DataFrame:
     return frame.reset_index(drop=True)
 
 
-def cv_rationale(frame: pd.DataFrame) -> str:
-    """Explain the provisional CV ranking from measured numbers only."""
+def cv_rationale(frame: pd.DataFrame, *, final_test_done: bool = False) -> str:
+    """Explain the CV ranking from measured numbers only."""
     ranked = frame.dropna(subset=["CV F1 mean"])
     missing = [name for name in REQUIRED_FAMILIES if name not in set(frame.get("Family", []))]
     notes = []
@@ -199,6 +200,8 @@ def cv_rationale(frame: pd.DataFrame) -> str:
             + "."
         )
     notes.append(
+        "This is the training ranking only. The best model was selected on the locked final test, below."
+        if final_test_done else
         "This ranking is provisional. The best model is selected after the single locked "
         "final-test evaluation of all five tuned models (SCRUM-17)."
     )
@@ -292,7 +295,7 @@ def render_comparison(registry: dict, final_reports: dict,
                    "F1, the shared selection metric. OOF ROC AUC uses out-of-fold scores where "
                    "available.")
         st.dataframe(frame, hide_index=True, width="stretch")
-        st.markdown(cv_rationale(frame))
+        st.markdown(cv_rationale(frame, final_test_done=final_comparison is not None))
 
     st.subheader("Locked final test")
     if not final_reports:
@@ -487,7 +490,7 @@ def render(*, root, selection, registry, **_):
     report_id = model_id
     if final_comparison and entry.get("evaluation_stage") == "final_test":
         family = entry.get("training_summary", {}).get("source_model_family")
-        if family and family == final_comparison["selected_model"]:
+        if family in final_reports:
             report_id = family
     render_model_detail(entry, final_reports.get(report_id))
 

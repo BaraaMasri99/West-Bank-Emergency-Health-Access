@@ -205,11 +205,8 @@ def _render(service, selection, scenario_handlers):
     def rank(_request):
         risk = st.session_state.get("gis_community_risk") if use_risk else None
         if use_risk and not risk:
-            if st.session_state.get("gis_community_risk_score_method") == "decision_function":
-                raise GISError("INVALID_RISK", "The last risk model returns decision scores. "
-                               "Clear the risk option to rank by coverage, travel time and planning, "
-                               "or aggregate with a registered probability model.")
-            raise GISError("INVALID_RISK", "Run a community aggregation with reportable probabilities first.")
+            raise GISError("INVALID_RISK", "Run a community risk aggregation with enough records per "
+                           "community first, or clear the risk option.")
         return {"ranking": gis_results.rank_sites(service.root, ranking_threshold, risk)}
 
     handlers = {
@@ -242,7 +239,6 @@ def _render(service, selection, scenario_handlers):
             risk = result.get("risk")
             if risk and risk.get("aggregation_level") == "community":
                 st.session_state["gis_community_risk"] = community_risk_from_aggregate(risk)
-                st.session_state["gis_community_risk_score_method"] = risk["model"]["score_method"]
             result["cited_documents"] = gis_results.scenario_evidence(
                 service.root, result["scenario_id"], evidence_question,
             )

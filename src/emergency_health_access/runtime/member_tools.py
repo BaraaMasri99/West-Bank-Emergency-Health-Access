@@ -88,7 +88,7 @@ def register_member_tools(server, project_root: Path, *, trace_id: Callable, suc
         """Rank candidate emergency-centre zones. Results are indicative, not approved sites.
 
         Uses SCRUM-11 coverage gaps, modelled network travel time, GeoMOLG planning screens
-        and optional community_risk probabilities keyed by community or place ID.
+        and optional community_risk values (0 to 1) keyed by community or place ID.
         """
         return run(ctx, "candidates_ranked",
                    lambda: candidate_ranking.rank_candidates(

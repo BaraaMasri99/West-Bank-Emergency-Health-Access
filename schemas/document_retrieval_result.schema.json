@@ -8,6 +8,18 @@
     "evidence_type": {"const": "retrieved_documents"},
     "status": {"enum": ["supported", "partial", "insufficient_evidence"]},
     "answer": {"type": "string", "minLength": 1},
+    "answer_sources": {
+      "description": "Distinct documents quoted in the answer, each with its date or date note. Empty when evidence is insufficient.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["citation", "document_id", "title", "organization", "date"],
+        "properties": {
+          "citation": {"type": "integer", "minimum": 1},
+          "date": {"type": "string", "minLength": 1}
+        }
+      }
+    },
     "passages": {
       "type": "array",
       "items": {

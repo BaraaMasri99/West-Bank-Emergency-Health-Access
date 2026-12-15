@@ -323,6 +323,24 @@ def _best_sentence(text: str, terms: set) -> str:
     return max(sentences, key=lambda s: (len(terms & set(tokens(s))), -sentences.index(s)))
 
 
+def _answer_sources(citations: list[dict], numbers: list[int]) -> list[dict]:
+    """One entry per distinct document the answer quotes, with its date or date note."""
+    sources, seen = [], set()
+    for number in numbers:
+        citation = citations[number - 1]
+        if citation["document_id"] in seen:
+            continue
+        seen.add(citation["document_id"])
+        sources.append({
+            "citation": number,
+            "document_id": citation["document_id"],
+            "title": citation["title"],
+            "organization": citation["organization"],
+            "date": citation.get("publication_date") or citation.get("date_note") or "date unknown",
+        })
+    return sources
+
+
 def retrieve(root: Path, query: str, *, limit: int = 5) -> dict:
     """Return cited passages and an extractive, grounded answer or an insufficiency notice."""
     if not isinstance(query, str) or not query.strip():
@@ -359,6 +377,7 @@ def retrieve(root: Path, query: str, *, limit: int = 5) -> dict:
             "matched_terms": sorted(matched),
         })
 
+    answer_citations: list[int] = []
     if status == "insufficient_evidence":
         answer = INSUFFICIENT_MESSAGE
     else:
@@ -373,6 +392,7 @@ def retrieve(root: Path, query: str, *, limit: int = 5) -> dict:
             if score >= floor and sentence not in used:
                 used.add(sentence)
                 lines.append(f"{sentence} [{number}]")
+                answer_citations.append(number)
         answer = " ".join(lines) if lines else INSUFFICIENT_MESSAGE
         if status == "partial":
             answer = "The sources only partly cover this question. " + answer
@@ -383,6 +403,16 @@ def retrieve(root: Path, query: str, *, limit: int = 5) -> dict:
                         "evidence is limited to PCBS survey metadata and the source catalogue.")
     if any(c["document_id"].startswith("pcbs_") for c in citations):
         warnings.append("PCBS AHSS 2003 is historical (field period 2003-11-15 to 2004-01-07).")
+    answer_sources = _answer_sources(citations, answer_citations)
+    dates = {source["date"] for source in answer_sources}
+    if len(answer_sources) > 1 and len(dates) > 1:
+        # The engine cannot judge whether sources contradict each other; it can
+        # show that the answer mixes sources from different dates.
+        warnings.append(
+            "The answer cites documents from different dates ("
+            + "; ".join(f"[{s['citation']}] {s['title']}: {s['date']}" for s in answer_sources)
+            + "). Each sentence comes from its own cited source; check which source is current "
+            "before relying on any statement, and do not combine them.")
     return {
         "query": query,
         "evidence_type": "retrieved_documents",
@@ -390,6 +420,7 @@ def retrieve(root: Path, query: str, *, limit: int = 5) -> dict:
         "answer": answer,
         "grounding_note": GROUNDING_NOTE,
         "query_term_coverage": round(coverage, 4),
+        "answer_sources": answer_sources,
         "passages": passages,
         "citations": citations,
         "index": {k: index.report[k] for k in ("documents", "passages", "by_type")},

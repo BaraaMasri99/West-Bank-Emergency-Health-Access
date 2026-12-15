@@ -23,6 +23,7 @@ from pathlib import Path
 from statistics import median
 from typing import Any
 
+import sklearn
 from jsonschema.exceptions import ValidationError
 
 from emergency_health_access.contracts.model_runtime import (
@@ -153,6 +154,34 @@ def _fixture_payload(path: str) -> dict:
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+@lru_cache(maxsize=16)
+def _artifact_sha256(path: str, size: int, modified_ns: int) -> str:
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def _check_artifact(directory: Path, entry: dict) -> None:
+    """Report a missing, unloadable or altered model file as MODEL_UNAVAILABLE.
+
+    RegistryPredictor makes the same checks, but its errors are generic
+    ValueErrors that would otherwise surface as PREDICTION_FAILED. A model the
+    runtime cannot load is an availability problem, not a scoring failure.
+    """
+    model_id = entry["model_id"]
+    if entry.get("sklearn_version") != sklearn.__version__:
+        raise ScenarioError(
+            "MODEL_UNAVAILABLE",
+            f"{model_id} was saved with scikit-learn {entry.get('sklearn_version')}, "
+            f"but the runtime has {sklearn.__version__}.")
+    path = Path(directory) / model_id / entry["artifact_file"]
+    try:
+        stat = path.stat()
+    except OSError as exc:
+        raise ScenarioError("MODEL_UNAVAILABLE", f"The model file for {model_id} is missing.") from exc
+    if _artifact_sha256(str(path), stat.st_size, stat.st_mtime_ns) != entry.get("artifact_sha256"):
+        raise ScenarioError("MODEL_UNAVAILABLE",
+                            f"The model file for {model_id} does not match its registry checksum.")
+
+
 def resolve_model(root: Path, model_id: str | None = None):
     """Prefer an explicit override, then the packaged evaluated model, then legacy fixtures."""
     root = Path(root)
@@ -188,6 +217,7 @@ def resolve_model(root: Path, model_id: str | None = None):
             != selection.get("evaluation_comparison_sha256")
         ):
             raise ScenarioError("MODEL_UNAVAILABLE", "The registry entry differs from the evaluated GIS model.")
+        _check_artifact(directory, entry)
         return RegistryPredictor(directory), entry, "registry"
     path = root / FIXTURE_FILE
     if not path.is_file():
@@ -216,6 +246,9 @@ def _model_summary(entry: dict, mode: str) -> dict:
         "source_model_id": entry.get("source_model_id", entry["model_id"]),
         "data_status": entry["data_status"],
         "evaluation_stage": entry.get("evaluation_stage"),
+        "trained_at": entry.get("trained_at"),
+        "trained_at_note": (entry.get("training_summary") or {}).get("training_time_note"),
+        "sklearn_version": entry.get("sklearn_version"),
         "score_method": entry["score_method"],
         "threshold": entry["threshold"],
         "class_mapping": entry.get("class_mapping") or DEFAULT_CLASS_MAPPING,
