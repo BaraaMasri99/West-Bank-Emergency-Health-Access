@@ -155,7 +155,7 @@ class GISAppTests(unittest.TestCase):
         app.button[0].click().run()
         self.assertFalse(app.exception)
         self.assertEqual(app.session_state.gis_result["scenario_id"], "coverage")
-        self.assertEqual(app.session_state.gis_result["status"], "awaiting_backend")
+        self.assertEqual(app.session_state.gis_result["status"], "complete")
 
 
     def test_shared_map_renders_the_four_downstream_provider_outputs(self):

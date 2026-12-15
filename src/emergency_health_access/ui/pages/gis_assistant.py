@@ -1,7 +1,12 @@
 """Shared local GIS map and results for the five scenario interfaces."""
+from collections import Counter
+
 import pydeck as pdk
 import streamlit as st
 
+from emergency_health_access.gis.coverage import (
+    COVERAGE_COLORS, THRESHOLDS, coverage_view, load_coverage,
+)
 from emergency_health_access.gis.routing import FACILITY_CLASSES, GISError, routing_service
 from emergency_health_access.gis.scenario_requests import SCENARIOS, dispatch
 from emergency_health_access.registry.gis_catalog import CatalogError
@@ -35,7 +40,28 @@ def route_panel(data):
         st.warning(warning)
 
 
-def draw_map(service, primary, alternate, extra, picked):
+def coverage_panel(coverage):
+    threshold = st.radio("Coverage threshold (minutes)", THRESHOLDS, horizontal=True,
+                         key="gis_coverage_threshold")
+    rows = coverage_view(coverage, threshold)
+    counts = Counter(row["Coverage"] for row in rows)
+    for column, status in zip(st.columns(len(COVERAGE_COLORS)), COVERAGE_COLORS):
+        column.metric(status, counts[status])
+    metadata = coverage["metadata"]
+    st.caption(f"Baseline reviewed {metadata['review_date']} · "
+               f"Population reference {metadata['population_reference_year']} · "
+               "WGS84 community points (EPSG:4326)")
+    st.warning("Estimated origin-to-centre travel times use assumed road speeds and directions. "
+               "Facility availability is unknown. "
+               f"Communities beyond the {coverage['snap_limit']:g} m road-network snap limit are unassessed.")
+    st.dataframe(rows, hide_index=True, column_order=[
+        "Community", "Governorate", "Coverage", "Estimated minutes", "Network snap (m)",
+        "Community ID", "Nearest centre ID",
+    ])
+    return rows
+
+
+def draw_map(service, primary, alternate, extra, picked, *, coverage_rows=None):
     show_places = st.checkbox("Localities", value=True, key="gis_show_places")
     show_routes = st.checkbox("Routes", value=True, key="gis_show_routes")
     show_facility = st.checkbox("Route endpoints", value=True, key="gis_show_facility")
@@ -73,6 +99,21 @@ def draw_map(service, primary, alternate, extra, picked):
                                     get_line_color=color, get_fill_color=[*color, 70],
                                     line_width_min_pixels=2, point_radius_min_pixels=4))
             labels.append(f"Purple · {layer['label']}")
+    if coverage_rows:
+        points = [{
+            "place_id": row["Community ID"],
+            "name": f"{row['Community']} · {row['Coverage']}",
+            "status": row["Coverage"],
+            "position": [row["Longitude"], row["Latitude"]],
+            "color": COVERAGE_COLORS[row["Coverage"]],
+        } for row in coverage_rows]
+        layers.append(pdk.Layer("ScatterplotLayer", points, id="gis-coverage-community",
+                                get_position="position", get_fill_color="color",
+                                get_radius=140, radius_min_pixels=5, pickable=True))
+        st.caption("  |  ".join(f"{color} · {status}" for color, status in
+                              zip(("Teal", "Amber", "Red", "Grey"), COVERAGE_COLORS)))
+        center = None
+
     event = st.pydeck_chart(
         pdk.Deck(layers=layers, map_style=None, initial_view_state=pdk.ViewState(
             longitude=center["longitude"] if center else 35.24,
@@ -91,7 +132,15 @@ def draw_map(service, primary, alternate, extra, picked):
 def render(*, root, selection, scenario_handlers=None, **_):
     try:
         service = routing_service(root)
-        _render(service, selection, scenario_handlers)
+
+        def baseline_coverage(_request):
+            try:
+                return {"coverage": load_coverage(root)}
+            except (OSError, ValueError) as exc:
+                raise GISError("COVERAGE_DATA_UNAVAILABLE", f"Coverage data unavailable. {exc}") from exc
+
+        handlers = {"coverage": baseline_coverage, **(scenario_handlers or {})}
+        _render(service, selection, handlers)
     except (CatalogError, OSError, ValueError) as exc:
         st.error(f"GIS data unavailable. {exc}")
 
@@ -123,7 +172,10 @@ def _render(service, selection, scenario_handlers):
                                       if value else "Any emergency-indicated facility")
         find_alternate = st.checkbox("Show an alternate route if available", value=True)
         submitted = st.form_submit_button("Run GIS request")
-    if submitted:
+        show_coverage = st.form_submit_button("Show coverage gaps")
+    if show_coverage:
+        query = "coverage"
+    if submitted or show_coverage:
         st.session_state.pop("gis_result", None)
         try:
             if query.strip():
@@ -150,6 +202,7 @@ def _render(service, selection, scenario_handlers):
 
     result = st.session_state.get("gis_result", {})
     primary, alternate = result.get("route"), result.get("alternate")
+    coverage_rows = None
     if result:
         st.subheader(SCENARIOS[result["scenario_id"]])
         if primary:
@@ -165,10 +218,12 @@ def _render(service, selection, scenario_handlers):
                 st.info("Scenario selected. Results will appear when its backend is connected.")
             for warning in result.get("warnings", []):
                 st.warning(warning)
+            if result.get("coverage") is not None:
+                coverage_rows = coverage_panel(result["coverage"])
             if result.get("rows"):
                 st.dataframe(result["rows"])
             show_evidence(result.get("evidence", []))
-    draw_map(service, primary, alternate, result.get("layers", []), place)
+    draw_map(service, primary, alternate, result.get("layers", []), place, coverage_rows=coverage_rows)
 
     spatial = [s for s in service.sources.values() if s.geometry_type != "none"]
     if spatial:
