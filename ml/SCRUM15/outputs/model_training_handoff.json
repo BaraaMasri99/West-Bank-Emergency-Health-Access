@@ -16,9 +16,9 @@
     "models": {
         "decision_tree": {
             "pipeline_path": "ml/SCRUM15/outputs/decision_tree.joblib",
-            "pipeline_sha256": "d5759ac808461eb1c6144ab396384ca9ab5f202197ff45a34a40fb5380a0efe5",
+            "pipeline_sha256": "502b1288e3c6d290a9fd47946bf4e056baf8fe992375d9e89e05149489aface0",
             "results_path": "ml/SCRUM15/outputs/decision_tree_results.json",
-            "results_sha256": "412c3a0a02693dfbf90e2f48d5c309ab164bd8738df6d977acbfb11a778b8999",
+            "results_sha256": "2b96bd65110017d0b4c3047b3b02aa516831d7b9af60efd4168a56b280c1ebbb",
             "baseline": {
                 "accuracy_mean": 0.6951408883258475,
                 "accuracy_std": 0.015066292924465258,
@@ -63,17 +63,17 @@
             "score_method": "predict_proba",
             "threshold": 0.5,
             "environment": {
-                "python": "3.14.0",
-                "scikit_learn": "1.10.0",
+                "python": "3.14.10",
+                "scikit_learn": "1.8.0",
                 "numpy": "2.5.5",
                 "pandas": "3.1.2"
             }
         },
         "random_forest": {
             "pipeline_path": "ml/SCRUM15/outputs/random_forest.joblib",
-            "pipeline_sha256": "0dfcefb81cd33557f9965f26390df671851a97f5d5ed90fc1c32f5c293c59305",
+            "pipeline_sha256": "0e717d9fe6ba37fd7d2cdc2443a1ff67c98914f348c8a8c1dc09caf8c2368b1f",
             "results_path": "ml/SCRUM15/outputs/random_forest_results.json",
-            "results_sha256": "cca68998f6a02da1a2744f67636d6ba152bf2f14af66ab9896c4baf32ad160d4",
+            "results_sha256": "9e379e3f8295b99f8c7acd6fa6dee5bc367a5b7b02f7b3b7106788bd398d3d09",
             "baseline": {
                 "accuracy_mean": 0.778787093554455,
                 "accuracy_std": 0.019255128357330124,
@@ -120,17 +120,17 @@
             "score_method": "predict_proba",
             "threshold": 0.5,
             "environment": {
-                "python": "3.14.0",
-                "scikit_learn": "1.10.0",
+                "python": "3.14.10",
+                "scikit_learn": "1.8.0",
                 "numpy": "2.5.5",
                 "pandas": "3.1.2"
             }
         },
         "gaussian_nb": {
             "pipeline_path": "ml/SCRUM15/outputs/gaussian_nb/gaussian_nb.joblib",
-            "pipeline_sha256": "6b45360b149bb154029cec15b7b7de79eac5c04ea91d300948073e029f7913e2",
+            "pipeline_sha256": "f7ebbf4f2837e88913f5b33f16793990ef4d5733420dc390679e5e20bbf8d006",
             "results_path": "ml/SCRUM15/outputs/gaussian_nb/gaussian_nb_results.json",
-            "results_sha256": "60c2c4ad5d093bba7098221084811ba3f4ed15b088c8c0b5ec43f43692bdfac8",
+            "results_sha256": "11da2b5f3e95ff9ee9bbad496d8df38d26088ebebd51c2e36a750c0b81da94b0",
             "baseline": {
                 "accuracy_mean": 0.7805443587085876,
                 "accuracy_std": 0.017488822860948425,
@@ -160,17 +160,17 @@
             "score_method": "predict_proba",
             "threshold": 0.5,
             "environment": {
-                "python": "3.14.0",
-                "scikit_learn": "1.10.0",
+                "python": "3.14.10",
+                "scikit_learn": "1.8.0",
                 "numpy": "2.5.5",
                 "pandas": "3.1.2"
             }
         },
         "xgboost": {
             "pipeline_path": "ml/SCRUM15/outputs/xgboost.joblib",
-            "pipeline_sha256": "8e51438f43b74854ef2adc4df2e13f1aac93487aa908b1a753901da2f2f23f03",
+            "pipeline_sha256": "ad7be88e3ce246eb2dd2c0c64da99a6df1c70e307625e6a2855157ffa076d0b2",
             "results_path": "ml/SCRUM15/outputs/xgboost_results.json",
-            "results_sha256": "c5a252de0e09655d9f6609c30d6d6f28c0262517cba8f73de31e1efb495d379f",
+            "results_sha256": "7e160bf118b91e334aa367177d6424d7b3e58579db831ba49dc9a6f2d2041676",
             "baseline": {
                 "accuracy_mean": 0.763020653384007,
                 "accuracy_std": 0.018698904828000247,
@@ -226,17 +226,17 @@
             "score_method": "predict_proba",
             "threshold": 0.5,
             "environment": {
-                "python": "3.14.0",
-                "scikit_learn": "1.10.0",
+                "python": "3.14.10",
+                "scikit_learn": "1.8.0",
                 "numpy": "2.5.5",
                 "pandas": "3.1.2"
             }
         },
         "svm": {
             "pipeline_path": "ml/SCRUM15/outputs/svm.joblib",
-            "pipeline_sha256": "d114e9b6d40518aa7c3b92889bf2f8ea2306c1c2257d1a9c558357b833034abf",
+            "pipeline_sha256": "5a67d4878bf40242627676a028a3c20e47963a343ed638a1e295cffba1750f48",
             "results_path": "ml/SCRUM15/outputs/svm_results.json",
-            "results_sha256": "739c5f5411f1bd7ef91d721d383fc38a6a4dc2974fcbec835bf06f9667188335",
+            "results_sha256": "2c102bb7fee61a622d4d7c8f2b34e6d7ffe3ef99cae47bcae2adde8204c8d40d",
             "baseline": {
                 "accuracy_mean": 0.7884323774425122,
                 "accuracy_std": 0.025697645455081377,
@@ -322,8 +322,8 @@
             "score_method": "decision_function",
             "threshold": 0.0,
             "environment": {
-                "python": "3.14.0",
-                "scikit_learn": "1.10.0",
+                "python": "3.14.10",
+                "scikit_learn": "1.8.0",
                 "numpy": "2.5.5",
                 "pandas": "3.1.2"
             }
