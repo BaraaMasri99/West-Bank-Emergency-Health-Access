@@ -227,3 +227,12 @@ Assets/
 /.vscode/
 *.bak
 /ha no Mahou wa Tokubetsu desu 2nd Season
+
+# GIS project local files
+*.py[cod]
+.venv/
+.env.*
+!.env.example
+.ipynb_checkpoints/
+*.gpkg-wal
+*.gpkg-shm
