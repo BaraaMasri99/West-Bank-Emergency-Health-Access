@@ -19,6 +19,8 @@ python -m streamlit run app.py
 
 ## Streamlit Community Cloud
 
+[Open the deployed research demo](https://west-bank-emergency-health-access.streamlit.app/) · [SCRUM-18 release report](docs/handoffs/SCRUM-18.md)
+
 Deploy `app.py` from `ML-Health-Access/West-Bank-Emergency-Health-Access`, branch `SCRUM-18-deploy-integrated-ml-gis-and-verify-predictions`. Set **Python 3.14** in Advanced settings. Keep `requirements.txt`, `packages.txt`, `artifacts` and the supplied data paths with the entrypoint. No app secrets are required for this research demo. [Streamlit deployment instructions](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
 
 The [SCRUM-18 release handoff](docs/handoffs/SCRUM-18.md) contains the registry contract, tested cases, screenshots and deployment status.

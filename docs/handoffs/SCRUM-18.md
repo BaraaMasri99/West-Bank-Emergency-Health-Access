@@ -2,7 +2,7 @@
 
 [SCRUM-18 acceptance criteria](https://baraamasri99.atlassian.net/browse/SCRUM-18) · [SCRUM-21 GIS integration](SCRUM-21.md)
 
-**Release status:** The candidate passed Windows and Linux verification. The authenticated deployer has repository Admin access. Streamlit Community Cloud requires the GitHub organization owner to approve the Streamlit OAuth app before deployment.
+**Release status.** Deployed and verified on 15 December 2026. [Open the Streamlit Community Cloud app](https://west-bank-emergency-health-access.streamlit.app/).
 
 ## Registry handoff for Basel
 
@@ -36,7 +36,7 @@ python -m emergency_health_access.runtime.evaluated_registry
 | Cross-platform prediction parity | **20** per-model predictions, covering four synthetic profiles for each of five models, matched across the saved pipelines, the Windows app environment and Linux rehearsal within **1e-12**. Classes matched exactly. |
 | Dashboard and GIS parity | Both views used the selected SVM and returned class **0** for the shared browser demo input. The dashboard margin was **−1.8317234168899217**. The GIS display rounded it to **−1.8317**. Automated tests compared the full value. |
 | Automated checks | **142 app tests** and **23 dependency tests** passed. The Debian Linux container installed the pinned requirements and returned `ok` at `/_stcore/health`. |
-| Hosted verification | Pending organization approval of the Streamlit OAuth app. Record the hosted URL after deployment and rerun the browser and parity checks there. |
+| Hosted verification | All four ML pages and GIS opened. A one-row synthetic CSV produced a 17-column clean preview with zero invalid rows. A malformed CSV reported missing columns and removing it restored the 3,278-row sample. An impossible household count was rejected and corrected input returned a prediction. GIS returned results for routing, coverage, a simulated closure, candidate-centre ranking, and household access risk. |
 
 ![Local valid upload](scrum-18-evidence/local-upload.jpg)
 
@@ -48,9 +48,23 @@ python -m emergency_health_access.runtime.evaluated_registry
 
 ## Cloud verification and team rehearsal
 
-In GitHub, an organization owner can review Streamlit under **Settings → Third-party Access → OAuth app policy**. [GitHub's OAuth approval instructions](https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/approving-oauth-apps-for-your-organization)
+The organization owner approved the Streamlit integration. Streamlit built the named release branch from the organization repository and installed the deployment dependencies on Python 3.14.11.
 
-Deploy `app.py` from `ML-Health-Access/West-Bank-Emergency-Health-Access`, branch `SCRUM-18-deploy-integrated-ml-gis-and-verify-predictions` with Python 3.14. After the health endpoint responds, open the app in a clean browser session and follow this rehearsal sequence using synthetic inputs.
+Streamlit serves `app.py` from `ML-Health-Access/West-Bank-Emergency-Health-Access`, branch `SCRUM-18-deploy-integrated-ml-gis-and-verify-predictions`. The full hosted dashboard scores for one synthetic profile matched the local runtime within `1e-12`. All five classes and score methods matched.
+
+| Hosted model | Class | Score |
+| --- | ---: | ---: |
+| Gaussian Naive Bayes | 0 | 0.00002618701097978515 |
+| Decision Tree | 0 | 0.1388888888888889 |
+| Random Forest | 0 | 0.31873748321735557 |
+| XGBoost | 0 | 0.28117698431015015 |
+| SVM | 0 | −1.8317234168899217 |
+
+[Hosted dashboard prediction screenshot](scrum-18-evidence/cloud-prediction.jpg)
+
+### Team rehearsal checklist
+
+Use the hosted app and synthetic inputs for the five-person rehearsal.
 
 | Person | Rehearsal check |
 | --- | --- |
