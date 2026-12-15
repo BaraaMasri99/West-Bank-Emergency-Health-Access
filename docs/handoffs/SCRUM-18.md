@@ -2,7 +2,7 @@
 
 [SCRUM-18 acceptance criteria](https://baraamasri99.atlassian.net/browse/SCRUM-18) · [SCRUM-21 GIS integration](SCRUM-21.md)
 
-**Release status:** The candidate passed Windows and Linux verification. Streamlit Community Cloud sign-in and verification at the hosted URL are pending.
+**Release status:** The candidate passed Windows and Linux verification. The authenticated deployer has repository Admin access. Streamlit Community Cloud requires the GitHub organization owner to approve the Streamlit OAuth app before deployment.
 
 ## Registry handoff for Basel
 
@@ -36,7 +36,7 @@ python -m emergency_health_access.runtime.evaluated_registry
 | Cross-platform prediction parity | **20** per-model predictions, covering four synthetic profiles for each of five models, matched across the saved pipelines, the Windows app environment and Linux rehearsal within **1e-12**. Classes matched exactly. |
 | Dashboard and GIS parity | Both views used the selected SVM and returned class **0** for the shared browser demo input. The dashboard margin was **−1.8317234168899217**. The GIS display rounded it to **−1.8317**. Automated tests compared the full value. |
 | Automated checks | **142 app tests** and **23 dependency tests** passed. The Debian Linux container installed the pinned requirements and returned `ok` at `/_stcore/health`. |
-| Hosted verification | Pending authentication and deployment to Streamlit Community Cloud. Record the hosted URL and rerun the browser and parity checks there. |
+| Hosted verification | Pending organization approval of the Streamlit OAuth app. Record the hosted URL after deployment and rerun the browser and parity checks there. |
 
 ![Local valid upload](scrum-18-evidence/local-upload.jpg)
 
@@ -48,7 +48,9 @@ python -m emergency_health_access.runtime.evaluated_registry
 
 ## Cloud verification and team rehearsal
 
-Deploy `app.py` from branch `SCRUM-18-deploy-integrated-ml-gis-and-verify-predictions` with Python 3.14. After the health endpoint responds, open the app in a clean browser session and follow this rehearsal sequence using synthetic inputs.
+In GitHub, an organization owner can review Streamlit under **Settings → Third-party Access → OAuth app policy**. [GitHub's OAuth approval instructions](https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/approving-oauth-apps-for-your-organization)
+
+Deploy `app.py` from `ML-Health-Access/West-Bank-Emergency-Health-Access`, branch `SCRUM-18-deploy-integrated-ml-gis-and-verify-predictions` with Python 3.14. After the health endpoint responds, open the app in a clean browser session and follow this rehearsal sequence using synthetic inputs.
 
 | Person | Rehearsal check |
 | --- | --- |
