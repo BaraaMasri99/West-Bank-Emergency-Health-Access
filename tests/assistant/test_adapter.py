@@ -83,6 +83,21 @@ class ScenarioTests(AdapterCase):
             self.assertIn(str(expected), result["answer"])
             self.assertEqual(len(result["result"]["data"]["rows"]), 850)
 
+    def test_locality_coverage_keeps_the_authoritative_direction(self):
+        cases = (
+            ("اعرض تغطية نابلس خلال ٢٠ دقيقة", "نابلس", "من هذا التجمع إلى مركز الطوارئ"),
+            ("Coverage for Nablus within 20 minutes", "Nablus", "from this community to the emergency centre"),
+        )
+        for prompt, place, direction in cases:
+            with self.subTest(prompt=prompt):
+                self.provider.requests.clear()
+                result = self.ask(prompt, call("get_coverage_baseline", place=place, threshold_min=20),
+                                  say("It takes 0.632 minutes to travel to the community."))
+                self.assertEqual(result["answer_source"], "local")
+                self.assertIn(direction, result["answer"])
+                self.assertIn("0.632", result["answer"])
+                self.assertEqual(len(self.provider.requests), 1)
+
     def test_closure_is_labelled_hypothetical(self):
         for question in ("قارن الإغلاق الافتراضي VCL_0018 مع الوضع الأساسي", "Compare closure VCL_0018"):
             result = self.ask(question, call("get_road_closure_comparison", closure_id="VCL_0018"))

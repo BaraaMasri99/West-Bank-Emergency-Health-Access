@@ -153,7 +153,9 @@ class AskGIS:
         summary = tools.summarize(tool, data, place)
         empty = data.get("status") == "insufficient_evidence" or data.get("passages") == []
         answer, source = messages.local_answer(tool, scenario, summary, lang), "local"
-        if self.explain and not empty and tool not in tools.RISK_TOOLS:
+        # A numeric match does not verify which way a selected community's journey goes.
+        explains_community_coverage = tool == "get_coverage_baseline" and summary.get("selected_community")
+        if self.explain and not empty and tool not in tools.RISK_TOOLS and not explains_community_coverage:
             written = self._explain(turn, summary, warnings, lang)
             if written:
                 answer, source = written, "model"

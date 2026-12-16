@@ -124,13 +124,19 @@ def _route(s, ar):
 
 def _coverage(s, ar):
     place = s["selected_community"]
-    if ar:
+    extra = ""
+    if place:
         status = {COVERED: "ضمن الحد", OUTSIDE: "خارج الحد", UNREACHABLE: "غير متصل بالشبكة"}
-        extra = f" {place['name']}: {status.get(place['status'], 'غير مُقيّم')}." if place else ""
+        status_label = status.get(place["status"], "غير مُقيّم") if ar else place["status"].lower()
+        extra = f" {place['name']}: {status_label}."
+        minutes = place["estimated_minutes"]
+        if minutes is not None:
+            extra += (f" الزمن المقدّر من هذا التجمع إلى مركز الطوارئ: {minutes:g} دقيقة." if ar else
+                      f" Estimated travel time from this community to the emergency centre: {minutes:g} min.")
+    if ar:
         return (f"ضمن {s['threshold_minutes']} دقيقة: {s['within_threshold']} من "
                 f"{s['communities_total']} تجمعًا. خارج الحد: {s['over_threshold']}، غير متصل: "
                 f"{s['unreachable']}، غير مُقيّم: {s['unassessed']}.{extra} الأزمنة مقدّرة وليست مباشرة.")
-    extra = f" {place['name']}: {place['status'].lower()}." if place else ""
     return (f"Within {s['threshold_minutes']} minutes: {s['within_threshold']} of "
             f"{s['communities_total']} communities. Over the limit: {s['over_threshold']}; unreachable: "
             f"{s['unreachable']}; unassessed: {s['unassessed']}.{extra} Times are modelled, not live.")
