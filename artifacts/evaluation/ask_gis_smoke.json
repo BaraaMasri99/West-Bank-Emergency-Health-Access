@@ -1,0 +1,154 @@
+{
+  "run_at": "2026-12-16T17:05:22.772742+00:00",
+  "cases": [
+    {
+      "question": "وين أقرب مستشفى من نابلس؟",
+      "passed": true,
+      "expected": {
+        "status": "answered",
+        "tool": "nearest_facility"
+      },
+      "status": "answered",
+      "answer": "أقرب مستشفى من نابلس هو المستشفى الوطني، على بُعد حوالي 376 مترًا (0.38 كم) من نقطة الأصل. الوقت المقدَّر للوصول إليه نحو 0.63 دقيقة عبر طريق رئيسي. تجدر الإشارة إلى أن سرعات الطرق والاتجاهات مبنية على افتراضات نموذجية وليست ظروفًا حية، كما أن تاريخ بيانات المنشأة غير معروف وقدرة الطوارئ المذكورة هي مؤشر من المصدر فقط.",
+      "answer_source": "model",
+      "error": null,
+      "tool_calls": [
+        {
+          "tool": "nearest_facility",
+          "purpose": "scenario",
+          "arguments": {
+            "origin": {
+              "longitude": 35.26007917,
+              "latitude": 32.22176064
+            },
+            "facility_class": "hospital"
+          },
+          "status": "ok",
+          "error_code": null,
+          "trace_id": "2"
+        }
+      ],
+      "provider": {
+        "name": "openrouter",
+        "model": "z-ai/glm-5.3:free"
+      },
+      "request_id": "0d777284-a572-4cdb-ba48-5358c12e57b4"
+    },
+    {
+      "question": "Show coverage within 10 minutes",
+      "passed": true,
+      "expected": {
+        "status": "answered",
+        "tool": "get_coverage_baseline"
+      },
+      "status": "answered",
+      "answer": "The 10-minute threshold analysis includes 850 communities, with 455 within the threshold. 188 communities are over the threshold, 46 are unreachable, and 161 are unassessed. Travel times are modelled from assumed road speeds and directions and are not live. Communities beyond the 500.0 meter road snap limit are unassessed, and facility availability is unknown.",
+      "answer_source": "model",
+      "error": null,
+      "tool_calls": [
+        {
+          "tool": "get_coverage_baseline",
+          "purpose": "scenario",
+          "arguments": {
+            "threshold_min": 10
+          },
+          "status": "ok",
+          "error_code": null,
+          "trace_id": "2"
+        },
+        {
+          "tool": "get_gis_source",
+          "purpose": "citation",
+          "arguments": {
+            "source_id": "community_population_2017"
+          },
+          "status": "ok",
+          "error_code": null,
+          "trace_id": "4"
+        },
+        {
+          "tool": "get_gis_source",
+          "purpose": "citation",
+          "arguments": {
+            "source_id": "community_boundaries_2017"
+          },
+          "status": "ok",
+          "error_code": null,
+          "trace_id": "5"
+        }
+      ],
+      "provider": {
+        "name": "openrouter",
+        "model": "z-ai/glm-5.3:free"
+      },
+      "request_id": "509c93d4-7194-4e47-8286-bf16689df93c"
+    },
+    {
+      "question": "خلّي نفس المنطقة وغيّر التغطية إلى 20 دقيقة",
+      "passed": true,
+      "expected": {
+        "status": "answered",
+        "tool": "get_coverage_baseline"
+      },
+      "status": "answered",
+      "answer": "النتائج نموذجية ومؤرخة في 14 ديسمبر 2026، وليست مباشرة أو معتمدة. من بين 850 مجتمعاً، وصل 613 مجتمعاً خلال 20 دقيقة، وتجاوز 30 مجتمعاً العتبة، و46 مجتمعاً غير قابل للوصول، و161 مجتمعاً غير خاضع للتقييم. حد التقاط الطرق كان 500 متر، ولم يتم اختيار مجتمع معين.",
+      "answer_source": "model",
+      "error": null,
+      "tool_calls": [
+        {
+          "tool": "get_coverage_baseline",
+          "purpose": "scenario",
+          "arguments": {
+            "threshold_min": 20
+          },
+          "status": "ok",
+          "error_code": null,
+          "trace_id": "2"
+        },
+        {
+          "tool": "get_gis_source",
+          "purpose": "citation",
+          "arguments": {
+            "source_id": "community_population_2017"
+          },
+          "status": "ok",
+          "error_code": null,
+          "trace_id": "4"
+        },
+        {
+          "tool": "get_gis_source",
+          "purpose": "citation",
+          "arguments": {
+            "source_id": "community_boundaries_2017"
+          },
+          "status": "ok",
+          "error_code": null,
+          "trace_id": "5"
+        }
+      ],
+      "provider": {
+        "name": "openrouter",
+        "model": "nvidia/nemotron-3.5-super-vl:free"
+      },
+      "request_id": "15978144-fb3a-433f-8e19-a231bfbcd86d"
+    },
+    {
+      "question": "وين أقرب مستشفى؟",
+      "passed": true,
+      "expected": {
+        "status": "clarification",
+        "tool": null
+      },
+      "status": "clarification",
+      "answer": "من أي منطقة أو موقع تريد معرفة أقرب مستشفى؟",
+      "answer_source": "local",
+      "error": null,
+      "tool_calls": [],
+      "provider": {
+        "name": "openrouter",
+        "model": "nvidia/nemotron-3.5-super-vl:free"
+      },
+      "request_id": "a67c62f3-8db8-44de-9d17-76d8a0be2775"
+    }
+  ]
+}
