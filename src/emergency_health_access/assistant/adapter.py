@@ -168,6 +168,8 @@ class AskGIS:
         visible = {"study_area": c["study_area"], "active_place": c["active_place"], "facility_id": c["facility_id"],
                    "facility_class": c["facility_class"], "scenario_id": c["scenario_id"], "closure_id": c["closure_id"],
                    "threshold_min": c["measurement"]["threshold_min"], "pending": c["pending"],
+                   "measurement": c["measurement"], "reference_period": c["reference_period"],
+                   "source_ids": c["source_ids"],
                    "app_holds_risk_record": turn.risk_input is not None}
         reply = self.provider.complete([
             {"role": "system", "content": messages.SELECT_PROMPT},
