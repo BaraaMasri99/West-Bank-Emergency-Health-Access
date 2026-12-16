@@ -58,6 +58,9 @@ def evaluate_overfitting(model, params, X, y, folds):
 
 def main():
 
+    output_path = OUTPUT_DIR / "overfitting_analysis.json"
+    if output_path.exists():
+        raise FileExistsError(output_path)
     X, y = load_training_data()
     folds = make_cv_splits(X, y)
 
@@ -91,12 +94,8 @@ def main():
             )
         }
 
-    output_path = OUTPUT_DIR / "overfitting_analysis.json"
-
-    output_path.write_text(
-        json.dumps(all_results, indent=4, allow_nan=False),
-        encoding="utf-8"
-    )
+    with output_path.open("x", encoding="utf-8") as output:
+        json.dump(all_results, output, indent=4, allow_nan=False)
 
     print(json.dumps(all_results, indent=4))
 

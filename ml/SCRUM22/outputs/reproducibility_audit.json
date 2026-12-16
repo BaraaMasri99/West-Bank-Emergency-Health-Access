@@ -1,0 +1,364 @@
+{
+  "status": "PASS",
+  "scope": "Saved evidence and training-only predictions; no retraining",
+  "historical_test_already_seen": true,
+  "verification_environment": {
+    "python": "3.14.0",
+    "scikit-learn": "1.8.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0",
+    "xgboost": "3.4.1",
+    "PyYAML": "6.0.4",
+    "jsonschema": "4.26.0",
+    "streamlit": "1.68.0"
+  },
+  "evaluation_environment": {
+    "python": "3.14.3",
+    "scikit_learn": "1.8.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "selected": "svm",
+  "models": {
+    "svm": {
+      "candidates": 112,
+      "training_environment": {
+        "python": "3.14.10",
+        "scikit_learn": "1.8.0",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2"
+      },
+      "pipeline": "ml/SCRUM15/outputs/svm.joblib",
+      "sha256": "5a67d4878bf40242627676a028a3c20e47963a343ed638a1e295cffba1750f48",
+      "baseline": {
+        "accuracy_mean": 0.7884323774425122,
+        "accuracy_std": 0.025697645455081377,
+        "f1_mean": 0.7607589580810068,
+        "f1_std": 0.03146618559228061
+      },
+      "tuned": {
+        "best_params": {
+          "model__C": 1,
+          "model__class_weight": "balanced",
+          "model__kernel": "linear"
+        },
+        "accuracy_mean": 0.7941274137202963,
+        "accuracy_std": 0.021945414187435733,
+        "f1_mean": 0.7706734501867393,
+        "f1_std": 0.027435545104160373
+      },
+      "test": {
+        "accuracy": 0.7967313585291114,
+        "precision": 0.8325358851674641,
+        "recall": 0.7295597484276729,
+        "specificity": 0.8605577689243028,
+        "f1": 0.7776536312849162,
+        "balanced_accuracy": 0.7950587586759879,
+        "roc_auc": 0.8733451936488845,
+        "average_precision": 0.8931740254134967
+      },
+      "rank": 1,
+      "confusion": {
+        "labels": [
+          0,
+          1
+        ],
+        "true_negative": 432,
+        "false_positive": 70,
+        "false_negative": 129,
+        "true_positive": 348
+      },
+      "method": "decision_function",
+      "threshold": 0.0,
+      "training_predictions": 10
+    },
+    "xgboost": {
+      "candidates": 192,
+      "training_environment": {
+        "python": "3.14.10",
+        "scikit_learn": "1.8.0",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2"
+      },
+      "pipeline": "ml/SCRUM15/outputs/xgboost.joblib",
+      "sha256": "ad7be88e3ce246eb2dd2c0c64da99a6df1c70e307625e6a2855157ffa076d0b2",
+      "baseline": {
+        "accuracy_mean": 0.763020653384007,
+        "accuracy_std": 0.018698904828000247,
+        "f1_mean": 0.7491079896143203,
+        "f1_std": 0.019032366893166994
+      },
+      "tuned": {
+        "best_params": {
+          "model__colsample_bytree": 1.0,
+          "model__learning_rate": 0.05,
+          "model__max_depth": 2,
+          "model__min_child_weight": 5,
+          "model__n_estimators": 300,
+          "model__scale_pos_weight": 1.0,
+          "model__subsample": 0.8
+        },
+        "accuracy_mean": 0.7954355253560597,
+        "accuracy_std": 0.025812179739631295,
+        "f1_mean": 0.7731066695855624,
+        "f1_std": 0.029817187034032952
+      },
+      "test": {
+        "accuracy": 0.7946884576098059,
+        "precision": 0.8382352941176471,
+        "recall": 0.7169811320754716,
+        "specificity": 0.8685258964143426,
+        "f1": 0.7728813559322033,
+        "balanced_accuracy": 0.7927535142449071,
+        "roc_auc": 0.8727062400294002,
+        "average_precision": 0.8893866825033611
+      },
+      "rank": 2,
+      "confusion": {
+        "labels": [
+          0,
+          1
+        ],
+        "true_negative": 436,
+        "false_positive": 66,
+        "false_negative": 135,
+        "true_positive": 342
+      },
+      "method": "predict_proba",
+      "threshold": 0.5,
+      "training_predictions": 10
+    },
+    "random_forest": {
+      "candidates": 72,
+      "training_environment": {
+        "python": "3.14.10",
+        "scikit_learn": "1.8.0",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2"
+      },
+      "pipeline": "ml/SCRUM15/outputs/random_forest.joblib",
+      "sha256": "0e717d9fe6ba37fd7d2cdc2443a1ff67c98914f348c8a8c1dc09caf8c2368b1f",
+      "baseline": {
+        "accuracy_mean": 0.778787093554455,
+        "accuracy_std": 0.019255128357330124,
+        "f1_mean": 0.7614082320206721,
+        "f1_std": 0.021249629751849547
+      },
+      "tuned": {
+        "best_params": {
+          "model__max_depth": 10,
+          "model__max_features": "sqrt",
+          "model__min_samples_leaf": 1,
+          "model__min_samples_split": 5,
+          "model__n_estimators": 50
+        },
+        "accuracy_mean": 0.7923643901877231,
+        "accuracy_std": 0.025766326498010327,
+        "f1_mean": 0.7729499705716305,
+        "f1_std": 0.030713386429578445
+      },
+      "test": {
+        "accuracy": 0.7906026557711952,
+        "precision": 0.8222748815165877,
+        "recall": 0.7274633123689728,
+        "specificity": 0.850597609561753,
+        "f1": 0.7719688542825361,
+        "balanced_accuracy": 0.7890304609653629,
+        "roc_auc": 0.8666132117233373,
+        "average_precision": 0.8800426607524725
+      },
+      "rank": 3,
+      "confusion": {
+        "labels": [
+          0,
+          1
+        ],
+        "true_negative": 427,
+        "false_positive": 75,
+        "false_negative": 130,
+        "true_positive": 347
+      },
+      "method": "predict_proba",
+      "threshold": 0.5,
+      "training_predictions": 10
+    },
+    "gaussian_nb": {
+      "candidates": 7,
+      "training_environment": {
+        "python": "3.14.10",
+        "scikit_learn": "1.8.0",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2"
+      },
+      "pipeline": "ml/SCRUM15/outputs/gaussian_nb/gaussian_nb.joblib",
+      "sha256": "f7ebbf4f2837e88913f5b33f16793990ef4d5733420dc390679e5e20bbf8d006",
+      "baseline": {
+        "accuracy_mean": 0.7805443587085876,
+        "accuracy_std": 0.017488822860948425,
+        "f1_mean": 0.7525755711288455,
+        "f1_std": 0.021318335849303045
+      },
+      "tuned": {
+        "best_params": {
+          "model__var_smoothing": 1e-12
+        },
+        "accuracy_mean": 0.7805443587085876,
+        "accuracy_std": 0.017488822860948425,
+        "f1_mean": 0.7525755711288455,
+        "f1_std": 0.021318335849303045
+      },
+      "test": {
+        "accuracy": 0.7936670071501533,
+        "precision": 0.8481012658227848,
+        "recall": 0.7023060796645703,
+        "specificity": 0.8804780876494024,
+        "f1": 0.768348623853211,
+        "balanced_accuracy": 0.7913920836569863,
+        "roc_auc": 0.8503553918497916,
+        "average_precision": 0.8754412813639538
+      },
+      "rank": 4,
+      "confusion": {
+        "labels": [
+          0,
+          1
+        ],
+        "true_negative": 442,
+        "false_positive": 60,
+        "false_negative": 142,
+        "true_positive": 335
+      },
+      "method": "predict_proba",
+      "threshold": 0.5,
+      "training_predictions": 10
+    },
+    "decision_tree": {
+      "candidates": 90,
+      "training_environment": {
+        "python": "3.14.10",
+        "scikit_learn": "1.8.0",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2"
+      },
+      "pipeline": "ml/SCRUM15/outputs/decision_tree.joblib",
+      "sha256": "502b1288e3c6d290a9fd47946bf4e056baf8fe992375d9e89e05149489aface0",
+      "baseline": {
+        "accuracy_mean": 0.6951408883258475,
+        "accuracy_std": 0.015066292924465258,
+        "f1_mean": 0.6916530821533219,
+        "f1_std": 0.016864840327300436
+      },
+      "tuned": {
+        "best_params": {
+          "model__criterion": "entropy",
+          "model__max_depth": 3,
+          "model__min_samples_leaf": 1,
+          "model__min_samples_split": 2
+        },
+        "accuracy_mean": 0.7787890130139352,
+        "accuracy_std": 0.01794235414383774,
+        "f1_mean": 0.760343374079518,
+        "f1_std": 0.019912207317374024
+      },
+      "test": {
+        "accuracy": 0.7844739530132788,
+        "precision": 0.8292079207920792,
+        "recall": 0.7023060796645703,
+        "specificity": 0.8625498007968128,
+        "f1": 0.7604994324631101,
+        "balanced_accuracy": 0.7824279402306915,
+        "roc_auc": 0.8428257619417509,
+        "average_precision": 0.8355622253526546
+      },
+      "rank": 5,
+      "confusion": {
+        "labels": [
+          0,
+          1
+        ],
+        "true_negative": 433,
+        "false_positive": 69,
+        "false_negative": 142,
+        "true_positive": 335
+      },
+      "method": "predict_proba",
+      "threshold": 0.5,
+      "training_predictions": 10
+    }
+  },
+  "gaps": {
+    "decision_tree": {
+      "baseline": {
+        "accuracy": {
+          "train_mean": 1.0,
+          "validation_mean": 0.6951408883258475,
+          "gap": 0.30485911167415247
+        },
+        "f1": {
+          "train_mean": 1.0,
+          "validation_mean": 0.6916530821533219,
+          "gap": 0.3083469178466781
+        }
+      },
+      "tuned": {
+        "accuracy": {
+          "train_mean": 0.7941298557418207,
+          "validation_mean": 0.7787890130139352,
+          "gap": 0.015340842727885495
+        },
+        "f1": {
+          "train_mean": 0.7771947865620922,
+          "validation_mean": 0.760343374079518,
+          "gap": 0.016851412482574157
+        }
+      }
+    },
+    "random_forest": {
+      "baseline": {
+        "accuracy": {
+          "train_mean": 1.0,
+          "validation_mean": 0.778787093554455,
+          "gap": 0.22121290644554503
+        },
+        "f1": {
+          "train_mean": 1.0,
+          "validation_mean": 0.7614082320206721,
+          "gap": 0.2385917679793279
+        }
+      },
+      "tuned": {
+        "accuracy": {
+          "train_mean": 0.8914801166151396,
+          "validation_mean": 0.7923643901877231,
+          "gap": 0.0991157264274165
+        },
+        "f1": {
+          "train_mean": 0.881505513467473,
+          "validation_mean": 0.7729499705716305,
+          "gap": 0.10855554289584246
+        }
+      }
+    }
+  },
+  "validation_sizes": [
+    457,
+    457,
+    457,
+    456,
+    456
+  ],
+  "seed": 42,
+  "scoring": [
+    "accuracy",
+    "f1"
+  ],
+  "refit": "f1",
+  "hashes": {
+    "source_sha256": "9db9bb332ac78a702b86e3c389eb92d839831b2fdbddadfccadb246fdf68694e",
+    "split_manifest_sha256": "bafb3c73f4712f78d160fa56765d36dccc301350bcf95328421fd13db057c515",
+    "training_data_hash": "3751d15b8e1b65f220929aa1a6beb7ac9b7242dda9c2319212adeb549f4610a2",
+    "folds_hash": "c756a7ab2ad039bb07812b26e984b737222dcc398cd9c72d66c1361e8cd95a4e"
+  }
+}

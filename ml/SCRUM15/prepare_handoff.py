@@ -21,6 +21,9 @@ def sha256(path):
 
 def main():
 
+    path = OUTPUT_DIR / "model_training_handoff.json"
+    if path.exists():
+        raise FileExistsError(path)
     X, y = load_training_data()
     folds = make_cv_splits(X, y)
 
@@ -84,9 +87,9 @@ def main():
 
         settings = saved.pop("experiment_settings")
 
-        assert settings["training_data_hash"] == training_hash
-        assert settings["folds_hash"] == folds_hash
-        assert saved == result["tuned"]
+        if (settings["training_data_hash"] != training_hash or
+                settings["folds_hash"] != folds_hash or saved != result["tuned"]):
+            raise ValueError(f"{name}: inconsistent training results")
 
         handoff["models"][name] = {
             "pipeline_path": model_path.relative_to(ROOT).as_posix(),
@@ -112,14 +115,10 @@ def main():
 
         print(f"{name}: Handoff prepared successfully.")
 
-    assert len(handoff["models"]) == 5
-
-    path = OUTPUT_DIR / "model_training_handoff.json"
-
-    path.write_text(
-        json.dumps(handoff, indent=4, allow_nan=False),
-        encoding="utf-8"
-    )
+    if len(handoff["models"]) != 5:
+        raise ValueError("Expected five distinct models")
+    with path.open("x", encoding="utf-8") as output:
+        json.dump(handoff, output, indent=4, allow_nan=False)
 
     print("Handoff saved successfully.")
     print(path)

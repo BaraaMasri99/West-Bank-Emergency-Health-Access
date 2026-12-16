@@ -327,8 +327,9 @@ def render(*, root, selection, **_):
     st.subheader("Machine Learning Training")
 
     st.info(
-        "All models use the approved frozen synthetic training dataset. "
-        "The final test partition is reserved for final evaluation."
+        "Training uses only the frozen SCRUM-6 synthetic dataset (2,283 training rows). "
+        "Data Explorer uploads are preview only. The 979 test rows are excluded. "
+        "The locked evaluation is complete. Historical EDA exposure is documented."
     )
 
     st.subheader("Experiment Settings")
@@ -370,6 +371,7 @@ def render(*, root, selection, **_):
         )
 
         st.session_state.scrum15_training_results = []
+        st.session_state.scrum15_run_id = run_dir.name
 
         progress = st.progress(0)
         status = st.empty()
@@ -419,7 +421,8 @@ def render(*, root, selection, **_):
                 f"Completed {completed} of {len(selected)} models."
             )
 
-        st.caption(f"Experiment ID: {run_dir.name}")
+    if "scrum15_run_id" in st.session_state:
+        st.caption(f"Local experiment ID: {st.session_state.scrum15_run_id}")
 
     results = st.session_state.scrum15_training_results
 
@@ -445,6 +448,8 @@ def render(*, root, selection, **_):
                 st.write("Tuned Results")
                 st.json(result["tuned"])
 
+    st.subheader("Approved SCRUM-15 reference results")
+    st.caption("Saved CV scores, parameters and gaps below are independent of local runs and uploads.")
     render_saved_results(root)
     render_best_parameters(root)
     render_overfitting(root)
