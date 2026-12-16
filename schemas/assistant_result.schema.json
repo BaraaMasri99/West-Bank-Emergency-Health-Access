@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ask GIS result",
+  "description": "Returned by AskGIS.ask for every question, including failures. Pass context back unchanged with the next question.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "request_id", "language", "status", "answer", "answer_source", "scenario_id", "clarification", "error", "result", "citations", "warnings", "labels", "tool_calls", "context", "provider"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "request_id": {"type": "string", "minLength": 1},
+    "language": {"enum": ["ar", "en"]},
+    "status": {
+      "enum": ["answered", "no_result", "clarification", "unsupported", "reset", "error"],
+      "description": "answered: result is set. no_result: valid request with nothing found. clarification: ask the user. unsupported: the request cannot be run as stated. reset: clear the page. error: provider or tool failure; keep the manual controls available."
+    },
+    "answer": {"type": "string", "minLength": 1, "description": "Plain text to display for any status."},
+    "answer_source": {"enum": ["model", "local"], "description": "local means fixed wording built from the result."},
+    "scenario_id": {"enum": ["nearest_facility", "access_risk", "coverage", "road_closure", "candidate_centres", null]},
+    "clarification": {
+      "oneOf": [{"type": "null"}, {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "question", "options"],
+        "properties": {
+          "code": {"type": "string"},
+          "question": {"type": "string", "minLength": 1},
+          "options": {"$ref": "#/$defs/options"}
+        }
+      }]
+    },
+    "error": {
+      "oneOf": [{"type": "null"}, {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "message", "retryable"],
+        "properties": {
+          "code": {"type": "string"},
+          "message": {"type": "string", "minLength": 1},
+          "retryable": {"type": "boolean"}
+        }
+      }]
+    },
+    "result": {
+      "description": "The complete, unmodified MCP data of the scenario tool, for the map and table.",
+      "oneOf": [{"type": "null"}, {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tool", "data"],
+        "properties": {"tool": {"type": "string"}, "data": {"type": "object"}}
+      }]
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "organization", "date", "date_note", "url", "data_status"],
+        "properties": {
+          "id": {"type": "string"},
+          "title": {"type": "string"},
+          "organization": {"type": "string"},
+          "date": {"type": ["string", "null"], "description": "null means the date is unknown and must be shown as unknown."},
+          "date_note": {"type": ["string", "null"]},
+          "url": {"type": ["string", "null"]},
+          "data_status": {"type": "string"}
+        }
+      }
+    },
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "labels": {"type": "array", "items": {"enum": ["modelled", "not_live", "synthetic", "historical", "hypothetical", "indicative", "not_causal", "dated_source"]}},
+    "tool_calls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tool", "purpose", "arguments", "status", "error_code", "trace_id"],
+        "properties": {
+          "tool": {"type": "string"},
+          "purpose": {"enum": ["scenario", "citation"]},
+          "arguments": {"type": "object", "description": "Household and community-risk values are replaced by a marker."},
+          "status": {"enum": ["ok", "error"]},
+          "error_code": {"type": ["string", "null"]},
+          "trace_id": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "context": {"$ref": "#/$defs/context"},
+    "provider": {
+      "oneOf": [{"type": "null"}, {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "model"],
+        "properties": {"name": {"type": "string"}, "model": {"type": "string"}}
+      }]
+    }
+  },
+  "$defs": {
+    "options": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label"],
+        "properties": {"id": {"type": "string"}, "label": {"type": "string"}}
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "study_area", "active_place", "facility_id", "facility_class", "scenario_id", "closure_id", "source_ids", "reference_period", "measurement", "pending"],
+      "properties": {
+        "schema_version": {"const": "1.0"},
+        "study_area": {"const": "west_bank_health_baseline"},
+        "active_place": {
+          "oneOf": [{"type": "null"}, {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["place_id", "community_name_en", "community_name_ar", "governorate", "longitude", "latitude"],
+            "properties": {
+              "place_id": {"type": ["string", "null"], "description": "null for raw coordinates."},
+              "community_name_en": {"type": ["string", "null"]},
+              "community_name_ar": {"type": ["string", "null"]},
+              "governorate": {"type": ["string", "null"]},
+              "longitude": {"type": "number", "minimum": -180, "maximum": 180},
+              "latitude": {"type": "number", "minimum": -90, "maximum": 90}
+            }
+          }]
+        },
+        "facility_id": {"type": ["string", "null"]},
+        "facility_class": {"type": ["string", "null"]},
+        "scenario_id": {"enum": ["nearest_facility", "access_risk", "coverage", "road_closure", "candidate_centres", null]},
+        "closure_id": {"type": ["string", "null"]},
+        "source_ids": {"type": "array", "items": {"type": "string"}},
+        "reference_period": {"type": ["string", "null"]},
+        "measurement": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["method", "threshold_min", "unit"],
+          "properties": {
+            "method": {"const": "modelled_road_network_time"},
+            "threshold_min": {"enum": [10, 20, 30, null]},
+            "unit": {"const": "minutes"}
+          }
+        },
+        "pending": {
+          "oneOf": [{"type": "null"}, {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["question", "options"],
+            "properties": {
+              "question": {"type": "string", "maxLength": 1000},
+              "options": {"$ref": "#/$defs/options"}
+            }
+          }]
+        }
+      }
+    }
+  }
+}

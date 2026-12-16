@@ -12,3 +12,4 @@ xgboost==3.4.1
 networkx==3.7
 pyproj==3.8.0
 pydeck==0.9.4
+httpx2==2.18.1
