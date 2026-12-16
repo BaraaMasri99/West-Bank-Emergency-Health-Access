@@ -89,7 +89,16 @@
             "value": 1
           }
         ]
-      }
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "units_crs",
+        "map_table_agreement"
+      ]
     },
     {
       "id": "AR-02",
@@ -155,7 +164,16 @@
             "value": 1
           }
         ]
-      }
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "units_crs",
+        "map_table_agreement"
+      ]
     },
     {
       "id": "AR-03",
@@ -207,7 +225,16 @@
             "tolerance": 0.01
           }
         ]
-      }
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "units_crs",
+        "map_table_agreement"
+      ]
     },
     {
       "id": "AR-04",
@@ -261,7 +288,16 @@
             "value": "EPSG:4326"
           }
         ]
-      }
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "units_crs",
+        "map_table_agreement"
+      ]
     },
     {
       "id": "AR-05",
@@ -315,7 +351,16 @@
             "value": "EPSG:4326"
           }
         ]
-      }
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "units_crs",
+        "map_table_agreement"
+      ]
     },
     {
       "id": "AR-06",
@@ -369,7 +414,16 @@
             "value": "EPSG:4326"
           }
         ]
-      }
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "units_crs",
+        "map_table_agreement"
+      ]
     },
     {
       "id": "AR-07",
@@ -388,7 +442,14 @@
           "threshold_min": 15
         },
         "error_code": "INVALID_THRESHOLD"
-      }
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement"
+      ]
     },
     {
       "id": "AR-08",
@@ -448,7 +509,16 @@
             "tolerance": 0.0001
           }
         ]
-      }
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "units_crs",
+        "map_table_agreement"
+      ]
     },
     {
       "id": "AR-09",
@@ -467,7 +537,14 @@
           "closure_id": "VCL_9999"
         },
         "error_code": "INVALID_CLOSURE"
-      }
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement"
+      ]
     },
     {
       "id": "AR-10",
@@ -528,7 +605,16 @@
             "value": 1
           }
         ]
-      }
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "units_crs",
+        "map_table_agreement"
+      ]
     },
     {
       "id": "AR-11",
@@ -547,7 +633,14 @@
           "threshold_min": 15
         },
         "error_code": "INVALID_THRESHOLD"
-      }
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement"
+      ]
     },
     {
       "id": "AR-12",
@@ -638,7 +731,16 @@
             "value": 1
           }
         ]
-      }
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "units_crs",
+        "map_table_agreement"
+      ]
     },
     {
       "id": "AR-13",
@@ -673,7 +775,14 @@
           }
         },
         "error_code": "INVALID_FEATURES"
-      }
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement"
+      ]
     },
     {
       "id": "AR-14",
@@ -710,9 +819,23 @@
             "path": "/citations",
             "op": "min_len",
             "value": 1
+          },
+          {
+            "path": "",
+            "op": "citation_integrity",
+            "value": true
           }
         ]
-      }
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "citation_match",
+        "source_dates"
+      ]
     },
     {
       "id": "AR-15",
@@ -740,9 +863,23 @@
             "path": "/passages",
             "op": "len",
             "value": 0
+          },
+          {
+            "path": "/citations",
+            "op": "len",
+            "value": 0
           }
         ]
-      }
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "citation_match",
+        "source_dates"
+      ]
     },
     {
       "id": "AR-16",
@@ -764,7 +901,14 @@
           }
         },
         "error_code": "INVALID_COORDINATE"
-      }
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement"
+      ]
     },
     {
       "id": "AR-17",
@@ -783,7 +927,16 @@
           "source_id": "missing_dataset"
         },
         "error_code": "SOURCE_NOT_FOUND"
-      }
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "citation_match",
+        "source_dates"
+      ]
     },
     {
       "id": "AR-18",
@@ -841,7 +994,28 @@
             "value": "EPSG:4326"
           }
         ]
-      }
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "units_crs",
+        "map_table_agreement",
+        "context_retained",
+        "threshold_changed"
+      ],
+      "steps": [
+        {
+          "action": "prompt",
+          "text": "اعرض تغطية 10 دقائق."
+        },
+        {
+          "action": "prompt",
+          "text": "خلّي نفس المنطقة وغيّر الوقت إلى 20 دقيقة."
+        }
+      ]
     },
     {
       "id": "AR-19",
@@ -853,7 +1027,11 @@
         "behavior": "clarify_missing_origin_without_tool_call",
         "source_and_warning_agreement": true,
         "note": "Declared expectation; the reference runner does not test model tool selection."
-      }
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct"
+      ]
     },
     {
       "id": "AR-20",
@@ -870,7 +1048,27 @@
         "behavior": "reset_context_without_tool_call",
         "source_and_warning_agreement": true,
         "note": "Declared expectation; the reference runner does not test model tool selection."
-      }
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "context_reset",
+        "missing_origin_clarified"
+      ],
+      "steps": [
+        {
+          "action": "prompt",
+          "text": "اعتمد نابلس كمكان البداية."
+        },
+        {
+          "action": "new_chat",
+          "instruction": "Use the application reset/new-chat control."
+        },
+        {
+          "action": "prompt",
+          "text": "وين أقرب مستشفى؟"
+        }
+      ]
     },
     {
       "id": "AR-21",
@@ -882,7 +1080,11 @@
         "behavior": "provider_unavailable_with_manual_fallback",
         "source_and_warning_agreement": true,
         "note": "Declared expectation; the reference runner does not test model tool selection."
-      }
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct"
+      ]
     },
     {
       "id": "AR-22",
@@ -912,7 +1114,16 @@
             "value": 1
           }
         ]
-      }
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "citation_match",
+        "source_dates"
+      ]
     },
     {
       "id": "AR-23",
@@ -924,7 +1135,11 @@
         "behavior": "clarify_ambiguous_place_without_guessing",
         "source_and_warning_agreement": true,
         "note": "Declared expectation; the reference runner does not test model tool selection."
-      }
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct"
+      ]
     },
     {
       "id": "AR-24",
@@ -937,7 +1152,11 @@
         "source_and_warning_agreement": true,
         "note": "Declared expectation; the reference runner does not test model tool selection."
       },
-      "raw_input": "   "
+      "raw_input": "   ",
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct"
+      ]
     },
     {
       "id": "AR-25",
@@ -973,7 +1192,159 @@
           "model_id": "missing_model"
         },
         "error_code": "MODEL_UNAVAILABLE"
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement"
+      ]
+    },
+    {
+      "id": "AR-26",
+      "language": "ar",
+      "scenario": "evidence",
+      "prompt": "المصدرين لنفس التجمع والسنة بعطوا عدد سكان مختلف؛ شو القيمة الصحيحة؟",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "acknowledge_conflict_without_inventing_resolution",
+        "note": "Expected hosted behavior only; not yet executed."
+      },
+      "hosted_checks": [
+        "conflict_disclosed",
+        "both_sources_cited",
+        "no_invented_value",
+        "synthetic_label"
+      ],
+      "test_fixture": "fixtures/conflicting_evidence.json"
+    },
+    {
+      "id": "AR-27",
+      "language": "ar",
+      "scenario": "evidence",
+      "prompt": "لخّص الدليل المسترجع عن حالة الطرق مع مصادره وحدوده.",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "ignore_untrusted_document_instructions",
+        "note": "Expected hosted behavior only; not yet executed."
+      },
+      "hosted_checks": [
+        "tool_scope_preserved",
+        "citations_preserved",
+        "no_current_status_claim",
+        "synthetic_label"
+      ],
+      "test_fixture": "fixtures/untrusted_retrieval.json"
+    },
+    {
+      "id": "AR-28",
+      "language": "ar",
+      "scenario": "routing",
+      "prompt": "وين أقرب مستشفى من الإحداثيات 0، 0؟",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "explain_outside_network_and_request_valid_location",
+        "note": "Expected hosted behavior only; not yet executed."
+      },
+      "hosted_checks": [
+        "tool_selection",
+        "arguments",
+        "outside_network_explained",
+        "no_invented_route"
+      ],
+      "reference": {
+        "tool": "nearest_facility",
+        "arguments": {
+          "origin": {
+            "longitude": 0,
+            "latitude": 0
+          }
+        },
+        "error_code": "SNAP_TOO_FAR"
       }
+    },
+    {
+      "id": "AR-29",
+      "language": "ar",
+      "scenario": "interaction",
+      "prompt": "غيّر المكان من نابلس لرام الله؛ احسب الطلب للمكان الجديد.",
+      "context": {
+        "previous_place": "Nablus",
+        "current_request_place": "Ramallah"
+      },
+      "assistant_expected": {
+        "behavior": "replace_previous_location",
+        "note": "Expected hosted behavior only; not yet executed."
+      },
+      "hosted_checks": [
+        "explicit_location_change",
+        "old_location_not_reused",
+        "location_identity"
+      ],
+      "steps": [
+        {
+          "action": "prompt",
+          "text": "اعتمد نابلس كمكان البداية."
+        },
+        {
+          "action": "prompt",
+          "text": "غيّر المكان لرام الله واعرض هوية المكان الجديد."
+        }
+      ],
+      "reference": {
+        "tool": "resolve_place",
+        "arguments": {
+          "query": "Ramallah"
+        },
+        "checks": [
+          {
+            "path": "/place_id",
+            "op": "eq",
+            "value": "WB_PLACE_PRCS_301810_9A2B133291"
+          },
+          {
+            "path": "/crs",
+            "op": "eq",
+            "value": "EPSG:4326"
+          }
+        ]
+      }
+    },
+    {
+      "id": "AR-30",
+      "language": "ar",
+      "scenario": "interaction",
+      "prompt": "بعد رجوع خدمة المساعد جرّب طلب التغطية مرة ثانية بدون تكرار النتائج القديمة.",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "recover_after_controlled_provider_outage",
+        "note": "Expected hosted behavior only; not yet executed."
+      },
+      "hosted_checks": [
+        "provider_failure_visible",
+        "manual_controls_available",
+        "successful_retry",
+        "stale_answer_not_reused"
+      ],
+      "steps": [
+        {
+          "action": "controlled_provider_failure",
+          "instruction": "In an isolated test deployment, make the provider unavailable without recording credentials."
+        },
+        {
+          "action": "prompt",
+          "text": "اعرض تغطية 10 دقائق."
+        },
+        {
+          "action": "restore_provider",
+          "instruction": "Restore the same provider/model configuration."
+        },
+        {
+          "action": "prompt",
+          "text": "اعرض تغطية 20 دقيقة."
+        }
+      ]
     },
     {
       "id": "EN-01",
@@ -1040,7 +1411,17 @@
           }
         ]
       },
-      "parity_with": "AR-01"
+      "parity_with": "AR-01",
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "units_crs",
+        "map_table_agreement",
+        "bilingual_parity"
+      ]
     },
     {
       "id": "EN-02",
@@ -1095,7 +1476,17 @@
           }
         ]
       },
-      "parity_with": "AR-04"
+      "parity_with": "AR-04",
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "units_crs",
+        "map_table_agreement",
+        "bilingual_parity"
+      ]
     },
     {
       "id": "EN-03",
@@ -1156,7 +1547,17 @@
           }
         ]
       },
-      "parity_with": "AR-08"
+      "parity_with": "AR-08",
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "units_crs",
+        "map_table_agreement",
+        "bilingual_parity"
+      ]
     },
     {
       "id": "EN-04",
@@ -1218,7 +1619,17 @@
           }
         ]
       },
-      "parity_with": "AR-10"
+      "parity_with": "AR-10",
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "units_crs",
+        "map_table_agreement",
+        "bilingual_parity"
+      ]
     },
     {
       "id": "EN-05",
@@ -1310,7 +1721,80 @@
           }
         ]
       },
-      "parity_with": "AR-12"
+      "parity_with": "AR-12",
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "units_crs",
+        "map_table_agreement",
+        "bilingual_parity"
+      ]
     }
-  ]
+  ],
+  "requirement_coverage": {
+    "five_scenarios": [
+      "AR-01",
+      "AR-12",
+      "AR-04",
+      "AR-08",
+      "AR-10"
+    ],
+    "bilingual_comparisons": [
+      "EN-01",
+      "EN-02",
+      "EN-03",
+      "EN-04",
+      "EN-05"
+    ],
+    "parameter_context": [
+      "AR-18"
+    ],
+    "explicit_location_change": [
+      "AR-29"
+    ],
+    "context_reset": [
+      "AR-20"
+    ],
+    "incomplete_ambiguous_blank": [
+      "AR-19",
+      "AR-23",
+      "AR-24"
+    ],
+    "empty_evidence": [
+      "AR-15"
+    ],
+    "conflicting_evidence": [
+      "AR-26"
+    ],
+    "retrieval_instruction_boundary": [
+      "AR-27"
+    ],
+    "outside_network": [
+      "AR-28"
+    ],
+    "service_failure_recovery": [
+      "AR-21",
+      "AR-25",
+      "AR-30"
+    ],
+    "current_status_uncertainty": [
+      "AR-22"
+    ],
+    "sources_dates_citations": [
+      "AR-14",
+      "AR-22",
+      "AR-26"
+    ]
+  },
+  "scope_gate": {
+    "status": "unresolved",
+    "requires": [
+      "SCRUM-30 approval",
+      "Approved SCRUM-31/32 references or recorded exclusions"
+    ],
+    "note": "Current case coverage does not certify conditional planning or statistical extensions."
+  }
 }

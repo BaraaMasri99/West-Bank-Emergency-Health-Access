@@ -23,7 +23,12 @@ ROOT = Path(__file__).resolve().parents[3]
 SCENARIOS = {"routing", "coverage", "closure", "risk", "ranking", "evidence", "interaction"}
 
 
+def plan_digest(plan):
+    return hashlib.sha256(json.dumps(plan, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+
+
 def load_plan(path: Path) -> dict:
+    path = Path(path).resolve()
     plan = json.loads(path.read_text(encoding="utf-8"))
     if plan.get("schema_version") != "1.0" or plan.get("purpose") != "declared_reference_checks":
         raise ValueError("Unsupported plan or ambiguous execution purpose")
@@ -41,10 +46,47 @@ def load_plan(path: Path) -> dict:
             raise ValueError("Invalid declared tool reference")
         if ref and bool(ref.get("error_code")) == bool(ref.get("checks")):
             raise ValueError("Declare either an expected error or positive checks")
+        if "test_fixture" in case:
+            fixture = (path.parent / case["test_fixture"]).resolve()
+            if not fixture.is_relative_to(path.parent) or not fixture.is_file():
+                raise ValueError("Missing or unsafe test fixture")
+            if json.loads(fixture.read_text(encoding="utf-8")).get("data_status") != "synthetic_test_only":
+                raise ValueError("Evidence fixtures must be explicitly synthetic test data")
+        checks = case.get("hosted_checks", [])
+        if not checks or len(checks) != len(set(checks)):
+            raise ValueError("Each case needs unique hosted acceptance checks")
     arabic = sum(c["language"] == "ar" for c in plan["cases"])
     if not 20 <= arabic <= 30:
         raise ValueError("Prepare 20-30 Arabic cases")
+    for case in plan["cases"]:
+        paired = case.get("parity_with")
+        if paired and (paired not in ids or paired == case["id"]):
+            raise ValueError("Invalid bilingual case link")
+    for covered in plan.get("requirement_coverage", {}).values():
+        if not covered or not set(covered) <= ids:
+            raise ValueError("Requirement coverage must point to existing cases")
     return plan
+
+
+def citation_integrity(data):
+    """Check backend citation links and dates, not an unexecuted assistant answer."""
+    citations = data.get("citations", [])
+    lookup = {c["citation"]: c for c in citations}
+    if not lookup or len(lookup) != len(citations):
+        return False
+    for passage in data.get("passages", []):
+        if passage["citation"] not in lookup or lookup[passage["citation"]]["document_id"] != passage["document_id"]:
+            return False
+    sources = data.get("answer_sources", [])
+    if not sources:
+        return False
+    for source in sources:
+        cited = lookup.get(source["citation"], {})
+        if (source["document_id"] != cited.get("document_id") or not source.get("date")
+                or source["date"] != cited.get("publication_date")):
+            return False
+    quoted = {int(n) for n in re.findall(r"\[(\d+)\]", data.get("answer", ""))}
+    return quoted == {s["citation"] for s in sources}
 
 
 def pointer(value, path):
@@ -82,6 +124,9 @@ def check_value(data, check):
         keys = [row[check["key"]] for row in value]
         value = len(set(keys))
         passed = value == len(keys) == expected
+    elif op == "citation_integrity":
+        value = citation_integrity(value)
+        passed = value == expected
     else:
         raise ValueError(f"Unknown check operation: {op}")
     if isinstance(value, (list, dict)):
@@ -142,7 +187,7 @@ async def run_plan(plan, root=ROOT, *, transport="stdio", output=None):
         for case in plan["cases"]:
             item = {"id": case["id"], "language": case["language"], "scenario": case["scenario"],
                     "prompt": case["prompt"], "assistant_expected": case["assistant_expected"],
-                    **{key: case[key] for key in ("context", "parity_with", "raw_input") if key in case},
+                    **{key: case[key] for key in ("context", "parity_with", "raw_input", "steps", "test_fixture", "hosted_checks") if key in case},
                     "assistant_status": "blocked_not_executed",
                     "assistant_reason": "Requires actual SCRUM-26/28 adapter, hosted UI and scope acceptance"}
             ref = case.get("reference")
@@ -177,9 +222,12 @@ async def run_plan(plan, root=ROOT, *, transport="stdio", output=None):
         "branch": git_text(root, "branch", "--show-current"), "head": git_text(root, "rev-parse", "HEAD"),
         "verification_branch": git_text(ROOT, "branch", "--show-current"),
         "verification_head": git_text(ROOT, "rev-parse", "HEAD"),
+        "verification_working_tree_changed": bool(git_text(ROOT, "status", "--porcelain")),
+        "verification_code_sha256": {name: hashlib.sha256((Path(__file__).parent / name).read_bytes()).hexdigest()
+                                     for name in ("scrum27.py", "hosted_evidence.py")},
         "working_tree_changed": bool(git_text(root, "status", "--porcelain")),
         "source_commits": plan["provenance"]["source_commits"], "input_files": inputs,
-        "plan_sha256": hashlib.sha256(json.dumps(plan, ensure_ascii=False, sort_keys=True).encode()).hexdigest(),
+        "plan_sha256": plan_digest(plan),
         "runtime": {"python": sys.version.split()[0], **{p: version(p) for p in ("mcp", "streamlit", "scikit-learn")}},
         "tools": tools,
         "summary": {"cases": len(results), "reference_passed": passed, "reference_failed": failed,
