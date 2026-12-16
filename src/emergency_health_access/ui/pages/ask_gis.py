@@ -1,5 +1,6 @@
 """Streamlit controls for the validated Ask GIS adapter."""
 import json
+from html import escape
 from urllib.parse import urlsplit
 
 import streamlit as st
@@ -167,6 +168,9 @@ def response_panel(root, risk_text):
         st.caption("You can still run a scenario using the manual GIS controls.")
     elif status in {"clarification", "no_result", "unsupported", "reset"}:
         st.info(response["answer"])
+    elif response["language"] == "ar":
+        answer = escape(response["answer"])
+        st.html(f'<div lang="ar" dir="rtl" style="text-align: start; white-space: pre-wrap">{answer}</div>')
     else:
         st.text(response["answer"])
     if response["labels"]:

@@ -128,7 +128,8 @@ def _coverage(s, ar):
     if place:
         status = {COVERED: "ضمن الحد", OUTSIDE: "خارج الحد", UNREACHABLE: "غير متصل بالشبكة"}
         status_label = status.get(place["status"], "غير مُقيّم") if ar else place["status"].lower()
-        extra = f" {place['name']}: {status_label}."
+        name = (place.get("name_ar") if ar else None) or place["name"]
+        extra = f" {name}: {status_label}."
         minutes = place["estimated_minutes"]
         if minutes is not None:
             extra += (f" الزمن المقدّر من هذا التجمع إلى مركز الطوارئ: {minutes:g} دقيقة." if ar else

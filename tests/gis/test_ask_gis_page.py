@@ -1,6 +1,7 @@
 """End-to-end Streamlit tests for the Ask GIS controls and shared scenario map."""
 import json
 import unittest
+from html import escape
 from pathlib import Path
 from unittest.mock import patch
 
@@ -65,7 +66,9 @@ class AskGISPageTests(unittest.TestCase):
         self.assertEqual(len(self.app.dataframe[0].value), 850)
         self.assertNotIn("main", self.layers())
         self.assertIn("gis-coverage-community", self.layers())
-        self.assertTrue(any(covered["answer"] == item.value for item in self.app.text))
+        rendered = self.app.get("html")[0].proto.body
+        self.assertIn('dir="rtl"', rendered)
+        self.assertIn(escape(covered["answer"]), rendered)
 
         changed = self.ask("غير الحد إلى ٣٠ دقيقة", call("get_coverage_baseline", threshold_min=30))
         self.assertEqual(changed["context"]["active_place"], route["context"]["active_place"])
