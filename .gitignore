@@ -236,3 +236,7 @@ Assets/
 .ipynb_checkpoints/
 *.gpkg-wal
 *.gpkg-shm
+
+# Local SCRUM-27 environments and generated acceptance evidence
+.venv-scrum27/
+/.scrum27-runs/
