@@ -14,6 +14,8 @@ The current capabilities are the five emergency-health scenarios and source retr
 
 ## Candidate deployment and SCRUM-27 handoff
 
+[Hosted review app](https://5pyujnknjmas7zhmadpwkx.streamlit.app/) was verified on 16 December 2026 from implementation commit `25903c1`. The browser showed Ask GIS and the Arabic missing-provider status. The five manual controls returned the Nablus route, access-risk decision score, coverage count, hypothetical closure comparison and candidate ranking on that URL. The hosted LLM responses still require a configured OpenRouter secret and the SCRUM-27 acceptance run.
+
 Use repository `ML-Health-Access/West-Bank-Emergency-Health-Access`, branch `SCRUM-28-ask-gis-streamlit`, entrypoint `app.py`, and the existing Python 3.14 deployment setup. Use a review deployment for SCRUM-27. Set `OPENROUTER_API_KEY` as a server-side Streamlit secret. Configure provider data collection according to the project decision and use synthetic demo inputs. A valid provider key is required to sign off the hosted LLM flow.
 
 For hosted acceptance, start at a fresh session and run a route, then a coverage question followed by a threshold change. Compare the map, metrics, sources and context with the recorded tool outputs. Try closure, ranking, risk, a clarification with choices, no evidence, provider unavailability and a new chat. Repeat an equivalent request in both languages and include the deployed commit and URL in SCRUM-27 evidence.
