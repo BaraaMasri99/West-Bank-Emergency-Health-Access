@@ -1,0 +1,67 @@
+{
+    "best_params": {
+        "model__criterion": "entropy",
+        "model__max_depth": 3,
+        "model__min_samples_leaf": 1,
+        "model__min_samples_split": 2
+    },
+    "accuracy_mean": 0.7787890130139352,
+    "accuracy_std": 0.01794235414383774,
+    "f1_mean": 0.760343374079518,
+    "f1_std": 0.019912207317374024,
+    "experiment_settings": {
+        "cv_seed": 42,
+        "folds_hash": "c756a7ab2ad039bb07812b26e984b737222dcc398cd9c72d66c1361e8cd95a4e",
+        "training_data_hash": "3751d15b8e1b65f220929aa1a6beb7ac9b7242dda9c2319212adeb549f4610a2",
+        "n_splits": 5,
+        "shuffle": true,
+        "scoring": [
+            "accuracy",
+            "f1"
+        ],
+        "refit_metric": "f1",
+        "search_method": "GridSearchCV",
+        "param_grid": {
+            "model__criterion": [
+                "gini",
+                "entropy"
+            ],
+            "model__max_depth": [
+                3,
+                5,
+                10,
+                15,
+                null
+            ],
+            "model__min_samples_split": [
+                2,
+                5,
+                10
+            ],
+            "model__min_samples_leaf": [
+                1,
+                2,
+                4
+            ]
+        },
+        "model_params": {
+            "ccp_alpha": 0.0,
+            "class_weight": null,
+            "criterion": "gini",
+            "max_depth": null,
+            "max_features": null,
+            "max_leaf_nodes": null,
+            "min_impurity_decrease": 0.0,
+            "min_samples_leaf": 1,
+            "min_samples_split": 2,
+            "min_weight_fraction_leaf": 0.0,
+            "monotonic_cst": null,
+            "random_state": 42,
+            "splitter": "best"
+        },
+        "python_version": "3.14.10",
+        "sklearn_version": "1.8.0",
+        "numpy_version": "2.5.5",
+        "pandas_version": "3.1.2"
+    }
+}

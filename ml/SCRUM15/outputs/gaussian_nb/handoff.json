@@ -1,0 +1,68 @@
+{
+  "source_file": "Virtual_PCBS_Compatible_Health_Access_Classification_Dataset.csv",
+  "source_sha256": "9db9bb332ac78a702b86e3c389eb92d839831b2fdbddadfccadb246fdf68694e",
+  "manifest_sha256": "bafb3c73f4712f78d160fa56765d36dccc301350bcf95328421fd13db057c515",
+  "counts": {
+    "train": 2283,
+    "test": 979
+  },
+  "seed": 42,
+  "synthetic": true,
+  "historical_test_already_seen": true,
+  "baseline": {
+    "accuracy_mean": 0.7805443587085876,
+    "accuracy_std": 0.017488822860948425,
+    "f1_mean": 0.7525755711288455,
+    "f1_std": 0.021318335849303045
+  },
+  "boundary_review": "Boundary tied with its neighbor; keep the original grid.",
+  "final_test_evaluated": false,
+  "features": [
+    "locality_type",
+    "physician_clinic_available",
+    "health_center_available",
+    "hospital_available",
+    "pharmacy_available",
+    "mobile_clinic_available",
+    "closest_health_facility_distance_km",
+    "transport_mode",
+    "estimated_travel_time_minutes",
+    "closure_exposure",
+    "household_size",
+    "elderly_members",
+    "disabled_members",
+    "health_insurance",
+    "income_band",
+    "available_facility_types"
+  ],
+  "transformed_features": [
+    "nominal__locality_type_camp",
+    "nominal__locality_type_rural",
+    "nominal__locality_type_urban",
+    "nominal__transport_mode_ambulance",
+    "nominal__transport_mode_other",
+    "nominal__transport_mode_private_car",
+    "nominal__transport_mode_public_transport",
+    "nominal__transport_mode_taxi",
+    "nominal__transport_mode_walking",
+    "ordinal__income_band",
+    "numerical__closest_health_facility_distance_km",
+    "numerical__estimated_travel_time_minutes",
+    "numerical__household_size",
+    "numerical__elderly_members",
+    "numerical__disabled_members",
+    "numerical__available_facility_types",
+    "binary__physician_clinic_available",
+    "binary__health_center_available",
+    "binary__hospital_available",
+    "binary__pharmacy_available",
+    "binary__mobile_clinic_available",
+    "binary__closure_exposure",
+    "binary__health_insurance"
+  ],
+  "classes": [
+    0,
+    1
+  ],
+  "model_sha256": "f7ebbf4f2837e88913f5b33f16793990ef4d5733420dc390679e5e20bbf8d006"
+}

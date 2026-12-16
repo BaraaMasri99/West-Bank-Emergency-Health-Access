@@ -228,3 +228,11 @@ Assets/
 *.gpkg-shm
 .env.*
 !.env.example
+
+# Locally generated model bundles
+/artifacts/models/
+
+# Local ML experiment runs and temporary UI preview
+/ml/SCRUM15/runs/
+/ml/SCRUM7/outputs/
+/test_training_page.py

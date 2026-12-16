@@ -1,0 +1,15 @@
+{
+  "task": "SCRUM-11",
+  "owner": "Mohammad",
+  "status": "snapshot of unmerged work; replace by the merged data/processed/scenario_3 outputs",
+  "source_branch": "SCRUM-11-g2-implement-coverage-and-road-closure-scenarios",
+  "source_commit": "d1296f3",
+  "source_commit_date": "2026-12-13",
+  "source_directory": "West-Bank-Emergency-Health-Access-Team-Baseline/West-Bank-Emergency-Health-Access/data/processed/scenario_3",
+  "copied_for": "SCRUM-16 Scenario 5 candidate ranking",
+  "files_sha256": {
+    "community_coverage.csv": "68ffbba540cffb5b198310ee932f6f384839f5087611895b1419747a2107177c",
+    "coverage_summary.json": "c4cdd4db03451a2f2047777b910c4382dcd0721a9be4e4b795ec0dc1ad3aefd9",
+    "uncovered_communities_ranked.csv": "cb767ebbb472f6f8ab76589479eebb83c5768b95f1f789453bd0708a9273c217"
+  }
+}

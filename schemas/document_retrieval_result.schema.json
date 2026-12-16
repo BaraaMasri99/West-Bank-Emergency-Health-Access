@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RAG document retrieval tool data",
+  "description": "The data member of a retrieve_official_documents success envelope. Evidence only; never mixed with computed GIS or model results.",
+  "type": "object",
+  "required": ["query", "evidence_type", "status", "answer", "grounding_note", "passages", "citations", "warnings"],
+  "properties": {
+    "evidence_type": {"const": "retrieved_documents"},
+    "status": {"enum": ["supported", "partial", "insufficient_evidence"]},
+    "answer": {"type": "string", "minLength": 1},
+    "answer_sources": {
+      "description": "Distinct documents quoted in the answer, each with its date or date note. Empty when evidence is insufficient.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["citation", "document_id", "title", "organization", "date"],
+        "properties": {
+          "citation": {"type": "integer", "minimum": 1},
+          "date": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "passages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["citation", "passage_id", "document_id", "section", "text", "score", "matched_terms"],
+        "properties": {"citation": {"type": "integer", "minimum": 1}, "text": {"type": "string", "minLength": 1}}
+      }
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["citation", "document_id", "title", "organization", "publication_date", "date_note", "source_url", "document_type", "data_status"],
+        "properties": {
+          "title": {"type": "string", "minLength": 1},
+          "organization": {"type": "string", "minLength": 1},
+          "publication_date": {"type": ["string", "null"]},
+          "date_note": {"type": ["string", "null"]},
+          "document_type": {"enum": ["survey_metadata", "variable_dictionary", "source_catalogue_record", "official_document"]},
+          "data_status": {"enum": ["real", "metadata"]}
+        },
+        "anyOf": [
+          {"properties": {"publication_date": {"type": "string"}}},
+          {"properties": {"date_note": {"type": "string"}}}
+        ]
+      }
+    },
+    "warnings": {"type": "array", "items": {"type": "string"}}
+  }
+}

@@ -1,0 +1,1150 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-13T20:25:01.544667+00:00",
+  "purpose": "Prediction fixtures until the evaluated SCRUM-17 runtime is handed off.",
+  "model": {
+    "model_id": "fixture-xgboost-20261212T144309Z-b0b72e6f",
+    "model_version": "20261212T144309Z-b0b72e6f",
+    "source_model_id": "xgboost-20261212T144309Z-b0b72e6f",
+    "data_status": "synthetic",
+    "evaluation_stage": "training_cv",
+    "score_method": "predict_proba",
+    "threshold": 0.5,
+    "class_mapping": {
+      "0": "No reported access difficulty",
+      "1": "Reported access difficulty"
+    },
+    "training_summary": {
+      "explainability": {
+        "gain": {
+          "method": "xgboost_total_gain_normalised",
+          "transformed": [
+            {
+              "feature": "numerical__estimated_travel_time_minutes",
+              "readable": "estimated_travel_time_minutes",
+              "share": 0.7653343013254507
+            },
+            {
+              "feature": "numerical__closest_health_facility_distance_km",
+              "readable": "closest_health_facility_distance_km",
+              "share": 0.10073966686477526
+            },
+            {
+              "feature": "ordinal__income_band",
+              "readable": "income_band",
+              "share": 0.025185574745061962
+            },
+            {
+              "feature": "numerical__household_size",
+              "readable": "household_size",
+              "share": 0.015180849209751403
+            },
+            {
+              "feature": "numerical__disabled_members",
+              "readable": "disabled_members",
+              "share": 0.01336214125971174
+            },
+            {
+              "feature": "binary__health_insurance",
+              "readable": "health_insurance",
+              "share": 0.012237618196438151
+            },
+            {
+              "feature": "nominal__transport_mode_public_transport",
+              "readable": "transport_mode = public transport",
+              "share": 0.011883185809425484
+            },
+            {
+              "feature": "numerical__available_facility_types",
+              "readable": "available_facility_types",
+              "share": 0.010437208022106547
+            },
+            {
+              "feature": "binary__physician_clinic_available",
+              "readable": "physician_clinic_available",
+              "share": 0.00816950715824523
+            },
+            {
+              "feature": "nominal__transport_mode_other",
+              "readable": "transport_mode = other",
+              "share": 0.005321504863217113
+            },
+            {
+              "feature": "numerical__elderly_members",
+              "readable": "elderly_members",
+              "share": 0.005313670127610374
+            },
+            {
+              "feature": "binary__mobile_clinic_available",
+              "readable": "mobile_clinic_available",
+              "share": 0.004571491054227647
+            },
+            {
+              "feature": "nominal__transport_mode_private_car",
+              "readable": "transport_mode = private car",
+              "share": 0.004444548647345472
+            },
+            {
+              "feature": "binary__closure_exposure",
+              "readable": "closure_exposure",
+              "share": 0.0035275682701829472
+            },
+            {
+              "feature": "nominal__transport_mode_ambulance",
+              "readable": "transport_mode = ambulance",
+              "share": 0.0032082391191175716
+            },
+            {
+              "feature": "nominal__locality_type_rural",
+              "readable": "locality_type = rural",
+              "share": 0.002619422216398633
+            },
+            {
+              "feature": "binary__hospital_available",
+              "readable": "hospital_available",
+              "share": 0.0025661013940720487
+            },
+            {
+              "feature": "nominal__locality_type_camp",
+              "readable": "locality_type = camp",
+              "share": 0.0018913974328925475
+            },
+            {
+              "feature": "nominal__transport_mode_taxi",
+              "readable": "transport_mode = taxi",
+              "share": 0.0017439694313483257
+            },
+            {
+              "feature": "binary__health_center_available",
+              "readable": "health_center_available",
+              "share": 0.0016702717860234684
+            },
+            {
+              "feature": "nominal__locality_type_urban",
+              "readable": "locality_type = urban",
+              "share": 0.00040237663393843286
+            },
+            {
+              "feature": "binary__pharmacy_available",
+              "readable": "pharmacy_available",
+              "share": 0.000189386432658972
+            },
+            {
+              "feature": "nominal__transport_mode_walking",
+              "readable": "transport_mode = walking",
+              "share": 0.0
+            }
+          ],
+          "by_source_field": [
+            {
+              "feature": "estimated_travel_time_minutes",
+              "share": 0.7653343013254507
+            },
+            {
+              "feature": "closest_health_facility_distance_km",
+              "share": 0.10073966686477526
+            },
+            {
+              "feature": "transport_mode",
+              "share": 0.02660144787045397
+            },
+            {
+              "feature": "income_band",
+              "share": 0.025185574745061962
+            },
+            {
+              "feature": "household_size",
+              "share": 0.015180849209751403
+            },
+            {
+              "feature": "disabled_members",
+              "share": 0.01336214125971174
+            },
+            {
+              "feature": "health_insurance",
+              "share": 0.012237618196438151
+            },
+            {
+              "feature": "available_facility_types",
+              "share": 0.010437208022106547
+            },
+            {
+              "feature": "physician_clinic_available",
+              "share": 0.00816950715824523
+            },
+            {
+              "feature": "elderly_members",
+              "share": 0.005313670127610374
+            },
+            {
+              "feature": "locality_type",
+              "share": 0.004913196283229613
+            },
+            {
+              "feature": "mobile_clinic_available",
+              "share": 0.004571491054227647
+            },
+            {
+              "feature": "closure_exposure",
+              "share": 0.0035275682701829472
+            },
+            {
+              "feature": "hospital_available",
+              "share": 0.0025661013940720487
+            },
+            {
+              "feature": "health_center_available",
+              "share": 0.0016702717860234684
+            },
+            {
+              "feature": "pharmacy_available",
+              "share": 0.000189386432658972
+            }
+          ]
+        },
+        "permutation": {
+          "method": "permutation_on_cv_validation_folds",
+          "scoring": "roc_auc",
+          "repeats_per_fold": 10,
+          "folds": 5,
+          "features": [
+            {
+              "feature": "estimated_travel_time_minutes",
+              "mean_drop": 0.2634978898549694,
+              "std_drop": 0.04014031813944424,
+              "observations": 50
+            },
+            {
+              "feature": "closest_health_facility_distance_km",
+              "mean_drop": 0.018149246628143444,
+              "std_drop": 0.008983549519048199,
+              "observations": 50
+            },
+            {
+              "feature": "income_band",
+              "mean_drop": 0.006131307948702432,
+              "std_drop": 0.00566486156493071,
+              "observations": 50
+            },
+            {
+              "feature": "transport_mode",
+              "mean_drop": 0.003090424291082501,
+              "std_drop": 0.0041048306432358685,
+              "observations": 50
+            },
+            {
+              "feature": "disabled_members",
+              "mean_drop": 0.0029217684108078547,
+              "std_drop": 0.003116625027541107,
+              "observations": 50
+            },
+            {
+              "feature": "health_insurance",
+              "mean_drop": 0.0021845544629855327,
+              "std_drop": 0.003071150790231976,
+              "observations": 50
+            },
+            {
+              "feature": "mobile_clinic_available",
+              "mean_drop": 0.001640326657744231,
+              "std_drop": 0.001781197293852976,
+              "observations": 50
+            },
+            {
+              "feature": "available_facility_types",
+              "mean_drop": 0.0013233634853566012,
+              "std_drop": 0.0020624399442323456,
+              "observations": 50
+            },
+            {
+              "feature": "physician_clinic_available",
+              "mean_drop": 0.0009361121459121757,
+              "std_drop": 0.0029785002792540333,
+              "observations": 50
+            },
+            {
+              "feature": "closure_exposure",
+              "mean_drop": 0.0006856448879004873,
+              "std_drop": 0.001315670325603858,
+              "observations": 50
+            },
+            {
+              "feature": "hospital_available",
+              "mean_drop": 0.0002967765157183644,
+              "std_drop": 0.0007636365559798755,
+              "observations": 50
+            },
+            {
+              "feature": "elderly_members",
+              "mean_drop": -1.4265950340541789e-05,
+              "std_drop": 0.0012321444077705852,
+              "observations": 50
+            },
+            {
+              "feature": "health_center_available",
+              "mean_drop": -0.0001518315953736349,
+              "std_drop": 0.0007996485063931429,
+              "observations": 50
+            },
+            {
+              "feature": "locality_type",
+              "mean_drop": -0.00026262007054555613,
+              "std_drop": 0.0007317233332580939,
+              "observations": 50
+            },
+            {
+              "feature": "pharmacy_available",
+              "mean_drop": -0.00027198960126843417,
+              "std_drop": 0.0005276323142025705,
+              "observations": 50
+            },
+            {
+              "feature": "household_size",
+              "mean_drop": -0.001162406508737286,
+              "std_drop": 0.0019692601012129573,
+              "observations": 50
+            }
+          ]
+        },
+        "limitations": [
+          "Importance is association in a synthetic training table, not a causal effect.",
+          "Gain importance describes how the fitted model split on features; it favours features with many possible split points and does not measure generalisation.",
+          "Permutation importance shuffles one source field at a time on held-out CV folds; correlated fields (for example distance and travel time) can mask each other.",
+          "available_facility_types is derived from the five facility flags; permuting a flag does not update the derived count, so their importances overlap."
+        ]
+      }
+    }
+  },
+  "examples": [
+    {
+      "locality_type": "urban",
+      "physician_clinic_available": 1,
+      "health_center_available": 1,
+      "hospital_available": 1,
+      "pharmacy_available": 1,
+      "mobile_clinic_available": 0,
+      "closest_health_facility_distance_km": 1.2,
+      "transport_mode": "private_car",
+      "estimated_travel_time_minutes": 8.0,
+      "closure_exposure": 0,
+      "household_size": 5,
+      "elderly_members": 0,
+      "disabled_members": 0,
+      "health_insurance": 1,
+      "income_band": "middle"
+    },
+    {
+      "locality_type": "rural",
+      "physician_clinic_available": 0,
+      "health_center_available": 1,
+      "hospital_available": 0,
+      "pharmacy_available": 1,
+      "mobile_clinic_available": 1,
+      "closest_health_facility_distance_km": 14.5,
+      "transport_mode": "public_transport",
+      "estimated_travel_time_minutes": 55.0,
+      "closure_exposure": 1,
+      "household_size": 7,
+      "elderly_members": 2,
+      "disabled_members": 1,
+      "health_insurance": 0,
+      "income_band": "low"
+    },
+    {
+      "locality_type": "camp",
+      "physician_clinic_available": 1,
+      "health_center_available": 1,
+      "hospital_available": 0,
+      "pharmacy_available": 1,
+      "mobile_clinic_available": 0,
+      "closest_health_facility_distance_km": 3.0,
+      "transport_mode": "taxi",
+      "estimated_travel_time_minutes": 22.0,
+      "closure_exposure": 1,
+      "household_size": 6,
+      "elderly_members": 1,
+      "disabled_members": 0,
+      "health_insurance": 1,
+      "income_band": "low"
+    },
+    {
+      "locality_type": "rural",
+      "physician_clinic_available": 0,
+      "health_center_available": 0,
+      "hospital_available": 0,
+      "pharmacy_available": 0,
+      "mobile_clinic_available": 1,
+      "closest_health_facility_distance_km": 22.0,
+      "transport_mode": "walking",
+      "estimated_travel_time_minutes": 90.0,
+      "closure_exposure": 1,
+      "household_size": 4,
+      "elderly_members": 1,
+      "disabled_members": 1,
+      "health_insurance": 0,
+      "income_band": "low"
+    }
+  ],
+  "records": [
+    {
+      "features": {
+        "locality_type": "urban",
+        "physician_clinic_available": 1,
+        "health_center_available": 1,
+        "hospital_available": 0,
+        "pharmacy_available": 1,
+        "mobile_clinic_available": 0,
+        "closest_health_facility_distance_km": 1.2,
+        "transport_mode": "private_car",
+        "estimated_travel_time_minutes": 8.0,
+        "closure_exposure": 0,
+        "household_size": 5,
+        "elderly_members": 0,
+        "disabled_members": 0,
+        "health_insurance": 1,
+        "income_band": "middle"
+      },
+      "score": 0.16217659413814545
+    },
+    {
+      "features": {
+        "locality_type": "urban",
+        "physician_clinic_available": 1,
+        "health_center_available": 1,
+        "hospital_available": 1,
+        "pharmacy_available": 1,
+        "mobile_clinic_available": 0,
+        "closest_health_facility_distance_km": 1.2,
+        "transport_mode": "private_car",
+        "estimated_travel_time_minutes": 8.0,
+        "closure_exposure": 0,
+        "household_size": 5,
+        "elderly_members": 0,
+        "disabled_members": 0,
+        "health_insurance": 1,
+        "income_band": "low"
+      },
+      "score": 0.21256791055202484
+    },
+    {
+      "features": {
+        "locality_type": "urban",
+        "physician_clinic_available": 1,
+        "health_center_available": 1,
+        "hospital_available": 1,
+        "pharmacy_available": 1,
+        "mobile_clinic_available": 0,
+        "closest_health_facility_distance_km": 1.2,
+        "transport_mode": "private_car",
+        "estimated_travel_time_minutes": 8.0,
+        "closure_exposure": 0,
+        "household_size": 5,
+        "elderly_members": 0,
+        "disabled_members": 0,
+        "health_insurance": 1,
+        "income_band": "middle"
+      },
+      "score": 0.14842726290225983
+    },
+    {
+      "features": {
+        "locality_type": "urban",
+        "physician_clinic_available": 1,
+        "health_center_available": 1,
+        "hospital_available": 1,
+        "pharmacy_available": 1,
+        "mobile_clinic_available": 0,
+        "closest_health_facility_distance_km": 1.2,
+        "transport_mode": "private_car",
+        "estimated_travel_time_minutes": 9.2,
+        "closure_exposure": 0,
+        "household_size": 5,
+        "elderly_members": 0,
+        "disabled_members": 0,
+        "health_insurance": 1,
+        "income_band": "middle"
+      },
+      "score": 0.15046577155590057
+    },
+    {
+      "features": {
+        "locality_type": "urban",
+        "physician_clinic_available": 1,
+        "health_center_available": 1,
+        "hospital_available": 1,
+        "pharmacy_available": 1,
+        "mobile_clinic_available": 0,
+        "closest_health_facility_distance_km": 1.2,
+        "transport_mode": "private_car",
+        "estimated_travel_time_minutes": 8.0,
+        "closure_exposure": 0,
+        "household_size": 5,
+        "elderly_members": 1,
+        "disabled_members": 0,
+        "health_insurance": 1,
+        "income_band": "middle"
+      },
+      "score": 0.16113854944705963
+    },
+    {
+      "features": {
+        "locality_type": "rural",
+        "physician_clinic_available": 0,
+        "health_center_available": 1,
+        "hospital_available": 0,
+        "pharmacy_available": 1,
+        "mobile_clinic_available": 1,
+        "closest_health_facility_distance_km": 14.5,
+        "transport_mode": "public_transport",
+        "estimated_travel_time_minutes": 55.0,
+        "closure_exposure": 0,
+        "household_size": 7,
+        "elderly_members": 2,
+        "disabled_members": 1,
+        "health_insurance": 0,
+        "income_band": "low"
+      },
+      "score": 0.9978062510490417
+    },
+    {
+      "features": {
+        "locality_type": "rural",
+        "physician_clinic_available": 0,
+        "health_center_available": 1,
+        "hospital_available": 0,
+        "pharmacy_available": 1,
+        "mobile_clinic_available": 1,
+        "closest_health_facility_distance_km": 14.5,
+        "transport_mode": "public_transport",
+        "estimated_travel_time_minutes": 55.0,
+        "closure_exposure": 1,
+        "household_size": 7,
+        "elderly_members": 2,
+        "disabled_members": 0,
+        "health_insurance": 0,
+        "income_band": "low"
+      },
+      "score": 0.9974710941314697
+    },
+    {
+      "features": {
+        "locality_type": "rural",
+        "physician_clinic_available": 0,
+        "health_center_available": 1,
+        "hospital_available": 0,
+        "pharmacy_available": 1,
+        "mobile_clinic_available": 1,
+        "closest_health_facility_distance_km": 14.5,
+        "transport_mode": "public_transport",
+        "estimated_travel_time_minutes": 55.0,
+        "closure_exposure": 1,
+        "household_size": 7,
+        "elderly_members": 1,
+        "disabled_members": 1,
+        "health_insurance": 0,
+        "income_band": "low"
+      },
+      "score": 0.9982335567474365
+    },
+    {
+      "features": {
+        "locality_type": "rural",
+        "physician_clinic_available": 0,
+        "health_center_available": 1,
+        "hospital_available": 0,
+        "pharmacy_available": 1,
+        "mobile_clinic_available": 1,
+        "closest_health_facility_distance_km": 14.5,
+        "transport_mode": "public_transport",
+        "estimated_travel_time_minutes": 55.0,
+        "closure_exposure": 1,
+        "household_size": 5,
+        "elderly_members": 2,
+        "disabled_members": 1,
+        "health_insurance": 0,
+        "income_band": "low"
+      },
+      "score": 0.9985809326171875
+    },
+    {
+      "features": {
+        "locality_type": "rural",
+        "physician_clinic_available": 0,
+        "health_center_available": 1,
+        "hospital_available": 0,
+        "pharmacy_available": 1,
+        "mobile_clinic_available": 0,
+        "closest_health_facility_distance_km": 14.5,
+        "transport_mode": "public_transport",
+        "estimated_travel_time_minutes": 55.0,
+        "closure_exposure": 1,
+        "household_size": 7,
+        "elderly_members": 2,
+        "disabled_members": 1,
+        "health_insurance": 0,
+        "income_band": "low"
+      },
+      "score": 0.9985879063606262
+    },
+    {
+      "features": {
+        "locality_type": "rural",
+        "physician_clinic_available": 0,
+        "health_center_available": 1,
+        "hospital_available": 0,
+        "pharmacy_available": 1,
+        "mobile_clinic_available": 1,
+        "closest_health_facility_distance_km": 14.5,
+        "transport_mode": "private_car",
+        "estimated_travel_time_minutes": 55.0,
+        "closure_exposure": 1,
+        "household_size": 7,
+        "elderly_members": 2,
+        "disabled_members": 1,
+        "health_insurance": 0,
+        "income_band": "low"
+      },
+      "score": 0.9974806904792786
+    },
+    {
+      "features": {
+        "locality_type": "rural",
+        "physician_clinic_available": 0,
+        "health_center_available": 1,
+        "hospital_available": 0,
+        "pharmacy_available": 1,
+        "mobile_clinic_available": 1,
+        "closest_health_facility_distance_km": 14.5,
+        "transport_mode": "public_transport",
+        "estimated_travel_time_minutes": 55.0,
+        "closure_exposure": 1,
+        "household_size": 7,
+        "elderly_members": 2,
+        "disabled_members": 1,
+        "health_insurance": 0,
+        "income_band": "low"
+      },
+      "score": 0.998254120349884
+    },
+    {
+      "features": {
+        "locality_type": "rural",
+        "physician_clinic_available": 1,
+        "health_center_available": 1,
+        "hospital_available": 0,
+        "pharmacy_available": 1,
+        "mobile_clinic_available": 1,
+        "closest_health_facility_distance_km": 14.5,
+        "transport_mode": "public_transport",
+        "estimated_travel_time_minutes": 55.0,
+        "closure_exposure": 1,
+        "household_size": 7,
+        "elderly_members": 2,
+        "disabled_members": 1,
+        "health_insurance": 0,
+        "income_band": "low"
+      },
+      "score": 0.9970307350158691
+    },
+    {
+      "features": {
+        "locality_type": "urban",
+        "physician_clinic_available": 0,
+        "health_center_available": 1,
+        "hospital_available": 0,
+        "pharmacy_available": 1,
+        "mobile_clinic_available": 1,
+        "closest_health_facility_distance_km": 14.5,
+        "transport_mode": "public_transport",
+        "estimated_travel_time_minutes": 55.0,
+        "closure_exposure": 1,
+        "household_size": 7,
+        "elderly_members": 2,
+        "disabled_members": 1,
+        "health_insurance": 0,
+        "income_band": "low"
+      },
+      "score": 0.9982470273971558
+    },
+    {
+      "features": {
+        "locality_type": "rural",
+        "physician_clinic_available": 0,
+        "health_center_available": 1,
+        "hospital_available": 0,
+        "pharmacy_available": 1,
+        "mobile_clinic_available": 1,
+        "closest_health_facility_distance_km": 14.5,
+        "transport_mode": "public_transport",
+        "estimated_travel_time_minutes": 55.0,
+        "closure_exposure": 1,
+        "household_size": 7,
+        "elderly_members": 2,
+        "disabled_members": 1,
+        "health_insurance": 1,
+        "income_band": "low"
+      },
+      "score": 0.9970337152481079
+    },
+    {
+      "features": {
+        "locality_type": "rural",
+        "physician_clinic_available": 0,
+        "health_center_available": 1,
+        "hospital_available": 0,
+        "pharmacy_available": 1,
+        "mobile_clinic_available": 1,
+        "closest_health_facility_distance_km": 14.5,
+        "transport_mode": "public_transport",
+        "estimated_travel_time_minutes": 9.2,
+        "closure_exposure": 1,
+        "household_size": 7,
+        "elderly_members": 2,
+        "disabled_members": 1,
+        "health_insurance": 0,
+        "income_band": "low"
+      },
+      "score": 0.9192720055580139
+    },
+    {
+      "features": {
+        "locality_type": "urban",
+        "physician_clinic_available": 1,
+        "health_center_available": 1,
+        "hospital_available": 1,
+        "pharmacy_available": 1,
+        "mobile_clinic_available": 0,
+        "closest_health_facility_distance_km": 2.52,
+        "transport_mode": "private_car",
+        "estimated_travel_time_minutes": 8.0,
+        "closure_exposure": 0,
+        "household_size": 5,
+        "elderly_members": 0,
+        "disabled_members": 0,
+        "health_insurance": 1,
+        "income_band": "middle"
+      },
+      "score": 0.18303877115249634
+    },
+    {
+      "features": {
+        "locality_type": "camp",
+        "physician_clinic_available": 1,
+        "health_center_available": 1,
+        "hospital_available": 0,
+        "pharmacy_available": 1,
+        "mobile_clinic_available": 0,
+        "closest_health_facility_distance_km": 2.52,
+        "transport_mode": "taxi",
+        "estimated_travel_time_minutes": 22.0,
+        "closure_exposure": 1,
+        "household_size": 6,
+        "elderly_members": 1,
+        "disabled_members": 0,
+        "health_insurance": 1,
+        "income_band": "low"
+      },
+      "score": 0.7707328200340271
+    },
+    {
+      "features": {
+        "locality_type": "rural",
+        "physician_clinic_available": 0,
+        "health_center_available": 0,
+        "hospital_available": 0,
+        "pharmacy_available": 0,
+        "mobile_clinic_available": 1,
+        "closest_health_facility_distance_km": 2.52,
+        "transport_mode": "walking",
+        "estimated_travel_time_minutes": 90.0,
+        "closure_exposure": 1,
+        "household_size": 4,
+        "elderly_members": 1,
+        "disabled_members": 1,
+        "health_insurance": 0,
+        "income_band": "low"
+      },
+      "score": 0.996732234954834
+    },
+    {
+      "features": {
+        "locality_type": "rural",
+        "physician_clinic_available": 0,
+        "health_center_available": 1,
+        "hospital_available": 0,
+        "pharmacy_available": 1,
+        "mobile_clinic_available": 1,
+        "closest_health_facility_distance_km": 2.52,
+        "transport_mode": "public_transport",
+        "estimated_travel_time_minutes": 55.0,
+        "closure_exposure": 1,
+        "household_size": 7,
+        "elderly_members": 2,
+        "disabled_members": 1,
+        "health_insurance": 0,
+        "income_band": "low"
+      },
+      "score": 0.9952667951583862
+    },
+    {
+      "features": {
+        "locality_type": "rural",
+        "physician_clinic_available": 0,
+        "health_center_available": 0,
+        "hospital_available": 0,
+        "pharmacy_available": 0,
+        "mobile_clinic_available": 1,
+        "closest_health_facility_distance_km": 22.0,
+        "transport_mode": "walking",
+        "estimated_travel_time_minutes": 90.0,
+        "closure_exposure": 0,
+        "household_size": 4,
+        "elderly_members": 1,
+        "disabled_members": 1,
+        "health_insurance": 0,
+        "income_band": "low"
+      },
+      "score": 0.9984551668167114
+    },
+    {
+      "features": {
+        "locality_type": "rural",
+        "physician_clinic_available": 0,
+        "health_center_available": 0,
+        "hospital_available": 0,
+        "pharmacy_available": 0,
+        "mobile_clinic_available": 1,
+        "closest_health_facility_distance_km": 22.0,
+        "transport_mode": "walking",
+        "estimated_travel_time_minutes": 90.0,
+        "closure_exposure": 1,
+        "household_size": 4,
+        "elderly_members": 1,
+        "disabled_members": 0,
+        "health_insurance": 0,
+        "income_band": "low"
+      },
+      "score": 0.9984250068664551
+    },
+    {
+      "features": {
+        "locality_type": "rural",
+        "physician_clinic_available": 0,
+        "health_center_available": 0,
+        "hospital_available": 0,
+        "pharmacy_available": 0,
+        "mobile_clinic_available": 1,
+        "closest_health_facility_distance_km": 22.0,
+        "transport_mode": "walking",
+        "estimated_travel_time_minutes": 9.2,
+        "closure_exposure": 1,
+        "household_size": 4,
+        "elderly_members": 1,
+        "disabled_members": 1,
+        "health_insurance": 0,
+        "income_band": "low"
+      },
+      "score": 0.9243112206459045
+    },
+    {
+      "features": {
+        "locality_type": "rural",
+        "physician_clinic_available": 0,
+        "health_center_available": 0,
+        "hospital_available": 0,
+        "pharmacy_available": 0,
+        "mobile_clinic_available": 0,
+        "closest_health_facility_distance_km": 22.0,
+        "transport_mode": "walking",
+        "estimated_travel_time_minutes": 90.0,
+        "closure_exposure": 1,
+        "household_size": 4,
+        "elderly_members": 1,
+        "disabled_members": 1,
+        "health_insurance": 0,
+        "income_band": "low"
+      },
+      "score": 0.9990034699440002
+    },
+    {
+      "features": {
+        "locality_type": "rural",
+        "physician_clinic_available": 0,
+        "health_center_available": 0,
+        "hospital_available": 0,
+        "pharmacy_available": 0,
+        "mobile_clinic_available": 1,
+        "closest_health_facility_distance_km": 22.0,
+        "transport_mode": "private_car",
+        "estimated_travel_time_minutes": 90.0,
+        "closure_exposure": 1,
+        "household_size": 4,
+        "elderly_members": 1,
+        "disabled_members": 1,
+        "health_insurance": 0,
+        "income_band": "low"
+      },
+      "score": 0.9984261989593506
+    },
+    {
+      "features": {
+        "locality_type": "rural",
+        "physician_clinic_available": 0,
+        "health_center_available": 0,
+        "hospital_available": 0,
+        "pharmacy_available": 0,
+        "mobile_clinic_available": 1,
+        "closest_health_facility_distance_km": 22.0,
+        "transport_mode": "walking",
+        "estimated_travel_time_minutes": 90.0,
+        "closure_exposure": 1,
+        "household_size": 4,
+        "elderly_members": 1,
+        "disabled_members": 1,
+        "health_insurance": 0,
+        "income_band": "low"
+      },
+      "score": 0.998913049697876
+    },
+    {
+      "features": {
+        "locality_type": "rural",
+        "physician_clinic_available": 1,
+        "health_center_available": 0,
+        "hospital_available": 0,
+        "pharmacy_available": 0,
+        "mobile_clinic_available": 1,
+        "closest_health_facility_distance_km": 22.0,
+        "transport_mode": "walking",
+        "estimated_travel_time_minutes": 90.0,
+        "closure_exposure": 1,
+        "household_size": 4,
+        "elderly_members": 1,
+        "disabled_members": 1,
+        "health_insurance": 0,
+        "income_band": "low"
+      },
+      "score": 0.9981918931007385
+    },
+    {
+      "features": {
+        "locality_type": "rural",
+        "physician_clinic_available": 0,
+        "health_center_available": 0,
+        "hospital_available": 0,
+        "pharmacy_available": 1,
+        "mobile_clinic_available": 1,
+        "closest_health_facility_distance_km": 22.0,
+        "transport_mode": "walking",
+        "estimated_travel_time_minutes": 90.0,
+        "closure_exposure": 1,
+        "household_size": 4,
+        "elderly_members": 1,
+        "disabled_members": 1,
+        "health_insurance": 0,
+        "income_band": "low"
+      },
+      "score": 0.9985690116882324
+    },
+    {
+      "features": {
+        "locality_type": "urban",
+        "physician_clinic_available": 0,
+        "health_center_available": 0,
+        "hospital_available": 0,
+        "pharmacy_available": 0,
+        "mobile_clinic_available": 1,
+        "closest_health_facility_distance_km": 22.0,
+        "transport_mode": "walking",
+        "estimated_travel_time_minutes": 90.0,
+        "closure_exposure": 1,
+        "household_size": 4,
+        "elderly_members": 1,
+        "disabled_members": 1,
+        "health_insurance": 0,
+        "income_band": "low"
+      },
+      "score": 0.9989086389541626
+    },
+    {
+      "features": {
+        "locality_type": "rural",
+        "physician_clinic_available": 0,
+        "health_center_available": 0,
+        "hospital_available": 0,
+        "pharmacy_available": 0,
+        "mobile_clinic_available": 1,
+        "closest_health_facility_distance_km": 22.0,
+        "transport_mode": "walking",
+        "estimated_travel_time_minutes": 90.0,
+        "closure_exposure": 1,
+        "household_size": 5,
+        "elderly_members": 1,
+        "disabled_members": 1,
+        "health_insurance": 0,
+        "income_band": "low"
+      },
+      "score": 0.998927891254425
+    },
+    {
+      "features": {
+        "locality_type": "rural",
+        "physician_clinic_available": 0,
+        "health_center_available": 0,
+        "hospital_available": 0,
+        "pharmacy_available": 0,
+        "mobile_clinic_available": 1,
+        "closest_health_facility_distance_km": 22.0,
+        "transport_mode": "walking",
+        "estimated_travel_time_minutes": 90.0,
+        "closure_exposure": 1,
+        "household_size": 4,
+        "elderly_members": 1,
+        "disabled_members": 1,
+        "health_insurance": 1,
+        "income_band": "low"
+      },
+      "score": 0.9981352090835571
+    },
+    {
+      "features": {
+        "locality_type": "rural",
+        "physician_clinic_available": 0,
+        "health_center_available": 1,
+        "hospital_available": 0,
+        "pharmacy_available": 0,
+        "mobile_clinic_available": 1,
+        "closest_health_facility_distance_km": 22.0,
+        "transport_mode": "walking",
+        "estimated_travel_time_minutes": 90.0,
+        "closure_exposure": 1,
+        "household_size": 4,
+        "elderly_members": 1,
+        "disabled_members": 1,
+        "health_insurance": 0,
+        "income_band": "low"
+      },
+      "score": 0.9985583424568176
+    },
+    {
+      "features": {
+        "locality_type": "camp",
+        "physician_clinic_available": 1,
+        "health_center_available": 1,
+        "hospital_available": 0,
+        "pharmacy_available": 1,
+        "mobile_clinic_available": 0,
+        "closest_health_facility_distance_km": 3.0,
+        "transport_mode": "taxi",
+        "estimated_travel_time_minutes": 22.0,
+        "closure_exposure": 0,
+        "household_size": 6,
+        "elderly_members": 1,
+        "disabled_members": 0,
+        "health_insurance": 1,
+        "income_band": "low"
+      },
+      "score": 0.7179802060127258
+    },
+    {
+      "features": {
+        "locality_type": "camp",
+        "physician_clinic_available": 1,
+        "health_center_available": 1,
+        "hospital_available": 0,
+        "pharmacy_available": 1,
+        "mobile_clinic_available": 0,
+        "closest_health_facility_distance_km": 3.0,
+        "transport_mode": "taxi",
+        "estimated_travel_time_minutes": 22.0,
+        "closure_exposure": 1,
+        "household_size": 5,
+        "elderly_members": 1,
+        "disabled_members": 0,
+        "health_insurance": 1,
+        "income_band": "low"
+      },
+      "score": 0.7879015803337097
+    },
+    {
+      "features": {
+        "locality_type": "camp",
+        "physician_clinic_available": 1,
+        "health_center_available": 1,
+        "hospital_available": 0,
+        "pharmacy_available": 1,
+        "mobile_clinic_available": 0,
+        "closest_health_facility_distance_km": 3.0,
+        "transport_mode": "private_car",
+        "estimated_travel_time_minutes": 22.0,
+        "closure_exposure": 1,
+        "household_size": 6,
+        "elderly_members": 1,
+        "disabled_members": 0,
+        "health_insurance": 1,
+        "income_band": "low"
+      },
+      "score": 0.7713098526000977
+    },
+    {
+      "features": {
+        "locality_type": "camp",
+        "physician_clinic_available": 1,
+        "health_center_available": 1,
+        "hospital_available": 0,
+        "pharmacy_available": 1,
+        "mobile_clinic_available": 0,
+        "closest_health_facility_distance_km": 3.0,
+        "transport_mode": "taxi",
+        "estimated_travel_time_minutes": 22.0,
+        "closure_exposure": 1,
+        "household_size": 6,
+        "elderly_members": 1,
+        "disabled_members": 0,
+        "health_insurance": 1,
+        "income_band": "low"
+      },
+      "score": 0.7758159041404724
+    },
+    {
+      "features": {
+        "locality_type": "urban",
+        "physician_clinic_available": 1,
+        "health_center_available": 1,
+        "hospital_available": 0,
+        "pharmacy_available": 1,
+        "mobile_clinic_available": 0,
+        "closest_health_facility_distance_km": 3.0,
+        "transport_mode": "taxi",
+        "estimated_travel_time_minutes": 22.0,
+        "closure_exposure": 1,
+        "household_size": 6,
+        "elderly_members": 1,
+        "disabled_members": 0,
+        "health_insurance": 1,
+        "income_band": "low"
+      },
+      "score": 0.7694538235664368
+    },
+    {
+      "features": {
+        "locality_type": "camp",
+        "physician_clinic_available": 1,
+        "health_center_available": 1,
+        "hospital_available": 0,
+        "pharmacy_available": 1,
+        "mobile_clinic_available": 0,
+        "closest_health_facility_distance_km": 3.0,
+        "transport_mode": "taxi",
+        "estimated_travel_time_minutes": 9.2,
+        "closure_exposure": 1,
+        "household_size": 6,
+        "elderly_members": 1,
+        "disabled_members": 0,
+        "health_insurance": 1,
+        "income_band": "low"
+      },
+      "score": 0.38324299454689026
+    }
+  ]
+}

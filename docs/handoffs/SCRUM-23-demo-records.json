@@ -1,0 +1,102 @@
+[
+  {
+    "community_id": "WB_PLACE_PRCS_503105_8FFF5AB141",
+    "features": {
+      "locality_type": "urban",
+      "physician_clinic_available": 1,
+      "health_center_available": 1,
+      "hospital_available": 1,
+      "pharmacy_available": 1,
+      "mobile_clinic_available": 0,
+      "closest_health_facility_distance_km": 1.2,
+      "transport_mode": "private_car",
+      "estimated_travel_time_minutes": 8.0,
+      "closure_exposure": 0,
+      "household_size": 5,
+      "elderly_members": 0,
+      "disabled_members": 0,
+      "health_insurance": 1,
+      "income_band": "middle"
+    }
+  },
+  {
+    "community_id": "WB_PLACE_PRCS_503105_8FFF5AB141",
+    "features": {
+      "locality_type": "rural",
+      "physician_clinic_available": 0,
+      "health_center_available": 1,
+      "hospital_available": 0,
+      "pharmacy_available": 1,
+      "mobile_clinic_available": 1,
+      "closest_health_facility_distance_km": 14.5,
+      "transport_mode": "public_transport",
+      "estimated_travel_time_minutes": 55.0,
+      "closure_exposure": 1,
+      "household_size": 7,
+      "elderly_members": 2,
+      "disabled_members": 1,
+      "health_insurance": 0,
+      "income_band": "low"
+    }
+  },
+  {
+    "community_id": "WB_PLACE_PRCS_503105_8FFF5AB141",
+    "features": {
+      "locality_type": "camp",
+      "physician_clinic_available": 1,
+      "health_center_available": 1,
+      "hospital_available": 0,
+      "pharmacy_available": 1,
+      "mobile_clinic_available": 0,
+      "closest_health_facility_distance_km": 3.0,
+      "transport_mode": "taxi",
+      "estimated_travel_time_minutes": 22.0,
+      "closure_exposure": 1,
+      "household_size": 6,
+      "elderly_members": 1,
+      "disabled_members": 0,
+      "health_insurance": 1,
+      "income_band": "low"
+    }
+  },
+  {
+    "community_id": "WB_PLACE_PRCS_503105_8FFF5AB141",
+    "features": {
+      "locality_type": "rural",
+      "physician_clinic_available": 0,
+      "health_center_available": 0,
+      "hospital_available": 0,
+      "pharmacy_available": 0,
+      "mobile_clinic_available": 1,
+      "closest_health_facility_distance_km": 22.0,
+      "transport_mode": "walking",
+      "estimated_travel_time_minutes": 90.0,
+      "closure_exposure": 1,
+      "household_size": 4,
+      "elderly_members": 1,
+      "disabled_members": 1,
+      "health_insurance": 0,
+      "income_band": "low"
+    }
+  },
+  {
+    "community_id": "WB_PLACE_PRCS_503105_8FFF5AB141",
+    "features": {
+      "locality_type": "rural",
+      "physician_clinic_available": 0,
+      "health_center_available": 1,
+      "hospital_available": 0,
+      "pharmacy_available": 1,
+      "mobile_clinic_available": 1,
+      "closest_health_facility_distance_km": 14.5,
+      "transport_mode": "public_transport",
+      "estimated_travel_time_minutes": 55.0,
+      "closure_exposure": 1,
+      "household_size": 7,
+      "elderly_members": 2,
+      "disabled_members": 1,
+      "health_insurance": 0,
+      "income_band": "low"
+    }
+  }
+]

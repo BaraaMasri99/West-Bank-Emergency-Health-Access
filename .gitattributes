@@ -1,0 +1,2 @@
+# Keep the locked evaluation and its published digest stable across Git checkouts.
+/artifacts/evaluation/*.json text eol=lf

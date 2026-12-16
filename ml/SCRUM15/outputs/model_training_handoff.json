@@ -1,0 +1,332 @@
+{
+    "task": "SCRUM-15",
+    "data_status": "synthetic",
+    "training_rows": 2283,
+    "reserved_test_rows": 979,
+    "source_sha256": "9db9bb332ac78a702b86e3c389eb92d839831b2fdbddadfccadb246fdf68694e",
+    "split_manifest_sha256": "bafb3c73f4712f78d160fa56765d36dccc301350bcf95328421fd13db057c515",
+    "training_data_hash": "3751d15b8e1b65f220929aa1a6beb7ac9b7242dda9c2319212adeb549f4610a2",
+    "folds_hash": "c756a7ab2ad039bb07812b26e984b737222dcc398cd9c72d66c1361e8cd95a4e",
+    "cv_folds": 5,
+    "random_seed": 42,
+    "selection_metric": "f1",
+    "final_test_evaluated": false,
+    "historical_test_already_seen": true,
+    "registry_registered": false,
+    "models": {
+        "decision_tree": {
+            "pipeline_path": "ml/SCRUM15/outputs/decision_tree.joblib",
+            "pipeline_sha256": "502b1288e3c6d290a9fd47946bf4e056baf8fe992375d9e89e05149489aface0",
+            "results_path": "ml/SCRUM15/outputs/decision_tree_results.json",
+            "results_sha256": "2b96bd65110017d0b4c3047b3b02aa516831d7b9af60efd4168a56b280c1ebbb",
+            "baseline": {
+                "accuracy_mean": 0.6951408883258475,
+                "accuracy_std": 0.015066292924465258,
+                "f1_mean": 0.6916530821533219,
+                "f1_std": 0.016864840327300436
+            },
+            "tuned": {
+                "best_params": {
+                    "model__criterion": "entropy",
+                    "model__max_depth": 3,
+                    "model__min_samples_leaf": 1,
+                    "model__min_samples_split": 2
+                },
+                "accuracy_mean": 0.7787890130139352,
+                "accuracy_std": 0.01794235414383774,
+                "f1_mean": 0.760343374079518,
+                "f1_std": 0.019912207317374024
+            },
+            "param_grid": {
+                "model__criterion": [
+                    "gini",
+                    "entropy"
+                ],
+                "model__max_depth": [
+                    3,
+                    5,
+                    10,
+                    15,
+                    null
+                ],
+                "model__min_samples_split": [
+                    2,
+                    5,
+                    10
+                ],
+                "model__min_samples_leaf": [
+                    1,
+                    2,
+                    4
+                ]
+            },
+            "score_method": "predict_proba",
+            "threshold": 0.5,
+            "environment": {
+                "python": "3.14.10",
+                "scikit_learn": "1.8.0",
+                "numpy": "2.5.5",
+                "pandas": "3.1.2"
+            }
+        },
+        "random_forest": {
+            "pipeline_path": "ml/SCRUM15/outputs/random_forest.joblib",
+            "pipeline_sha256": "0e717d9fe6ba37fd7d2cdc2443a1ff67c98914f348c8a8c1dc09caf8c2368b1f",
+            "results_path": "ml/SCRUM15/outputs/random_forest_results.json",
+            "results_sha256": "9e379e3f8295b99f8c7acd6fa6dee5bc367a5b7b02f7b3b7106788bd398d3d09",
+            "baseline": {
+                "accuracy_mean": 0.778787093554455,
+                "accuracy_std": 0.019255128357330124,
+                "f1_mean": 0.7614082320206721,
+                "f1_std": 0.021249629751849547
+            },
+            "tuned": {
+                "best_params": {
+                    "model__max_depth": 10,
+                    "model__max_features": "sqrt",
+                    "model__min_samples_leaf": 1,
+                    "model__min_samples_split": 5,
+                    "model__n_estimators": 50
+                },
+                "accuracy_mean": 0.7923643901877231,
+                "accuracy_std": 0.025766326498010327,
+                "f1_mean": 0.7729499705716305,
+                "f1_std": 0.030713386429578445
+            },
+            "param_grid": {
+                "model__n_estimators": [
+                    50,
+                    100,
+                    200
+                ],
+                "model__max_depth": [
+                    5,
+                    10,
+                    null
+                ],
+                "model__min_samples_split": [
+                    2,
+                    5
+                ],
+                "model__min_samples_leaf": [
+                    1,
+                    2
+                ],
+                "model__max_features": [
+                    "sqrt",
+                    "log2"
+                ]
+            },
+            "score_method": "predict_proba",
+            "threshold": 0.5,
+            "environment": {
+                "python": "3.14.10",
+                "scikit_learn": "1.8.0",
+                "numpy": "2.5.5",
+                "pandas": "3.1.2"
+            }
+        },
+        "gaussian_nb": {
+            "pipeline_path": "ml/SCRUM15/outputs/gaussian_nb/gaussian_nb.joblib",
+            "pipeline_sha256": "f7ebbf4f2837e88913f5b33f16793990ef4d5733420dc390679e5e20bbf8d006",
+            "results_path": "ml/SCRUM15/outputs/gaussian_nb/gaussian_nb_results.json",
+            "results_sha256": "11da2b5f3e95ff9ee9bbad496d8df38d26088ebebd51c2e36a750c0b81da94b0",
+            "baseline": {
+                "accuracy_mean": 0.7805443587085876,
+                "accuracy_std": 0.017488822860948425,
+                "f1_mean": 0.7525755711288455,
+                "f1_std": 0.021318335849303045
+            },
+            "tuned": {
+                "best_params": {
+                    "model__var_smoothing": 1e-12
+                },
+                "accuracy_mean": 0.7805443587085876,
+                "accuracy_std": 0.017488822860948425,
+                "f1_mean": 0.7525755711288455,
+                "f1_std": 0.021318335849303045
+            },
+            "param_grid": {
+                "model__var_smoothing": [
+                    1e-12,
+                    1e-09,
+                    1e-06,
+                    0.0001,
+                    0.01,
+                    0.1,
+                    1.0
+                ]
+            },
+            "score_method": "predict_proba",
+            "threshold": 0.5,
+            "environment": {
+                "python": "3.14.10",
+                "scikit_learn": "1.8.0",
+                "numpy": "2.5.5",
+                "pandas": "3.1.2"
+            }
+        },
+        "xgboost": {
+            "pipeline_path": "ml/SCRUM15/outputs/xgboost.joblib",
+            "pipeline_sha256": "ad7be88e3ce246eb2dd2c0c64da99a6df1c70e307625e6a2855157ffa076d0b2",
+            "results_path": "ml/SCRUM15/outputs/xgboost_results.json",
+            "results_sha256": "7e160bf118b91e334aa367177d6424d7b3e58579db831ba49dc9a6f2d2041676",
+            "baseline": {
+                "accuracy_mean": 0.763020653384007,
+                "accuracy_std": 0.018698904828000247,
+                "f1_mean": 0.7491079896143203,
+                "f1_std": 0.019032366893166994
+            },
+            "tuned": {
+                "best_params": {
+                    "model__colsample_bytree": 1.0,
+                    "model__learning_rate": 0.05,
+                    "model__max_depth": 2,
+                    "model__min_child_weight": 5,
+                    "model__n_estimators": 300,
+                    "model__scale_pos_weight": 1.0,
+                    "model__subsample": 0.8
+                },
+                "accuracy_mean": 0.7954355253560597,
+                "accuracy_std": 0.025812179739631295,
+                "f1_mean": 0.7731066695855624,
+                "f1_std": 0.029817187034032952
+            },
+            "param_grid": {
+                "model__n_estimators": [
+                    100,
+                    300
+                ],
+                "model__max_depth": [
+                    2,
+                    3,
+                    5
+                ],
+                "model__learning_rate": [
+                    0.05,
+                    0.1
+                ],
+                "model__subsample": [
+                    0.8,
+                    1.0
+                ],
+                "model__colsample_bytree": [
+                    0.8,
+                    1.0
+                ],
+                "model__min_child_weight": [
+                    1,
+                    5
+                ],
+                "model__scale_pos_weight": [
+                    1.0,
+                    1.049371633752244
+                ]
+            },
+            "score_method": "predict_proba",
+            "threshold": 0.5,
+            "environment": {
+                "python": "3.14.10",
+                "scikit_learn": "1.8.0",
+                "numpy": "2.5.5",
+                "pandas": "3.1.2"
+            }
+        },
+        "svm": {
+            "pipeline_path": "ml/SCRUM15/outputs/svm.joblib",
+            "pipeline_sha256": "5a67d4878bf40242627676a028a3c20e47963a343ed638a1e295cffba1750f48",
+            "results_path": "ml/SCRUM15/outputs/svm_results.json",
+            "results_sha256": "2c102bb7fee61a622d4d7c8f2b34e6d7ffe3ef99cae47bcae2adde8204c8d40d",
+            "baseline": {
+                "accuracy_mean": 0.7884323774425122,
+                "accuracy_std": 0.025697645455081377,
+                "f1_mean": 0.7607589580810068,
+                "f1_std": 0.03146618559228061
+            },
+            "tuned": {
+                "best_params": {
+                    "model__C": 1,
+                    "model__class_weight": "balanced",
+                    "model__kernel": "linear"
+                },
+                "accuracy_mean": 0.7941274137202963,
+                "accuracy_std": 0.021945414187435733,
+                "f1_mean": 0.7706734501867393,
+                "f1_std": 0.027435545104160373
+            },
+            "param_grid": [
+                {
+                    "model__kernel": [
+                        "linear"
+                    ],
+                    "model__C": [
+                        0.1,
+                        1,
+                        10,
+                        100
+                    ],
+                    "model__class_weight": [
+                        null,
+                        "balanced"
+                    ]
+                },
+                {
+                    "model__kernel": [
+                        "rbf"
+                    ],
+                    "model__C": [
+                        0.1,
+                        1,
+                        10,
+                        100
+                    ],
+                    "model__gamma": [
+                        "scale",
+                        "auto",
+                        0.01,
+                        0.1
+                    ],
+                    "model__class_weight": [
+                        null,
+                        "balanced"
+                    ]
+                },
+                {
+                    "model__kernel": [
+                        "poly"
+                    ],
+                    "model__C": [
+                        0.1,
+                        1,
+                        10
+                    ],
+                    "model__gamma": [
+                        "scale",
+                        0.01,
+                        0.1
+                    ],
+                    "model__degree": [
+                        2,
+                        3
+                    ],
+                    "model__coef0": [
+                        0.0,
+                        1.0
+                    ],
+                    "model__class_weight": [
+                        null,
+                        "balanced"
+                    ]
+                }
+            ],
+            "score_method": "decision_function",
+            "threshold": 0.0,
+            "environment": {
+                "python": "3.14.10",
+                "scikit_learn": "1.8.0",
+                "numpy": "2.5.5",
+                "pandas": "3.1.2"
+            }
+        }
+    }
+}

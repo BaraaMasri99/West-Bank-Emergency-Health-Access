@@ -1,0 +1,193 @@
+{
+  "schema_version": "1.0",
+  "model_id": "svm-scrum17-5a67d4878bf4",
+  "model_version": "scrum17-5a67d4878bf4",
+  "trained_at": "2026-12-15T13:31:22.766964+00:00",
+  "feature_schema_version": "1.0",
+  "input_features": [
+    "locality_type",
+    "physician_clinic_available",
+    "health_center_available",
+    "hospital_available",
+    "pharmacy_available",
+    "mobile_clinic_available",
+    "closest_health_facility_distance_km",
+    "transport_mode",
+    "estimated_travel_time_minutes",
+    "closure_exposure",
+    "household_size",
+    "elderly_members",
+    "disabled_members",
+    "health_insurance",
+    "income_band"
+  ],
+  "feature_names": [
+    "nominal__locality_type_camp",
+    "nominal__locality_type_rural",
+    "nominal__locality_type_urban",
+    "nominal__transport_mode_ambulance",
+    "nominal__transport_mode_other",
+    "nominal__transport_mode_private_car",
+    "nominal__transport_mode_public_transport",
+    "nominal__transport_mode_taxi",
+    "nominal__transport_mode_walking",
+    "ordinal__income_band",
+    "numerical__closest_health_facility_distance_km",
+    "numerical__estimated_travel_time_minutes",
+    "numerical__household_size",
+    "numerical__elderly_members",
+    "numerical__disabled_members",
+    "numerical__available_facility_types",
+    "binary__physician_clinic_available",
+    "binary__health_center_available",
+    "binary__hospital_available",
+    "binary__pharmacy_available",
+    "binary__mobile_clinic_available",
+    "binary__closure_exposure",
+    "binary__health_insurance"
+  ],
+  "artifact_file": "pipeline.joblib",
+  "artifact_sha256": "5a67d4878bf40242627676a028a3c20e47963a343ed638a1e295cffba1750f48",
+  "sklearn_version": "1.8.0",
+  "load_test_status": "passed",
+  "evaluation_stage": "final_test",
+  "data_status": "synthetic",
+  "class_mapping": {
+    "0": "No reported access difficulty",
+    "1": "Reported access difficulty"
+  },
+  "score_method": "decision_function",
+  "threshold": 0.0,
+  "metrics": {
+    "accuracy": 0.7967313585291114,
+    "precision": 0.8325358851674641,
+    "recall": 0.7295597484276729,
+    "specificity": 0.8605577689243028,
+    "f1": 0.7776536312849162,
+    "balanced_accuracy": 0.7950587586759879,
+    "roc_auc": 0.8733451936488845,
+    "average_precision": 0.8931740254134967,
+    "f1_mean": 0.7706734501867393,
+    "f1_std": 0.027435545104160373,
+    "accuracy_mean": 0.7941274137202963,
+    "accuracy_std": 0.021945414187435733
+  },
+  "training_summary": {
+    "source_model_family": "svm",
+    "evaluation_comparison_sha256": "93d24ecf8f31f2387e5d0f0a78ea7f9a269b12f4070e6cf2bfd5e802a3aa3006",
+    "registered_at": "2026-12-15T13:31:22.766964+00:00",
+    "training_time_note": "The fitting time is not recorded by SCRUM-15. The registry timestamp records the evaluated bundle handoff.",
+    "historical_test_already_seen": true,
+    "explainability": {
+      "permutation": {
+        "method": "permutation_on_cv_validation_folds",
+        "scoring": "roc_auc",
+        "repeats_per_fold": 10,
+        "folds": 5,
+        "features": [
+          {
+            "feature": "estimated_travel_time_minutes",
+            "mean_drop": 0.10990228392507116,
+            "std_drop": 0.02839678969919463,
+            "observations": 50
+          },
+          {
+            "feature": "closest_health_facility_distance_km",
+            "mean_drop": 0.060601611564678616,
+            "std_drop": 0.020631765711899275,
+            "observations": 50
+          },
+          {
+            "feature": "closure_exposure",
+            "mean_drop": 0.027739909156506908,
+            "std_drop": 0.008981518002191232,
+            "observations": 50
+          },
+          {
+            "feature": "transport_mode",
+            "mean_drop": 0.023139442140866356,
+            "std_drop": 0.011526441981969475,
+            "observations": 50
+          },
+          {
+            "feature": "income_band",
+            "mean_drop": 0.007900590218283038,
+            "std_drop": 0.006256333390846397,
+            "observations": 50
+          },
+          {
+            "feature": "disabled_members",
+            "mean_drop": 0.003978883438361145,
+            "std_drop": 0.002745146235326402,
+            "observations": 50
+          },
+          {
+            "feature": "health_insurance",
+            "mean_drop": 0.002203790174112956,
+            "std_drop": 0.0030992787828169692,
+            "observations": 50
+          },
+          {
+            "feature": "mobile_clinic_available",
+            "mean_drop": 0.0011156370200039545,
+            "std_drop": 0.0013124936989030566,
+            "observations": 50
+          },
+          {
+            "feature": "elderly_members",
+            "mean_drop": 0.0009567524241594638,
+            "std_drop": 0.001662184147956382,
+            "observations": 50
+          },
+          {
+            "feature": "available_facility_types",
+            "mean_drop": 0.0005213687528590016,
+            "std_drop": 0.00196514087832062,
+            "observations": 50
+          },
+          {
+            "feature": "hospital_available",
+            "mean_drop": 9.209550203413741e-05,
+            "std_drop": 0.00020170658704850557,
+            "observations": 50
+          },
+          {
+            "feature": "health_center_available",
+            "mean_drop": 1.4281099463677726e-05,
+            "std_drop": 0.0014279636616635236,
+            "observations": 50
+          },
+          {
+            "feature": "physician_clinic_available",
+            "mean_drop": -8.066217837381596e-05,
+            "std_drop": 0.002321208633534332,
+            "observations": 50
+          },
+          {
+            "feature": "household_size",
+            "mean_drop": -0.00013164665775376117,
+            "std_drop": 0.0005214720517344945,
+            "observations": 50
+          },
+          {
+            "feature": "pharmacy_available",
+            "mean_drop": -0.00025150540826359704,
+            "std_drop": 0.0005922001363549788,
+            "observations": 50
+          },
+          {
+            "feature": "locality_type",
+            "mean_drop": -0.000528178389280387,
+            "std_drop": 0.0008221267140385276,
+            "observations": 50
+          }
+        ]
+      }
+    },
+    "best_parameters": {
+      "model__C": 1,
+      "model__class_weight": "balanced",
+      "model__kernel": "linear"
+    }
+  }
+}

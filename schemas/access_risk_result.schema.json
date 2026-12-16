@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scenario 2 access-risk tool data (predict, explain, aggregate)",
+  "description": "The data member of a success envelope from predict_health_access_risk, explain_risk_prediction or aggregate_health_access_risk.",
+  "type": "object",
+  "required": ["scenario_id", "model", "historical_context", "warnings", "limitations"],
+  "properties": {
+    "scenario_id": {"const": "access_risk"},
+    "model": {
+      "type": "object",
+      "required": ["model_id", "mode", "data_status", "score_method", "threshold", "class_mapping"],
+      "properties": {
+        "model_id": {"type": "string", "minLength": 1},
+        "mode": {"enum": ["registry", "fixture"]},
+        "source_model_id": {"type": "string"},
+        "data_status": {"enum": ["real", "synthetic", "mixed"]},
+        "evaluation_stage": {"type": ["string", "null"]},
+        "trained_at": {"type": ["string", "null"], "description": "Registry training time (ISO 8601); null for fixtures. See trained_at_note."},
+        "trained_at_note": {"type": ["string", "null"], "description": "What trained_at records when it is not the fitting time."},
+        "sklearn_version": {"type": ["string", "null"]},
+        "score_method": {"enum": ["predict_proba", "decision_function"]},
+        "threshold": {"type": "number"},
+        "class_mapping": {"type": "object", "required": ["0", "1"]}
+      }
+    },
+    "prediction": {
+      "type": "object",
+      "required": ["predicted_class", "predicted_label", "probability_access_difficulty", "score", "score_method", "threshold"],
+      "properties": {
+        "predicted_class": {"enum": [0, 1]},
+        "predicted_label": {"type": ["string", "null"]},
+        "probability_access_difficulty": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "probability_no_difficulty": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "score": {"type": "number"}
+      }
+    },
+    "community": {
+      "type": ["object", "null"],
+      "required": ["place_id", "longitude", "latitude", "crs"],
+      "properties": {"crs": {"const": "EPSG:4326"}}
+    },
+    "explanation": {
+      "type": "object",
+      "required": ["method", "contributions", "limitations", "reference"],
+      "properties": {
+        "method": {"const": "single_feature_reference_substitution"},
+        "contributions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["feature", "value", "reference_value", "contribution", "direction", "status"],
+            "properties": {
+              "contribution": {"type": "number"},
+              "direction": {"enum": ["towards_access_difficulty", "towards_no_difficulty", "no_change"]},
+              "status": {"enum": ["compared", "at_reference"]}
+            }
+          }
+        }
+      }
+    },
+    "aggregation_level": {"enum": ["community", "governorate"]},
+    "crs": {"const": "EPSG:4326"},
+    "layer": {
+      "type": "object",
+      "required": ["type", "features"],
+      "properties": {
+        "type": {"const": "FeatureCollection"},
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["type", "geometry", "properties"],
+            "properties": {"geometry": {"type": "object", "properties": {"type": {"const": "Point"}}}}
+          }
+        }
+      }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["group_id", "records", "suppressed", "share_predicted_access_difficulty"],
+        "properties": {"records": {"type": "integer", "minimum": 1}, "suppressed": {"type": "boolean"}}
+      }
+    },
+    "summary": {"type": "object", "required": ["records_received", "records_scored", "min_group_size"]},
+    "historical_context": {"type": "object", "required": ["dataset_id", "field_period"]},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+  },
+  "oneOf": [
+    {"required": ["prediction"]},
+    {"required": ["aggregation_level", "layer", "rows", "summary", "crs"]}
+  ]
+}

@@ -1,0 +1,110 @@
+{
+    "best_params": {
+        "model__C": 1,
+        "model__class_weight": "balanced",
+        "model__kernel": "linear"
+    },
+    "accuracy_mean": 0.7941274137202963,
+    "accuracy_std": 0.021945414187435733,
+    "f1_mean": 0.7706734501867393,
+    "f1_std": 0.027435545104160373,
+    "experiment_settings": {
+        "cv_seed": 42,
+        "folds_hash": "c756a7ab2ad039bb07812b26e984b737222dcc398cd9c72d66c1361e8cd95a4e",
+        "training_data_hash": "3751d15b8e1b65f220929aa1a6beb7ac9b7242dda9c2319212adeb549f4610a2",
+        "n_splits": 5,
+        "shuffle": true,
+        "scoring": [
+            "accuracy",
+            "f1"
+        ],
+        "refit_metric": "f1",
+        "search_method": "GridSearchCV",
+        "param_grid": [
+            {
+                "model__kernel": [
+                    "linear"
+                ],
+                "model__C": [
+                    0.1,
+                    1,
+                    10,
+                    100
+                ],
+                "model__class_weight": [
+                    null,
+                    "balanced"
+                ]
+            },
+            {
+                "model__kernel": [
+                    "rbf"
+                ],
+                "model__C": [
+                    0.1,
+                    1,
+                    10,
+                    100
+                ],
+                "model__gamma": [
+                    "scale",
+                    "auto",
+                    0.01,
+                    0.1
+                ],
+                "model__class_weight": [
+                    null,
+                    "balanced"
+                ]
+            },
+            {
+                "model__kernel": [
+                    "poly"
+                ],
+                "model__C": [
+                    0.1,
+                    1,
+                    10
+                ],
+                "model__gamma": [
+                    "scale",
+                    0.01,
+                    0.1
+                ],
+                "model__degree": [
+                    2,
+                    3
+                ],
+                "model__coef0": [
+                    0.0,
+                    1.0
+                ],
+                "model__class_weight": [
+                    null,
+                    "balanced"
+                ]
+            }
+        ],
+        "model_params": {
+            "C": 1.0,
+            "break_ties": false,
+            "cache_size": 200,
+            "class_weight": null,
+            "coef0": 0.0,
+            "decision_function_shape": "ovr",
+            "degree": 3,
+            "gamma": "scale",
+            "kernel": "rbf",
+            "max_iter": -1,
+            "probability": false,
+            "random_state": 42,
+            "shrinking": true,
+            "tol": 0.001,
+            "verbose": false
+        },
+        "python_version": "3.14.10",
+        "sklearn_version": "1.8.0",
+        "numpy_version": "2.5.5",
+        "pandas_version": "3.1.2"
+    }
+}
