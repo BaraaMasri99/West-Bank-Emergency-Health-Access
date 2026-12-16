@@ -1,0 +1,316 @@
+{
+  "review_date": "2026-12-16",
+  "release_commit": "1866e15f8ec70a633b948d25a619a7f036c34bf4",
+  "evaluation_code_commit": "ae4dd3ad8d7cc9d122a9ec57c3b4331e30753f2f",
+  "compatibility_retrain_commit": "8aef8183b84d0aed786efd2e00833cb2318f209d",
+  "source_hashes": {
+    "artifacts/evaluation/final_comparison.json": "93d24ecf8f31f2387e5d0f0a78ea7f9a269b12f4070e6cf2bfd5e802a3aa3006",
+    "artifacts/evaluation/final_test/gaussian_nb.json": "62cd65ccc1838a5c7984fdb946ca186a4712bf23eefefccc65b11cee21d23463",
+    "artifacts/evaluation/final_test.lock.json": "5fd3c884683c0bd5337eeb1a8cdd1e2c65c41a915566a27fce4d52081d33d06c",
+    "artifacts/evaluation/runtime_registry.json": "7c372feb6962a31e8508bec5c7f22882e8824e76697e1502338a2cf46b8e93be",
+    "ml/SCRUM15/outputs/model_training_handoff.json": "fe43fe865ef12a8e9f19152305b17bad8798dde113bef05a252de1c435e71836",
+    "ml/SCRUM15/outputs/gaussian_nb/gaussian_nb.joblib": "f7ebbf4f2837e88913f5b33f16793990ef4d5733420dc390679e5e20bbf8d006",
+    "artifacts/models/gaussian-nb-scrum17-f7ebbf4f2837/pipeline.joblib": "f7ebbf4f2837e88913f5b33f16793990ef4d5733420dc390679e5e20bbf8d006",
+    "artifacts/models/decision-tree-scrum17-502b1288e3c6/pipeline.joblib": "502b1288e3c6d290a9fd47946bf4e056baf8fe992375d9e89e05149489aface0",
+    "artifacts/models/random-forest-scrum17-0e717d9fe6ba/pipeline.joblib": "0e717d9fe6ba37fd7d2cdc2443a1ff67c98914f348c8a8c1dc09caf8c2368b1f",
+    "artifacts/models/xgboost-scrum17-ad7be88e3ce2/pipeline.joblib": "ad7be88e3ce246eb2dd2c0c64da99a6df1c70e307625e6a2855157ffa076d0b2",
+    "artifacts/models/svm-scrum17-5a67d4878bf4/pipeline.joblib": "5a67d4878bf40242627676a028a3c20e47963a343ed638a1e295cffba1750f48"
+  },
+  "selected_model": "svm",
+  "ranking_rule": "test F1, then ROC AUC, then average precision, then model ID",
+  "models": [
+    {
+      "rank": 1,
+      "model_id": "svm",
+      "score_method": "decision_function",
+      "threshold": 0.0,
+      "training_cv": {
+        "f1_mean": 0.7706734501867393,
+        "f1_std": 0.027435545104160373,
+        "accuracy_mean": 0.7941274137202963,
+        "accuracy_std": 0.021945414187435733
+      },
+      "final_test": {
+        "accuracy": 0.7967313585291114,
+        "precision": 0.8325358851674641,
+        "recall": 0.7295597484276729,
+        "specificity": 0.8605577689243028,
+        "f1": 0.7776536312849162,
+        "balanced_accuracy": 0.7950587586759879,
+        "roc_auc": 0.8733451936488845,
+        "average_precision": 0.8931740254134967
+      },
+      "cv_minus_test_f1": -0.006980181098176885,
+      "cv_minus_test_accuracy": -0.002603944808815095,
+      "gap_within_one_cv_sd": true,
+      "best_params": {
+        "model__C": 1,
+        "model__class_weight": "balanced",
+        "model__kernel": "linear"
+      }
+    },
+    {
+      "rank": 2,
+      "model_id": "xgboost",
+      "score_method": "predict_proba",
+      "threshold": 0.5,
+      "training_cv": {
+        "f1_mean": 0.7731066695855624,
+        "f1_std": 0.029817187034032952,
+        "accuracy_mean": 0.7954355253560597,
+        "accuracy_std": 0.025812179739631295
+      },
+      "final_test": {
+        "accuracy": 0.7946884576098059,
+        "precision": 0.8382352941176471,
+        "recall": 0.7169811320754716,
+        "specificity": 0.8685258964143426,
+        "f1": 0.7728813559322033,
+        "balanced_accuracy": 0.7927535142449071,
+        "roc_auc": 0.8727062400294002,
+        "average_precision": 0.8893866825033611
+      },
+      "cv_minus_test_f1": 0.0002253136533590938,
+      "cv_minus_test_accuracy": 0.0007470677462537711,
+      "gap_within_one_cv_sd": true,
+      "best_params": {
+        "model__colsample_bytree": 1.0,
+        "model__learning_rate": 0.05,
+        "model__max_depth": 2,
+        "model__min_child_weight": 5,
+        "model__n_estimators": 300,
+        "model__scale_pos_weight": 1.0,
+        "model__subsample": 0.8
+      }
+    },
+    {
+      "rank": 3,
+      "model_id": "random_forest",
+      "score_method": "predict_proba",
+      "threshold": 0.5,
+      "training_cv": {
+        "f1_mean": 0.7729499705716305,
+        "f1_std": 0.030713386429578445,
+        "accuracy_mean": 0.7923643901877231,
+        "accuracy_std": 0.025766326498010327
+      },
+      "final_test": {
+        "accuracy": 0.7906026557711952,
+        "precision": 0.8222748815165877,
+        "recall": 0.7274633123689728,
+        "specificity": 0.850597609561753,
+        "f1": 0.7719688542825361,
+        "balanced_accuracy": 0.7890304609653629,
+        "roc_auc": 0.8666132117233373,
+        "average_precision": 0.8800426607524725
+      },
+      "cv_minus_test_f1": 0.0009811162890943637,
+      "cv_minus_test_accuracy": 0.001761734416527938,
+      "gap_within_one_cv_sd": true,
+      "best_params": {
+        "model__max_depth": 10,
+        "model__max_features": "sqrt",
+        "model__min_samples_leaf": 1,
+        "model__min_samples_split": 5,
+        "model__n_estimators": 50
+      }
+    },
+    {
+      "rank": 4,
+      "model_id": "gaussian_nb",
+      "score_method": "predict_proba",
+      "threshold": 0.5,
+      "training_cv": {
+        "f1_mean": 0.7525755711288455,
+        "f1_std": 0.021318335849303045,
+        "accuracy_mean": 0.7805443587085876,
+        "accuracy_std": 0.017488822860948425
+      },
+      "final_test": {
+        "accuracy": 0.7936670071501533,
+        "precision": 0.8481012658227848,
+        "recall": 0.7023060796645703,
+        "specificity": 0.8804780876494024,
+        "f1": 0.768348623853211,
+        "balanced_accuracy": 0.7913920836569863,
+        "roc_auc": 0.8503553918497916,
+        "average_precision": 0.8754412813639538
+      },
+      "cv_minus_test_f1": -0.015773052724365466,
+      "cv_minus_test_accuracy": -0.013122648441565632,
+      "gap_within_one_cv_sd": true,
+      "best_params": {
+        "model__var_smoothing": 1e-12
+      }
+    },
+    {
+      "rank": 5,
+      "model_id": "decision_tree",
+      "score_method": "predict_proba",
+      "threshold": 0.5,
+      "training_cv": {
+        "f1_mean": 0.760343374079518,
+        "f1_std": 0.019912207317374024,
+        "accuracy_mean": 0.7787890130139352,
+        "accuracy_std": 0.01794235414383774
+      },
+      "final_test": {
+        "accuracy": 0.7844739530132788,
+        "precision": 0.8292079207920792,
+        "recall": 0.7023060796645703,
+        "specificity": 0.8625498007968128,
+        "f1": 0.7604994324631101,
+        "balanced_accuracy": 0.7824279402306915,
+        "roc_auc": 0.8428257619417509,
+        "average_precision": 0.8355622253526546
+      },
+      "cv_minus_test_f1": -0.000156058383592117,
+      "cv_minus_test_accuracy": -0.005684939999343608,
+      "gap_within_one_cv_sd": true,
+      "best_params": {
+        "model__criterion": "entropy",
+        "model__max_depth": 3,
+        "model__min_samples_leaf": 1,
+        "model__min_samples_split": 2
+      }
+    }
+  ],
+  "gaussian_nb_confusion_matrix": {
+    "labels": [
+      0,
+      1
+    ],
+    "true_negative": 442,
+    "false_positive": 60,
+    "false_negative": 142,
+    "true_positive": 335
+  },
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 42,
+    "comparisons": {
+      "gaussian_nb": {
+        "f1_difference": 0.009305007431705148,
+        "ci95_low": -0.004719757049689108,
+        "ci95_high": 0.024341956952844104,
+        "share_of_resamples_best_ahead": 0.9015
+      },
+      "decision_tree": {
+        "f1_difference": 0.01715419882180602,
+        "ci95_low": 0.0017770770476507325,
+        "ci95_high": 0.034603110767600316,
+        "share_of_resamples_best_ahead": 0.985
+      },
+      "random_forest": {
+        "f1_difference": 0.005684777002380015,
+        "ci95_low": -0.008970912840836804,
+        "ci95_high": 0.020870134707603846,
+        "share_of_resamples_best_ahead": 0.788
+      },
+      "xgboost": {
+        "f1_difference": 0.00477227535271274,
+        "ci95_low": -0.01102126960581506,
+        "ci95_high": 0.021042179361741242,
+        "share_of_resamples_best_ahead": 0.732
+      }
+    }
+  },
+  "locked_run": {
+    "task": "SCRUM-17",
+    "status": "completed",
+    "started_at": "2026-12-15T13:31:21.665440+00:00",
+    "handoff_sha256": "fe43fe865ef12a8e9f19152305b17bad8798dde113bef05a252de1c435e71836",
+    "pipelines_sha256": {
+      "gaussian_nb": "f7ebbf4f2837e88913f5b33f16793990ef4d5733420dc390679e5e20bbf8d006",
+      "decision_tree": "502b1288e3c6d290a9fd47946bf4e056baf8fe992375d9e89e05149489aface0",
+      "random_forest": "0e717d9fe6ba37fd7d2cdc2443a1ff67c98914f348c8a8c1dc09caf8c2368b1f",
+      "xgboost": "ad7be88e3ce246eb2dd2c0c64da99a6df1c70e307625e6a2855157ffa076d0b2",
+      "svm": "5a67d4878bf40242627676a028a3c20e47963a343ed638a1e295cffba1750f48"
+    },
+    "environment": {
+      "python": "3.14.3",
+      "scikit_learn": "1.8.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2"
+    },
+    "completed_at": "2026-12-15T13:31:22.766964+00:00"
+  },
+  "runtime_registry": {
+    "schema_version": "1.0",
+    "selected_model_id": "svm-scrum17-5a67d4878bf4",
+    "comparison_sha256": "93d24ecf8f31f2387e5d0f0a78ea7f9a269b12f4070e6cf2bfd5e802a3aa3006",
+    "models": [
+      {
+        "model_id": "gaussian-nb-scrum17-f7ebbf4f2837",
+        "family": "gaussian_nb",
+        "selected": false,
+        "artifact_sha256": "f7ebbf4f2837e88913f5b33f16793990ef4d5733420dc390679e5e20bbf8d006",
+        "report": "artifacts/evaluation/final_test/gaussian_nb.json",
+        "score_method": "predict_proba",
+        "threshold": 0.5,
+        "load_test_status": "passed",
+        "parity_examples": 4,
+        "score_absolute_tolerance": 1e-12
+      },
+      {
+        "model_id": "decision-tree-scrum17-502b1288e3c6",
+        "family": "decision_tree",
+        "selected": false,
+        "artifact_sha256": "502b1288e3c6d290a9fd47946bf4e056baf8fe992375d9e89e05149489aface0",
+        "report": "artifacts/evaluation/final_test/decision_tree.json",
+        "score_method": "predict_proba",
+        "threshold": 0.5,
+        "load_test_status": "passed",
+        "parity_examples": 4,
+        "score_absolute_tolerance": 1e-12
+      },
+      {
+        "model_id": "random-forest-scrum17-0e717d9fe6ba",
+        "family": "random_forest",
+        "selected": false,
+        "artifact_sha256": "0e717d9fe6ba37fd7d2cdc2443a1ff67c98914f348c8a8c1dc09caf8c2368b1f",
+        "report": "artifacts/evaluation/final_test/random_forest.json",
+        "score_method": "predict_proba",
+        "threshold": 0.5,
+        "load_test_status": "passed",
+        "parity_examples": 4,
+        "score_absolute_tolerance": 1e-12
+      },
+      {
+        "model_id": "xgboost-scrum17-ad7be88e3ce2",
+        "family": "xgboost",
+        "selected": false,
+        "artifact_sha256": "ad7be88e3ce246eb2dd2c0c64da99a6df1c70e307625e6a2855157ffa076d0b2",
+        "report": "artifacts/evaluation/final_test/xgboost.json",
+        "score_method": "predict_proba",
+        "threshold": 0.5,
+        "load_test_status": "passed",
+        "parity_examples": 4,
+        "score_absolute_tolerance": 1e-12
+      },
+      {
+        "model_id": "svm-scrum17-5a67d4878bf4",
+        "family": "svm",
+        "selected": true,
+        "artifact_sha256": "5a67d4878bf40242627676a028a3c20e47963a343ed638a1e295cffba1750f48",
+        "report": "artifacts/evaluation/final_test/svm.json",
+        "score_method": "decision_function",
+        "threshold": 0.0,
+        "load_test_status": "passed",
+        "parity_examples": 4,
+        "score_absolute_tolerance": 1e-12
+      }
+    ]
+  },
+  "evaluation_rerun": false,
+  "note": "Read-only extract from the pinned team release; not a new evaluation. Original SCRUM-12 artifact and retrained release artifact are different bytes.",
+  "original_vs_release_training_parity": {
+    "comparison_scope": "2283 approved training rows only; no holdout scores",
+    "class_count_equal": true,
+    "class_predictions_equal": true,
+    "max_probability_difference": 0.0,
+    "max_theta_difference": 0.0,
+    "max_variance_difference": 0.0,
+    "folds_hash": "c756a7ab2ad039bb07812b26e984b737222dcc398cd9c72d66c1361e8cd95a4e"
+  }
+}
