@@ -332,6 +332,8 @@ class ProviderAndPrivacyTests(AdapterCase):
                           say("A modelled 455 of 850 communities are within 10 minutes [1]."))
         self.assertEqual(result["answer_source"], "local")
         self.assertNotIn("[1]", self.provider.requests[1]["messages"][0]["content"])
+
+    def test_document_citations_quote_passages_without_a_wording_request(self):
         result = self.ask("Evidence about the health survey",
                           call("retrieve_official_documents", query="PCBS access health services survey"))
         self.assertEqual(result["answer_source"], "local")
