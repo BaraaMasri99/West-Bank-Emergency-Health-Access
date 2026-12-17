@@ -1,0 +1,39 @@
+2026-12-17 07:35:33.145 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+{"timestamp": "2026-12-17T05:35:35.995958+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "risk_predicted", "trace_id": "2", "result_count": 1}
+{"timestamp": "2026-12-17T05:35:35.999400+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "pcbs_ahss_2003_metadata"}
+{"timestamp": "2026-12-17T05:35:36.000951+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "community_population_2017"}
+Ask GIS turn
+{"timestamp": "2026-12-17T05:35:36.157113+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "risk_explained", "trace_id": "2", "result_count": 15}
+{"timestamp": "2026-12-17T05:35:36.159981+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "pcbs_ahss_2003_metadata"}
+{"timestamp": "2026-12-17T05:35:36.161193+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "community_population_2017"}
+Ask GIS turn
+{"timestamp": "2026-12-17T05:35:36.238347+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "dated_access_obstacles"}
+{"timestamp": "2026-12-17T05:35:36.239576+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "road_network_osm_derived"}
+Ask GIS turn
+{"timestamp": "2026-12-17T05:35:38.210711+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "candidates_ranked", "trace_id": "2", "result_count": 10}
+{"timestamp": "2026-12-17T05:35:38.220522+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "planning_and_areas_abc"}
+{"timestamp": "2026-12-17T05:35:38.221735+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "community_population_2017"}
+{"timestamp": "2026-12-17T05:35:38.222592+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "6", "dataset_id": "road_network_osm_derived"}
+{"timestamp": "2026-12-17T05:35:38.223147+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "7", "dataset_id": "synthetic_candidate_zones"}
+Ask GIS turn
+2026-12-17 07:35:38.292 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+Ask GIS turn
+{"timestamp": "2026-12-17T05:35:38.666426+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "documents_retrieved", "trace_id": "2", "result_count": 0}
+Ask GIS turn
+Ask GIS turn
+2026-12-17 07:35:39.018 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+Ask GIS turn
+{"timestamp": "2026-12-17T05:35:40.218880+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "community_population_2017"}
+{"timestamp": "2026-12-17T05:35:40.220604+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "community_boundaries_2017"}
+Ask GIS turn
+{"timestamp": "2026-12-17T05:35:40.302231+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "community_population_2017"}
+{"timestamp": "2026-12-17T05:35:40.303819+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "community_boundaries_2017"}
+Ask GIS turn
+2026-12-17 07:35:40.503 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+{"timestamp": "2026-12-17T05:35:40.884778+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "2", "dataset_id": "road_network_osm_derived"}
+Ask GIS turn
+2026-12-17 07:35:40.927 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+----------------------------------------------------------------------
+Ran 4 tests in 7.912s
+
+OK

@@ -1,0 +1,373 @@
+2026-12-17 07:15:50.354 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:53.032707+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "2", "error_code": "SNAP_TOO_FAR"}
+Tool 'nearest_facility' failed: 'Error executing tool nearest_facility: {"schema_version": "1.0", "error": {"code": "SNAP_TOO_FAR", "message": "Closest network node is 5354033 m away. The snap limit is 500 m.", "trace_id": "2", "retryable": false}}'
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:53.194145+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "community_population_2017"}
+{"timestamp": "2026-12-17T05:15:53.195827+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "community_boundaries_2017"}
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:53.218380+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "community_population_2017"}
+{"timestamp": "2026-12-17T05:15:53.219777+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "community_boundaries_2017"}
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:53.247278+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "community_population_2017"}
+{"timestamp": "2026-12-17T05:15:53.248690+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "community_boundaries_2017"}
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:53.270283+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "community_population_2017"}
+{"timestamp": "2026-12-17T05:15:53.271868+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "community_boundaries_2017"}
+Ask GIS turn
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:53.377827+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "community_population_2017"}
+{"timestamp": "2026-12-17T05:15:53.379033+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "community_boundaries_2017"}
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:53.396254+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "documents_retrieved", "trace_id": "2", "result_count": 5}
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:53.403623+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "documents_retrieved", "trace_id": "2", "result_count": 5}
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:53.426243+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "community_population_2017"}
+{"timestamp": "2026-12-17T05:15:53.427579+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "community_boundaries_2017"}
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:53.587618+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "risk_explained", "trace_id": "2", "result_count": 15}
+{"timestamp": "2026-12-17T05:15:53.591068+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "pcbs_ahss_2003_metadata"}
+{"timestamp": "2026-12-17T05:15:53.592321+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "community_population_2017"}
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:53.611467+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "community_population_2017"}
+{"timestamp": "2026-12-17T05:15:53.612874+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "community_boundaries_2017"}
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:53.634984+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "community_population_2017"}
+{"timestamp": "2026-12-17T05:15:53.636193+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "community_boundaries_2017"}
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:53.671615+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "dated_access_obstacles"}
+{"timestamp": "2026-12-17T05:15:53.673490+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "road_network_osm_derived"}
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:53.700581+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "community_population_2017"}
+{"timestamp": "2026-12-17T05:15:53.702424+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "community_boundaries_2017"}
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:53.728354+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "community_population_2017"}
+{"timestamp": "2026-12-17T05:15:53.730785+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "community_boundaries_2017"}
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:53.898932+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "risk_explained", "trace_id": "2", "result_count": 15}
+{"timestamp": "2026-12-17T05:15:53.902301+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "pcbs_ahss_2003_metadata"}
+{"timestamp": "2026-12-17T05:15:53.904320+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "community_population_2017"}
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:54.014376+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "risk_explained", "trace_id": "2", "result_count": 15}
+{"timestamp": "2026-12-17T05:15:54.016888+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "pcbs_ahss_2003_metadata"}
+{"timestamp": "2026-12-17T05:15:54.018051+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "community_population_2017"}
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:54.048192+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "dated_access_obstacles"}
+{"timestamp": "2026-12-17T05:15:54.050146+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "road_network_osm_derived"}
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:54.082226+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "dated_access_obstacles"}
+{"timestamp": "2026-12-17T05:15:54.084204+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "road_network_osm_derived"}
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:54.115683+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "community_population_2017"}
+{"timestamp": "2026-12-17T05:15:54.116939+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "community_boundaries_2017"}
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:54.142122+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "community_population_2017"}
+{"timestamp": "2026-12-17T05:15:54.143464+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "community_boundaries_2017"}
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:54.168111+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "community_population_2017"}
+{"timestamp": "2026-12-17T05:15:54.169514+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "community_boundaries_2017"}
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:54.176432+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "2", "dataset_id": "dated_access_obstacles"}
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:54.183652+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "documents_retrieved", "trace_id": "2", "result_count": 5}
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:54.212833+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "community_population_2017"}
+{"timestamp": "2026-12-17T05:15:54.214126+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "community_boundaries_2017"}
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:54.241600+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "community_population_2017"}
+{"timestamp": "2026-12-17T05:15:54.243236+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "community_boundaries_2017"}
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:54.355609+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "documents_retrieved", "trace_id": "2", "result_count": 0}
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:56.250899+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "candidates_ranked", "trace_id": "2", "result_count": 10}
+{"timestamp": "2026-12-17T05:15:56.259251+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "planning_and_areas_abc"}
+{"timestamp": "2026-12-17T05:15:56.260622+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "community_population_2017"}
+{"timestamp": "2026-12-17T05:15:56.261252+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "6", "dataset_id": "road_network_osm_derived"}
+{"timestamp": "2026-12-17T05:15:56.261921+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "7", "dataset_id": "synthetic_candidate_zones"}
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:56.573856+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "candidates_ranked", "trace_id": "2", "result_count": 10}
+{"timestamp": "2026-12-17T05:15:56.578891+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "planning_and_areas_abc"}
+{"timestamp": "2026-12-17T05:15:56.580119+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "community_population_2017"}
+{"timestamp": "2026-12-17T05:15:56.580761+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "6", "dataset_id": "road_network_osm_derived"}
+{"timestamp": "2026-12-17T05:15:56.581412+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "7", "dataset_id": "synthetic_candidate_zones"}
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:56.629015+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "2", "error_code": "INVALID_CLOSURE"}
+Tool 'get_road_closure_comparison' failed: 'Error executing tool get_road_closure_comparison: {"schema_version": "1.0", "error": {"code": "INVALID_CLOSURE", "message": "Only the reviewed hypothetical closure VCL_0018 is available.", "trace_id": "2", "retryable": false}}'
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:56.634848+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "2", "error_code": "SOURCE_NOT_FOUND"}
+Tool 'get_gis_source' failed: 'Error executing tool get_gis_source: {"schema_version": "1.0", "error": {"code": "SOURCE_NOT_FOUND", "message": "No GIS source is registered as \'missing_dataset\'.", "trace_id": "2", "retryable": false}}'
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:56.643599+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "2", "error_code": "MODEL_UNAVAILABLE"}
+Tool 'predict_health_access_risk' failed: 'Error executing tool predict_health_access_risk: {"schema_version": "1.0", "error": {"code": "MODEL_UNAVAILABLE", "message": "No runnable model is registered as missing_model.", "trace_id": "2", "retryable": false}}'
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+Ask GIS turn
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 402 Payment Required"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 503 Service Unavailable"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 408 Request Timeout"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 400 Bad Request"
+HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-17 07:15:57.558 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+{"timestamp": "2026-12-17T05:15:59.577529+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "risk_predicted", "trace_id": "2", "result_count": 1}
+{"timestamp": "2026-12-17T05:15:59.580006+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "pcbs_ahss_2003_metadata"}
+{"timestamp": "2026-12-17T05:15:59.581419+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "community_population_2017"}
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:59.764486+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "risk_explained", "trace_id": "2", "result_count": 15}
+{"timestamp": "2026-12-17T05:15:59.767147+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "pcbs_ahss_2003_metadata"}
+{"timestamp": "2026-12-17T05:15:59.768658+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "community_population_2017"}
+Ask GIS turn
+{"timestamp": "2026-12-17T05:15:59.858815+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "dated_access_obstacles"}
+{"timestamp": "2026-12-17T05:15:59.860786+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "road_network_osm_derived"}
+Ask GIS turn
+{"timestamp": "2026-12-17T05:16:00.286006+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "candidates_ranked", "trace_id": "2", "result_count": 10}
+{"timestamp": "2026-12-17T05:16:00.291407+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "planning_and_areas_abc"}
+{"timestamp": "2026-12-17T05:16:00.293339+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "community_population_2017"}
+{"timestamp": "2026-12-17T05:16:00.294327+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "6", "dataset_id": "road_network_osm_derived"}
+{"timestamp": "2026-12-17T05:16:00.295215+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "7", "dataset_id": "synthetic_candidate_zones"}
+Ask GIS turn
+2026-12-17 07:16:00.405 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+Ask GIS turn
+{"timestamp": "2026-12-17T05:16:00.872305+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "documents_retrieved", "trace_id": "2", "result_count": 0}
+Ask GIS turn
+Ask GIS turn
+2026-12-17 07:16:01.348 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+Ask GIS turn
+{"timestamp": "2026-12-17T05:16:01.849280+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "community_population_2017"}
+{"timestamp": "2026-12-17T05:16:01.850721+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "community_boundaries_2017"}
+Ask GIS turn
+{"timestamp": "2026-12-17T05:16:01.936294+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "4", "dataset_id": "community_population_2017"}
+{"timestamp": "2026-12-17T05:16:01.937688+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "community_boundaries_2017"}
+Ask GIS turn
+2026-12-17 07:16:02.140 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+{"timestamp": "2026-12-17T05:16:02.564707+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "2", "dataset_id": "road_network_osm_derived"}
+Ask GIS turn
+2026-12-17 07:16:02.608 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-17 07:16:03.377 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-17 07:16:04.177 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+{"timestamp": "2026-12-17T05:16:05.789455+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "risk_predicted", "trace_id": "5", "result_count": 1}
+{"timestamp": "2026-12-17T05:16:06.206225+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "candidates_ranked", "trace_id": "8", "result_count": 2}
+{"timestamp": "2026-12-17T05:16:06.231200+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "documents_retrieved", "trace_id": "9", "result_count": 5}
+{"timestamp": "2026-12-17T05:16:06.254262+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "documents_retrieved", "trace_id": "10", "result_count": 0}
+{"timestamp": "2026-12-17T05:16:06.272158+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "11", "error_code": "INVALID_THRESHOLD"}
+Tool 'get_coverage_baseline' failed: 'Error executing tool get_coverage_baseline: {"schema_version": "1.0", "error": {"code": "INVALID_THRESHOLD", "message": "Choose 10, 20 or 30 minutes.", "trace_id": "11", "retryable": false}}'
+{"timestamp": "2026-12-17T05:16:06.289840+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "12", "error_code": "INVALID_CLOSURE"}
+Tool 'get_road_closure_comparison' failed: 'Error executing tool get_road_closure_comparison: {"schema_version": "1.0", "error": {"code": "INVALID_CLOSURE", "message": "Only the reviewed hypothetical closure VCL_0018 is available.", "trace_id": "12", "retryable": false}}'
+{"timestamp": "2026-12-17T05:16:06.308539+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "13", "error_code": "INVALID_FEATURES"}
+Tool 'predict_health_access_risk' failed: 'Error executing tool predict_health_access_risk: {"schema_version": "1.0", "error": {"code": "INVALID_FEATURES", "message": "features: \'locality_type\' is a required property", "trace_id": "13", "retryable": false}}'
+{"timestamp": "2026-12-17T05:16:06.332200+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "14", "error_code": "INVALID_COORDINATE"}
+Tool 'nearest_facility' failed: 'Error executing tool nearest_facility: {"schema_version": "1.0", "error": {"code": "INVALID_COORDINATE", "message": "Supply valid WGS84 longitude and latitude.", "trace_id": "14", "retryable": false}}'
+2026-12-17 07:16:06.406 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-17 07:16:09.365 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-17 07:16:09.919 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+{"timestamp": "2026-12-17T05:16:10.836847+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "9", "error_code": "INVALID_COORDINATE"}
+Tool 'nearest_facility' failed: 'Error executing tool nearest_facility: {"schema_version": "1.0", "error": {"code": "INVALID_COORDINATE", "message": "Supply valid WGS84 longitude and latitude.", "trace_id": "9", "retryable": false}}'
+Executing <Task finished name='Task-221' coro=<MCPBackendTests.asyncSetUp() done, defined at C:\Users\user\.codex\worktrees\scrum27-final\West-Bank-Emergency-Health-Access\tests\integration\test_g3_backend.py:74> result=None created at C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\Lib\asyncio\runners.py:110> took 0.118 seconds
+{"timestamp": "2026-12-17T05:16:14.891551+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "risk_aggregated", "trace_id": "2", "result_count": 1}
+{"timestamp": "2026-12-17T05:16:15.827410+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "candidates_ranked", "trace_id": "4", "result_count": 3}
+{"timestamp": "2026-12-17T05:16:15.897454+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "documents_retrieved", "trace_id": "5", "result_count": 2}
+Executing <Task finished name='Task-226' coro=<MCPBackendTests.asyncSetUp() done, defined at C:\Users\user\.codex\worktrees\scrum27-final\West-Bank-Emergency-Health-Access\tests\integration\test_g3_backend.py:74> result=None created at C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\Lib\asyncio\runners.py:110> took 0.121 seconds
+Executing <Task finished name='Task-230' coro=<MCPBackendTests.asyncSetUp() done, defined at C:\Users\user\.codex\worktrees\scrum27-final\West-Bank-Emergency-Health-Access\tests\integration\test_g3_backend.py:74> result=None created at C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\Lib\asyncio\runners.py:110> took 0.117 seconds
+{"timestamp": "2026-12-17T05:16:16.729990+00:00", "level": "ERROR", "logger": "emergency_health_access.mcp", "event": "candidates_ranked_failed", "trace_id": "2", "exception": "Traceback (most recent call last):\n  File \"C:\\Users\\user\\.codex\\worktrees\\scrum27-final\\West-Bank-Emergency-Health-Access\\src\\emergency_health_access\\runtime\\member_tools.py\", line 35, in run\n    data = operation()\n  File \"C:\\Users\\user\\.codex\\worktrees\\scrum27-final\\West-Bank-Emergency-Health-Access\\src\\emergency_health_access\\runtime\\member_tools.py\", line 94, in <lambda>\n    lambda: candidate_ranking.rank_candidates(\n            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        root, threshold_min=threshold_min, limit=limit, candidates=candidates,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        community_risk=community_risk, weights=weights),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\user\\.codex\\worktrees\\scrum27-final\\West-Bank-Emergency-Health-Access\\src\\emergency_health_access\\gis\\candidate_ranking.py\", line 397, in rank_candidates\n    coverage = load_coverage(str(root))\n  File \"C:\\Users\\user\\.codex\\worktrees\\scrum27-final\\West-Bank-Emergency-Health-Access\\src\\emergency_health_access\\gis\\candidate_ranking.py\", line 111, in load_coverage\n    \"community_name\": row[\"community_name\"],\n                      ~~~^^^^^^^^^^^^^^^^^^\nKeyError: 'community_name'"}
+{"timestamp": "2026-12-17T05:16:16.738297+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "2", "error_code": "SCENARIO_UNAVAILABLE"}
+Tool 'rank_candidate_centers' failed: 'Error executing tool rank_candidate_centers: {"schema_version": "1.0", "error": {"code": "SCENARIO_UNAVAILABLE", "message": "Scenario data or model files are unavailable.", "trace_id": "2", "retryable": false}}'
+Executing <Task finished name='Task-235' coro=<MCPBackendTests.asyncSetUp() done, defined at C:\Users\user\.codex\worktrees\scrum27-final\West-Bank-Emergency-Health-Access\tests\integration\test_g3_backend.py:74> result=None created at C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\Lib\asyncio\runners.py:110> took 0.171 seconds
+{"timestamp": "2026-12-17T05:16:17.418842+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "2", "error_code": "INVALID_LIMIT"}
+Tool 'retrieve_official_documents' failed: 'Error executing tool retrieve_official_documents: {"schema_version": "1.0", "error": {"code": "INVALID_LIMIT", "message": "limit must be between 1 and 10.", "trace_id": "2", "retryable": false}}'
+{"timestamp": "2026-12-17T05:16:17.517319+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "3", "error_code": "INVALID_LIMIT"}
+Tool 'rank_candidate_centers' failed: 'Error executing tool rank_candidate_centers: {"schema_version": "1.0", "error": {"code": "INVALID_LIMIT", "message": "limit must be between 1 and 100.", "trace_id": "3", "retryable": false}}'
+{"timestamp": "2026-12-17T05:16:17.630295+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "4", "error_code": "INVALID_COORDINATE"}
+Tool 'rank_candidate_centers' failed: 'Error executing tool rank_candidate_centers: {"schema_version": "1.0", "error": {"code": "INVALID_COORDINATE", "message": "Candidate coordinates must use EPSG:4326.", "trace_id": "4", "retryable": false}}'
+{"timestamp": "2026-12-17T05:16:17.727966+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "5", "error_code": "INVALID_RISK"}
+Tool 'rank_candidate_centers' failed: 'Error executing tool rank_candidate_centers: {"schema_version": "1.0", "error": {"code": "INVALID_RISK", "message": "community_risk[X] must be a number from 0 to 1.", "trace_id": "5", "retryable": false}}'
+{"timestamp": "2026-12-17T05:16:17.829184+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "6", "error_code": "INVALID_AGGREGATION"}
+Tool 'aggregate_health_access_risk' failed: 'Error executing tool aggregate_health_access_risk: {"schema_version": "1.0", "error": {"code": "INVALID_AGGREGATION", "message": "level must be community or governorate.", "trace_id": "6", "retryable": false}}'
+{"timestamp": "2026-12-17T05:16:17.909709+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "7", "error_code": "INVALID_AGGREGATION"}
+Tool 'aggregate_health_access_risk' failed: 'Error executing tool aggregate_health_access_risk: {"schema_version": "1.0", "error": {"code": "INVALID_AGGREGATION", "message": "min_group_size must be an integer of at least 3.", "trace_id": "7", "retryable": false}}'
+{"timestamp": "2026-12-17T05:16:17.977070+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "8", "error_code": "INVALID_FEATURES"}
+Tool 'explain_risk_prediction' failed: 'Error executing tool explain_risk_prediction: {"schema_version": "1.0", "error": {"code": "INVALID_FEATURES", "message": "features/transport_mode: \'rocket\' is not one of [\'ambulance\', \'other\', \'private_car\', \'public_transport\', \'taxi\', \'walking\']", "trace_id": "8", "retryable": false}}'
+Executing <Task finished name='Task-240' coro=<MCPBackendTests.asyncSetUp() done, defined at C:\Users\user\.codex\worktrees\scrum27-final\West-Bank-Emergency-Health-Access\tests\integration\test_g3_backend.py:74> result=None created at C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\Lib\asyncio\runners.py:110> took 0.131 seconds
+{"timestamp": "2026-12-17T05:16:18.527292+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "2", "error_code": "COVERAGE_UNAVAILABLE"}
+Tool 'rank_candidate_centers' failed: 'Error executing tool rank_candidate_centers: {"schema_version": "1.0", "error": {"code": "COVERAGE_UNAVAILABLE", "message": "SCRUM-11 community coverage output was not found.", "trace_id": "2", "retryable": false}}'
+Executing <Task finished name='Task-245' coro=<MCPBackendTests.asyncSetUp() done, defined at C:\Users\user\.codex\worktrees\scrum27-final\West-Bank-Emergency-Health-Access\tests\integration\test_g3_backend.py:74> result=None created at C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\Lib\asyncio\runners.py:110> took 0.132 seconds
+{"timestamp": "2026-12-17T05:16:19.146312+00:00", "level": "ERROR", "logger": "emergency_health_access.mcp", "event": "candidates_ranked_failed", "trace_id": "2", "exception": "Traceback (most recent call last):\n  File \"C:\\Users\\user\\.codex\\worktrees\\scrum27-final\\West-Bank-Emergency-Health-Access\\src\\emergency_health_access\\runtime\\member_tools.py\", line 35, in run\n    data = operation()\n  File \"C:\\Users\\user\\.codex\\worktrees\\scrum27-final\\West-Bank-Emergency-Health-Access\\src\\emergency_health_access\\runtime\\member_tools.py\", line 94, in <lambda>\n    lambda: candidate_ranking.rank_candidates(\n            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        root, threshold_min=threshold_min, limit=limit, candidates=candidates,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        community_risk=community_risk, weights=weights),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\user\\.codex\\worktrees\\scrum27-final\\West-Bank-Emergency-Health-Access\\src\\emergency_health_access\\gis\\candidate_ranking.py\", line 408, in rank_candidates\n    planning = planning_check(root, candidate[\"longitude\"], candidate[\"latitude\"])\n  File \"C:\\Users\\user\\.codex\\worktrees\\scrum27-final\\West-Bank-Emergency-Health-Access\\src\\emergency_health_access\\gis\\candidate_ranking.py\", line 277, in planning_check\n    indexes = _planning_indexes(str(Path(root) / PLANNING_FILE))\n  File \"C:\\Users\\user\\.codex\\worktrees\\scrum27-final\\West-Bank-Emergency-Health-Access\\src\\emergency_health_access\\gis\\candidate_ranking.py\", line 256, in _planning_indexes\n    features = load_geojson(path)[\"features\"]\n               ~~~~~~~~~~~~^^^^^^\n  File \"C:\\Users\\user\\.codex\\worktrees\\scrum27-final\\West-Bank-Emergency-Health-Access\\src\\emergency_health_access\\gis\\geometry.py\", line 85, in load_geojson\n    return json.loads(Path(path).read_text(encoding=\"utf-8\"))\n                      ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\user\\AppData\\Roaming\\uv\\python\\cpython-3.14-windows-x86_64-none\\Lib\\pathlib\\__init__.py\", line 787, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:\n         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\user\\AppData\\Roaming\\uv\\python\\cpython-3.14-windows-x86_64-none\\Lib\\pathlib\\__init__.py\", line 771, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\user\\\\.codex\\\\worktrees\\\\scrum27-final\\\\West-Bank-Emergency-Health-Access\\\\data\\\\missing_layer.geojson'"}
+{"timestamp": "2026-12-17T05:16:19.161031+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "2", "error_code": "SCENARIO_UNAVAILABLE"}
+Tool 'rank_candidate_centers' failed: 'Error executing tool rank_candidate_centers: {"schema_version": "1.0", "error": {"code": "SCENARIO_UNAVAILABLE", "message": "Scenario data or model files are unavailable.", "trace_id": "2", "retryable": false}}'
+Executing <Task finished name='Task-250' coro=<MCPBackendTests.asyncSetUp() done, defined at C:\Users\user\.codex\worktrees\scrum27-final\West-Bank-Emergency-Health-Access\tests\integration\test_g3_backend.py:74> result=None created at C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\Lib\asyncio\runners.py:110> took 0.121 seconds
+{"timestamp": "2026-12-17T05:16:19.869721+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "risk_predicted", "trace_id": "2", "result_count": 1}
+{"timestamp": "2026-12-17T05:16:20.506227+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "risk_explained", "trace_id": "4", "result_count": 15}
+{"timestamp": "2026-12-17T05:16:21.719479+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "candidates_ranked", "trace_id": "5", "result_count": 5}
+{"timestamp": "2026-12-17T05:16:21.810570+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "documents_retrieved", "trace_id": "6", "result_count": 5}
+Executing <Task finished name='Task-255' coro=<MCPBackendTests.asyncSetUp() done, defined at C:\Users\user\.codex\worktrees\scrum27-final\West-Bank-Emergency-Health-Access\tests\integration\test_g3_backend.py:74> result=None created at C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\Lib\asyncio\runners.py:110> took 0.168 seconds
+{"timestamp": "2026-12-17T05:16:22.752730+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "candidates_ranked", "trace_id": "2", "result_count": 1}
+Executing <Task finished name='Task-260' coro=<MCPBackendTests.asyncSetUp() done, defined at C:\Users\user\.codex\worktrees\scrum27-final\West-Bank-Emergency-Health-Access\tests\integration\test_g3_backend.py:74> result=None created at C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\Lib\asyncio\runners.py:110> took 0.158 seconds
+{"timestamp": "2026-12-17T05:16:23.602374+00:00", "level": "ERROR", "logger": "emergency_health_access.mcp", "event": "candidates_ranked_failed", "trace_id": "2", "exception": "Traceback (most recent call last):\n  File \"C:\\Users\\user\\.codex\\worktrees\\scrum27-final\\West-Bank-Emergency-Health-Access\\src\\emergency_health_access\\runtime\\member_tools.py\", line 35, in run\n    data = operation()\n  File \"C:\\Users\\user\\.codex\\worktrees\\scrum27-final\\West-Bank-Emergency-Health-Access\\src\\emergency_health_access\\runtime\\member_tools.py\", line 94, in <lambda>\n    lambda: candidate_ranking.rank_candidates(\n            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        root, threshold_min=threshold_min, limit=limit, candidates=candidates,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        community_risk=community_risk, weights=weights),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\user\\.codex\\worktrees\\scrum27-final\\West-Bank-Emergency-Health-Access\\src\\emergency_health_access\\gis\\candidate_ranking.py\", line 407, in rank_candidates\n    node, snap_m = _snap(root, candidate[\"longitude\"], candidate[\"latitude\"])\n                   ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\user\\.codex\\worktrees\\scrum27-final\\West-Bank-Emergency-Health-Access\\src\\emergency_health_access\\gis\\candidate_ranking.py\", line 238, in _snap\n    service = routing_service(Path(root))\n  File \"C:\\Users\\user\\AppData\\Roaming\\uv\\python\\cpython-3.14-windows-x86_64-none\\Lib\\unittest\\mock.py\", line 1176, in __call__\n    return self._mock_call(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\user\\AppData\\Roaming\\uv\\python\\cpython-3.14-windows-x86_64-none\\Lib\\unittest\\mock.py\", line 1180, in _mock_call\n    return self._execute_mock_call(*args, **kwargs)\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\user\\AppData\\Roaming\\uv\\python\\cpython-3.14-windows-x86_64-none\\Lib\\unittest\\mock.py\", line 1241, in _execute_mock_call\n    raise effect\nOSError: road graph unreadable"}
+{"timestamp": "2026-12-17T05:16:23.617160+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "2", "error_code": "SCENARIO_UNAVAILABLE"}
+Tool 'rank_candidate_centers' failed: 'Error executing tool rank_candidate_centers: {"schema_version": "1.0", "error": {"code": "SCENARIO_UNAVAILABLE", "message": "Scenario data or model files are unavailable.", "trace_id": "2", "retryable": false}}'
+Executing <Task finished name='Task-265' coro=<MCPBackendTests.asyncSetUp() done, defined at C:\Users\user\.codex\worktrees\scrum27-final\West-Bank-Emergency-Health-Access\tests\integration\test_g3_backend.py:74> result=None created at C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\Lib\asyncio\runners.py:110> took 0.171 seconds
+Tool 'predict_health_access_risk' rejected arguments: ['features']
+C:\Users\user\Desktop\West-Bank-Emergency-Health-Access\.venv-scrum27\Lib\site-packages\sklearn\base.py:463: InconsistentVersionWarning: Trying to unpickle estimator SimpleImputer from version 1.10.0 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+C:\Users\user\Desktop\West-Bank-Emergency-Health-Access\.venv-scrum27\Lib\site-packages\sklearn\base.py:463: InconsistentVersionWarning: Trying to unpickle estimator OneHotEncoder from version 1.10.0 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+C:\Users\user\Desktop\West-Bank-Emergency-Health-Access\.venv-scrum27\Lib\site-packages\sklearn\base.py:463: InconsistentVersionWarning: Trying to unpickle estimator Pipeline from version 1.10.0 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+C:\Users\user\Desktop\West-Bank-Emergency-Health-Access\.venv-scrum27\Lib\site-packages\sklearn\base.py:463: InconsistentVersionWarning: Trying to unpickle estimator OrdinalEncoder from version 1.10.0 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+C:\Users\user\Desktop\West-Bank-Emergency-Health-Access\.venv-scrum27\Lib\site-packages\sklearn\base.py:463: InconsistentVersionWarning: Trying to unpickle estimator RobustScaler from version 1.10.0 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+C:\Users\user\Desktop\West-Bank-Emergency-Health-Access\.venv-scrum27\Lib\site-packages\sklearn\base.py:463: InconsistentVersionWarning: Trying to unpickle estimator ColumnTransformer from version 1.10.0 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+C:\Users\user\Desktop\West-Bank-Emergency-Health-Access\.venv-scrum27\Lib\site-packages\sklearn\base.py:463: InconsistentVersionWarning: Trying to unpickle estimator GaussianNB from version 1.10.0 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+Executing <Task finished name='Task-270' coro=<EnvelopeAndLogContractTests.asyncSetUp() done, defined at C:\Users\user\.codex\worktrees\scrum27-final\West-Bank-Emergency-Health-Access\tests\runtime\test_mcp_contracts.py:40> result=None created at C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\Lib\asyncio\runners.py:110> took 0.114 seconds
+Executing <Task finished name='Task-275' coro=<EnvelopeAndLogContractTests.asyncSetUp() done, defined at C:\Users\user\.codex\worktrees\scrum27-final\West-Bank-Emergency-Health-Access\tests\runtime\test_mcp_contracts.py:40> result=None created at C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\Lib\asyncio\runners.py:110> took 0.147 seconds
+{"timestamp": "2026-12-17T05:17:02.382567+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "2", "error_code": "INVALID_STATUS"}
+Tool 'list_gis_sources' failed: 'Error executing tool list_gis_sources: {"schema_version": "1.0", "error": {"code": "INVALID_STATUS", "message": "status must be one of: real, metadata, synthetic.", "trace_id": "2", "retryable": false}}'
+{"timestamp": "2026-12-17T05:17:02.465849+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "3", "error_code": "SOURCE_NOT_FOUND"}
+Tool 'get_gis_source' failed: 'Error executing tool get_gis_source: {"schema_version": "1.0", "error": {"code": "SOURCE_NOT_FOUND", "message": "No GIS source is registered as \'missing_dataset\'.", "trace_id": "3", "retryable": false}}'
+{"timestamp": "2026-12-17T05:17:02.549654+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "4", "error_code": "INVALID_QUERY"}
+Tool 'search_gis_sources' failed: 'Error executing tool search_gis_sources: {"schema_version": "1.0", "error": {"code": "INVALID_QUERY", "message": "query must not be empty.", "trace_id": "4", "retryable": false}}'
+{"timestamp": "2026-12-17T05:17:02.620795+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "5", "error_code": "INVALID_LIMIT"}
+Tool 'search_gis_sources' failed: 'Error executing tool search_gis_sources: {"schema_version": "1.0", "error": {"code": "INVALID_LIMIT", "message": "limit must be between 1 and 20.", "trace_id": "5", "retryable": false}}'
+Executing <Task finished name='Task-280' coro=<EnvelopeAndLogContractTests.asyncSetUp() done, defined at C:\Users\user\.codex\worktrees\scrum27-final\West-Bank-Emergency-Health-Access\tests\runtime\test_mcp_contracts.py:40> result=None created at C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\Lib\asyncio\runners.py:110> took 0.201 seconds
+{"timestamp": "2026-12-17T05:17:03.388428+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "2", "dataset_id": "road_network_osm_derived"}
+{"timestamp": "2026-12-17T05:17:03.494779+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "4", "error_code": "SOURCE_NOT_FOUND"}
+Tool 'get_gis_source' failed: 'Error executing tool get_gis_source: {"schema_version": "1.0", "error": {"code": "SOURCE_NOT_FOUND", "message": "No GIS source is registered as \'missing_dataset\'.", "trace_id": "4", "retryable": false}}'
+Executing <Task finished name='Task-285' coro=<EnvelopeAndLogContractTests.asyncSetUp() done, defined at C:\Users\user\.codex\worktrees\scrum27-final\West-Bank-Emergency-Health-Access\tests\runtime\test_mcp_contracts.py:40> result=None created at C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\Lib\asyncio\runners.py:110> took 0.158 seconds
+{"timestamp": "2026-12-17T05:17:04.208462+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_list", "trace_id": "2", "result_count": 11}
+{"timestamp": "2026-12-17T05:17:04.307041+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_list", "trace_id": "4", "result_count": 2}
+{"timestamp": "2026-12-17T05:17:04.404314+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "5", "dataset_id": "planning_and_areas_abc"}
+{"timestamp": "2026-12-17T05:17:04.487276+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_search", "trace_id": "6", "result_count": 3}
+Executing <Task pending name='Task-291' coro=<MCPServerTests.test_search_rejects_out_of_range_limit() running at C:\Users\user\.codex\worktrees\scrum27-final\West-Bank-Emergency-Health-Access\tests\runtime\test_mcp_server.py:72> wait_for=<Future pending cb=[Task.task_wakeup()] created at C:\Users\user\Desktop\West-Bank-Emergency-Health-Access\.venv-scrum27\Lib\site-packages\anyio\_backends\_asyncio.py:1031> cb=[_run_until_complete_cb() at C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\Lib\asyncio\base_events.py:181] created at C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\Lib\asyncio\runners.py:110> took 0.191 seconds
+{"timestamp": "2026-12-17T05:17:06.251496+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "2", "error_code": "INVALID_LIMIT"}
+Tool 'search_gis_sources' failed: 'Error executing tool search_gis_sources: {"schema_version": "1.0", "error": {"code": "INVALID_LIMIT", "message": "limit must be between 1 and 20.", "trace_id": "2", "retryable": false}}'
+Executing <Task pending name='Task-296' coro=<MCPServerTests.test_search_returns_pcbs_metadata_and_excludes_synthetic() running at C:\Users\user\.codex\worktrees\scrum27-final\West-Bank-Emergency-Health-Access\tests\runtime\test_mcp_server.py:42> wait_for=<Future pending cb=[Task.task_wakeup()] created at C:\Users\user\Desktop\West-Bank-Emergency-Health-Access\.venv-scrum27\Lib\site-packages\anyio\_backends\_asyncio.py:1031> cb=[_run_until_complete_cb() at C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\Lib\asyncio\base_events.py:181] created at C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\Lib\asyncio\runners.py:110> took 0.175 seconds
+{"timestamp": "2026-12-17T05:17:06.972715+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_search", "trace_id": "2", "result_count": 5}
+Executing <Task pending name='Task-301' coro=<MCPServerTests.test_source_lookup_returns_crs_and_units() running at C:\Users\user\.codex\worktrees\scrum27-final\West-Bank-Emergency-Health-Access\tests\runtime\test_mcp_server.py:24> wait_for=<Future pending cb=[Task.task_wakeup()] created at C:\Users\user\Desktop\West-Bank-Emergency-Health-Access\.venv-scrum27\Lib\site-packages\anyio\_backends\_asyncio.py:1031> cb=[_run_until_complete_cb() at C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\Lib\asyncio\base_events.py:181] created at C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\Lib\asyncio\runners.py:110> took 0.176 seconds
+{"timestamp": "2026-12-17T05:17:07.761795+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "source_get", "trace_id": "2", "dataset_id": "road_network_osm_derived"}
+Executing <Task pending name='Task-306' coro=<MCPServerTests.test_unknown_source_is_an_explicit_error_with_trace_id() running at C:\Users\user\.codex\worktrees\scrum27-final\West-Bank-Emergency-Health-Access\tests\runtime\test_mcp_server.py:57> wait_for=<Future pending cb=[Task.task_wakeup()] created at C:\Users\user\Desktop\West-Bank-Emergency-Health-Access\.venv-scrum27\Lib\site-packages\anyio\_backends\_asyncio.py:1031> cb=[_run_until_complete_cb() at C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\Lib\asyncio\base_events.py:181] created at C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\Lib\asyncio\runners.py:110> took 0.167 seconds
+{"timestamp": "2026-12-17T05:17:08.489304+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "2", "error_code": "SOURCE_NOT_FOUND"}
+Tool 'get_gis_source' failed: 'Error executing tool get_gis_source: {"schema_version": "1.0", "error": {"code": "SOURCE_NOT_FOUND", "message": "No GIS source is registered as \'missing_dataset\'.", "trace_id": "2", "retryable": false}}'
+Executing <Task finished name='Task-310' coro=<MemberToolTests.asyncSetUp() done, defined at C:\Users\user\.codex\worktrees\scrum27-final\West-Bank-Emergency-Health-Access\tests\runtime\test_member_tools.py:18> result=None created at C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\Lib\asyncio\runners.py:110> took 0.162 seconds
+Executing <Task finished name='Task-315' coro=<MemberToolTests.asyncSetUp() done, defined at C:\Users\user\.codex\worktrees\scrum27-final\West-Bank-Emergency-Health-Access\tests\runtime\test_member_tools.py:18> result=None created at C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\Lib\asyncio\runners.py:110> took 0.160 seconds
+{"timestamp": "2026-12-17T05:17:09.921701+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "2", "error_code": "INVALID_FEATURES"}
+Tool 'predict_health_access_risk' failed: 'Error executing tool predict_health_access_risk: {"schema_version": "1.0", "error": {"code": "INVALID_FEATURES", "message": "elderly_members exceeds household_size.", "trace_id": "2", "retryable": false}}'
+{"timestamp": "2026-12-17T05:17:10.001295+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "3", "error_code": "MODEL_UNAVAILABLE"}
+Tool 'predict_health_access_risk' failed: 'Error executing tool predict_health_access_risk: {"schema_version": "1.0", "error": {"code": "MODEL_UNAVAILABLE", "message": "No runnable model is registered as nope.", "trace_id": "3", "retryable": false}}'
+{"timestamp": "2026-12-17T05:17:10.068779+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "4", "error_code": "COMMUNITY_NOT_FOUND"}
+Tool 'predict_health_access_risk' failed: 'Error executing tool predict_health_access_risk: {"schema_version": "1.0", "error": {"code": "COMMUNITY_NOT_FOUND", "message": "No catalogue community matches nowhere.", "trace_id": "4", "retryable": false}}'
+{"timestamp": "2026-12-17T05:17:10.145827+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "5", "error_code": "INVALID_RECORDS"}
+Tool 'aggregate_health_access_risk' failed: 'Error executing tool aggregate_health_access_risk: {"schema_version": "1.0", "error": {"code": "INVALID_RECORDS", "message": "records must be a non-empty list.", "trace_id": "5", "retryable": false}}'
+{"timestamp": "2026-12-17T05:17:10.213871+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "6", "error_code": "INVALID_THRESHOLD"}
+Tool 'rank_candidate_centers' failed: 'Error executing tool rank_candidate_centers: {"schema_version": "1.0", "error": {"code": "INVALID_THRESHOLD", "message": "threshold_min must be 10, 20 or 30.", "trace_id": "6", "retryable": false}}'
+{"timestamp": "2026-12-17T05:17:10.273360+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "7", "error_code": "INVALID_WEIGHTS"}
+Tool 'rank_candidate_centers' failed: 'Error executing tool rank_candidate_centers: {"schema_version": "1.0", "error": {"code": "INVALID_WEIGHTS", "message": "weights.planning must be a non-negative number.", "trace_id": "7", "retryable": false}}'
+{"timestamp": "2026-12-17T05:17:10.366002+00:00", "level": "WARNING", "logger": "emergency_health_access.mcp", "event": "mcp_tool_error", "trace_id": "8", "error_code": "INVALID_QUERY"}
+Tool 'retrieve_official_documents' failed: 'Error executing tool retrieve_official_documents: {"schema_version": "1.0", "error": {"code": "INVALID_QUERY", "message": "query must not be empty.", "trace_id": "8", "retryable": false}}'
+Executing <Task finished name='Task-320' coro=<MemberToolTests.asyncSetUp() done, defined at C:\Users\user\.codex\worktrees\scrum27-final\West-Bank-Emergency-Health-Access\tests\runtime\test_member_tools.py:18> result=None created at C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\Lib\asyncio\runners.py:110> took 0.138 seconds
+{"timestamp": "2026-12-17T05:17:11.116848+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "risk_predicted", "trace_id": "2", "result_count": 1}
+{"timestamp": "2026-12-17T05:17:11.221533+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "risk_explained", "trace_id": "4", "result_count": 15}
+{"timestamp": "2026-12-17T05:17:11.307768+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "risk_aggregated", "trace_id": "5", "result_count": 1}
+{"timestamp": "2026-12-17T05:17:12.569761+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "candidates_ranked", "trace_id": "6", "result_count": 3}
+{"timestamp": "2026-12-17T05:17:12.680323+00:00", "level": "INFO", "logger": "emergency_health_access.mcp", "event": "documents_retrieved", "trace_id": "7", "result_count": 2}
+Executing <Task finished name='Task-321' coro=<MemberToolTests.test_successes_match_the_success_schema_and_logs_share_trace_ids() done, defined at C:\Users\user\.codex\worktrees\scrum27-final\West-Bank-Emergency-Health-Access\tests\runtime\test_member_tools.py:38> result=None created at C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\Lib\asyncio\runners.py:110> took 0.287 seconds
+2026-12-17 07:17:13.549 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-17 07:17:15.202 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-17 07:17:16.757 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-17 07:17:20.964 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-17 07:17:24.722 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-17 07:17:44.158 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-17 07:17:45.367 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-17 07:17:46.246 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-17 07:17:46.943 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+======================================================================
+ERROR: test_publication_is_idempotent (tests.test_scrum18_release.ReleaseRegistryTests.test_publication_is_idempotent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\.codex\worktrees\scrum27-final\West-Bank-Emergency-Health-Access\tests\test_scrum18_release.py", line 68, in test_publication_is_idempotent
+    self.assertEqual(publish_evaluated_registry(ROOT), release())
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\user\.codex\worktrees\scrum27-final\West-Bank-Emergency-Health-Access\src\emergency_health_access\runtime\evaluated_registry.py", line 53, in publish_evaluated_registry
+    with TemporaryDirectory(dir=registry_dir, prefix=".evaluated-") as work:
+         ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\Lib\tempfile.py", line 907, in __init__
+    self.name = mkdtemp(suffix, prefix, dir)
+                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\Lib\tempfile.py", line 381, in mkdtemp
+    _os.mkdir(file, 0o700)
+    ~~~~~~~~~^^^^^^^^^^^^^
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\user\\.codex\\worktrees\\scrum27-final\\West-Bank-Emergency-Health-Access\\artifacts\\models\\.evaluated-vmq9vym6'
+
+----------------------------------------------------------------------
+Ran 220 tests in 116.544s
+
+FAILED (errors=1)

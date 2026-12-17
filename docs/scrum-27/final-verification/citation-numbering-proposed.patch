@@ -1,0 +1,17 @@
+--- a/src/emergency_health_access/ui/pages/ask_gis.py
++++ b/src/emergency_health_access/ui/pages/ask_gis.py
+@@ -179,12 +179,9 @@
+         st.warning(warning)
+     if response["citations"]:
+         with st.expander("Ask GIS sources", expanded=True):
+-            seen = set()
++            # Preserve adapter marker numbers: distinct passages can share a document.
+             for index, citation in enumerate(response["citations"], 1):
+-                identity = (citation["id"], citation["url"])
+-                if identity not in seen:
+-                    _source(index, citation)
+-                    seen.add(identity)
++                _source(index, citation)
+     return response if status == "answered" else None
+ 
+ 

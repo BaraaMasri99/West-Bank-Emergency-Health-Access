@@ -1,0 +1,10 @@
+{
+  "observed_at_utc": "2026-12-17T05:24:47.757Z",
+  "url": "https://5pyujnknjmas7zhmadpwkx.streamlit.app/",
+  "candidate_repository_commit": "b3b2dd7eb65e2ed332ab59c475d914554a3e4454",
+  "deployed_commit": null,
+  "actual_provider_model": null,
+  "provider_documented": "OpenRouter free-model fallback",
+  "trace_export_available_in_observed_ui": false,
+  "reason": "Candidate commit and provider settings are documented by the handoff, but exact deployed SHA and per-request served model are not exposed by the public UI."
+}

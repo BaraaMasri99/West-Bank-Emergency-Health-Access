@@ -1,5 +1,16 @@
 # SCRUM-27 acceptance references
 
+## Final verification update — 2026-12-17
+
+The live review app has now been exercised. See the [final verification record](final-verification/README.md)
+and [per-case results](final-verification/hosted-results.json). At the UI level,
+30 cases passed, one failed, one is partial and three remain blocked on hosted
+test controls. Controlled local stress checks are recorded separately. The
+published citation-numbering defect and remaining evidence/review gaps mean
+SCRUM-27 is not ready for Done. A citation patch was verified locally, without
+changing the deployed app or pushing files. The preparation notes below describe
+the earlier 2026-12-16 state; they do not supersede the final record.
+
 This task commit adds only verification code, query cases and instructions.
 The integrated backend is an external dependency. Team notebooks, model bundles,
 presentations and other tasks' deliverables are not copied into this commit.

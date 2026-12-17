@@ -1,0 +1,161 @@
+- iframe [active]:
+  - link "Skip to main content":
+    - /url: "#stMain"
+  - region "Sidebar":
+    - heading "Emergency Health Access" [level=1]
+    - paragraph: Mode
+    - radiogroup "Mode":
+      - radio "Machine Learning"
+      - paragraph: Machine Learning
+      - radio "GIS" [checked]
+      - paragraph: GIS
+  - banner:
+    - button "Fork":
+      - generic: Fork
+    - button "source"
+    - button "Main menu":
+  - main:
+    - heading "GIS Assistant" [level=1]:
+      - text: GIS Assistant
+      - link "Link to heading":
+        - /url: "#gis-assistant"
+    - paragraph: Historical and modelled GIS analysis. Distances and times use the supplied road graph.
+    - paragraph: Origin input
+    - radiogroup "Origin input":
+      - radio "Locality" [checked]
+      - paragraph: Locality
+      - radio "Coordinates"
+      - paragraph: Coordinates
+      - radio "Map selection"
+      - paragraph: Map selection
+    - paragraph: Locality
+    - combobox "Locality"
+    - button "Open":
+    - generic "Demo or synthetic risk inputs":
+      - generic: keyboard_arrow_right
+      - paragraph: Demo or synthetic risk inputs
+    - paragraph: GIS request
+    - textbox "GIS request":
+      - /placeholder: Nearest hospital from Nablus
+    - generic "Risk, ranking and evidence options":
+      - generic: keyboard_arrow_right
+      - paragraph: Risk, ranking and evidence options
+    - paragraph: Facility class
+    - combobox "Facility class"
+    - button "Open":
+    - checkbox "Show an alternate route if available" [checked]
+    - paragraph: Show an alternate route if available
+    - button "Run GIS request":
+      - paragraph: Run GIS request
+    - button "Show coverage gaps":
+      - paragraph: Show coverage gaps
+    - button "Compare road closure":
+      - paragraph: Compare road closure
+    - button "Analyze access risk":
+      - paragraph: Analyze access risk
+    - button "Rank candidate centres":
+      - paragraph: Rank candidate centres
+    - heading "Ask GIS" [level=3]:
+      - text: Ask GIS
+      - link "Link to heading":
+        - /url: "#ask-gis"
+    - paragraph: Ask in Arabic or English. Questions go to a language-model provider. Keep personal details out of questions and use only demo or synthetic risk records.
+    - paragraph: Ask GIS question
+    - textbox "Ask GIS question":
+      - /placeholder: وين أقرب مستشفى من نابلس؟
+    - button "Ask GIS" [active]:
+      - paragraph: Ask GIS
+    - button "New GIS chat":
+      - paragraph: New GIS chat
+    - generic: المسار من نابلس إلى مستشفى الوطني (المعرف WB_FAC_01300) يبلغ 0.38 كيلومتر أو 376.08 متر عبر طريق رئيسي. الوقت المقدر هو 0.632 دقيقة، وهذه نتائج نموذجية افتراضية وليست مباشرة أو معتمدة. تاريخ مصدر المرفق غير معروف، وقدرات الطوارئ فيه مجرد إشارة من المصدر.
+    - paragraph: Modelled estimate · Historical or estimated data
+    - alert:
+      - paragraph: Road speeds and directions are modelled assumptions. The graph uses no live closures. A snap does not establish accessible entry or current road conditions.
+    - alert:
+      - paragraph: Facility emergency capability is a source indication.
+    - generic "Ask GIS sources":
+      - generic: keyboard_arrow_down
+      - paragraph: Ask GIS sources
+    - generic: "[1] West Bank road network, OSM-derived through PRCS GIS · PRCS GIS / OpenStreetMap-derived · Source date unknown · real"
+    - paragraph: A direct source snapshot timestamp is not present in the supplied package.
+    - link "Open Ask GIS source 1":
+      - /url: https://gis.palestinercs.org/
+      - paragraph: Open Ask GIS source 1
+    - generic: "[2] Emergency and clinical facilities for routing · PRCS GIS and GeoMOLG / OpenStreetMap-derived records · Source date unknown · real"
+    - paragraph: Per-record source snapshot dates are not available in the supplied package.
+    - link "Open Ask GIS source 2":
+      - /url: https://gis.palestinercs.org/
+      - paragraph: Open Ask GIS source 2
+    - generic: "[3] Dated West Bank access closures and obstacles · OCHA oPt and PRCS GIS · 2022-2025; source-specific dates vary · real"
+    - paragraph: The package combines dated snapshots; where available, original record date fields are retained.
+    - link "Open Ask GIS source 3":
+      - /url: https://gis.unocha.org/server/rest/services/Hosted/Closures_Nov_2025__view/FeatureServer/0
+      - paragraph: Open Ask GIS source 3
+    - generic: "[4] West Bank community points and 2017 population · PRCS GIS / PCBS · 2017 · real"
+    - paragraph: Population reference year recorded in the supplied package.
+    - link "Open Ask GIS source 4":
+      - /url: https://gis.palestinercs.org/
+      - paragraph: Open Ask GIS source 4
+    - paragraph: "GIS context · West Bank health baseline · نابْلُس (35.26008, 32.22176) · Modelled road-network time · Sources: West Bank road network, OSM-derived through PRCS GIS, Emergency and clinical facilities for routing, Dated West Bank access closures and obstacles, West Bank community points and 2017 population"
+    - heading "Nearest emergency facility" [level=3]:
+      - text: Nearest emergency facility
+      - link "Link to heading":
+        - /url: "#nearest-emergency-facility"
+    - heading "Al Watani Hospital" [level=3]:
+      - text: Al Watani Hospital
+      - link "Link to heading":
+        - /url: "#al-watani-hospital"
+    - paragraph: "Hospital · Facility record verification: cross_source_or_osm"
+    - paragraph: Network distance
+    - paragraph: 0.38 km
+    - paragraph: Estimated network time
+    - paragraph: 0.6 min
+    - paragraph: "Route status: modelled unverified · Facility source: GeoMOLG facilities sourced from OSM (unknown)"
+    - paragraph: "Emergency capability verification: indicated not operationally verified"
+    - alert:
+      - paragraph: Road speeds and directions are modelled assumptions. The graph uses no live closures. A snap does not establish accessible entry or current road conditions.
+    - alert:
+      - paragraph: Facility emergency capability is a source indication.
+    - generic "Retrieved evidence":
+      - generic: keyboard_arrow_right
+      - paragraph: Retrieved evidence
+    - checkbox "Localities" [checked]
+    - paragraph: Localities
+    - checkbox "Routes" [checked]
+    - paragraph: Routes
+    - checkbox "Route endpoints" [checked]
+    - paragraph: Route endpoints
+    - button "Fullscreen":
+    - region "Map"
+    - list:
+      - text: ©
+      - link "OpenStreetMap":
+        - /url: https://www.openstreetmap.org/copyright
+      - text: contributors ©
+      - link "CARTO":
+        - /url: https://carto.com/about-carto/
+    - button "Zoom In"
+    - button "Zoom Out"
+    - paragraph: Grey · locality | Blue · main route | Blue dot · origin | Red dot · facility
+    - paragraph:
+      - link "© OpenStreetMap contributors":
+        - /url: https://www.openstreetmap.org/copyright
+    - paragraph: Spatial source
+    - combobox "Spatial source"
+    - button "Open":
+    - paragraph: "Officially sourced West Bank community points with 2017 population values. Stable join field: community_id."
+    - paragraph: PRCS GIS / PCBS · 2017 · real
+    - paragraph: Population reference year recorded in the supplied package.
+    - link "Open spatial source 1":
+      - /url: https://gis.palestinercs.org/
+      - paragraph: Open spatial source 1
+    - paragraph: Population values refer to 2017 and are not current headcounts.
+    - paragraph: Community identifiers are source-derived; do not infer missing population values.
+    - alert:
+      - paragraph: Historical population only; do not present as a current estimate.
+- link:
+  - /url: https://streamlit.io/cloud
+- link "App Creator Avatar":
+  - /url: https://share.streamlit.io/user/hamzahbisheh2006-ship-it
+  - img "App Creator Avatar"
+- iframe
