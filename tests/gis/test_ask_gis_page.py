@@ -104,6 +104,17 @@ class AskGISPageTests(unittest.TestCase):
         self.assertNotIn("closure-detour", self.layers())
         self.assertEqual(self.app.dataframe[0].value.iloc[0]["Candidate ID"], "VCZ_015")
 
+    def test_all_passages_are_numbered_even_when_they_share_a_document(self):
+        result = self.ask("Evidence about PCBS access health services survey",
+                          call("retrieve_official_documents", query="PCBS access health services survey"))
+        self.assertEqual(result["status"], "answered")
+        citations = result["citations"]
+        self.assertEqual(len(citations), 5)
+        self.assertLess(len({(citation["id"], citation["url"]) for citation in citations}), 5)
+        for index, citation in enumerate(citations, 1):
+            self.assertIn(f"[{index}]", result["answer"])
+            self.assertTrue(any(item.value.startswith(f"[{index}] {citation['title']}") for item in self.app.text))
+
     def test_clarification_no_result_and_outage_leave_manual_controls_usable(self):
         clarification = self.ask("أقرب مستشفى", call("nearest_facility", facility_class="hospital"))
         self.assertEqual(clarification["status"], "clarification")

@@ -185,8 +185,13 @@ def _documents(s, ar):
     if s["evidence_status"] == "insufficient_evidence" or not s["passages"]:
         return ("لا توجد أدلة كافية في المصادر المتوفرة للإجابة عن هذا السؤال." if ar
                 else "The available sources do not contain enough evidence to answer this.")
-    quotes = " ".join(f"{p['text']} [{p['citation']}]" for p in s["passages"][:2])
-    return f"من المصادر المتوفرة (بالإنجليزية): {quotes}" if ar else quotes
+    intro = (
+        "مقتطفات من المصادر المتوفرة. المقتطفات لا تحسم الاختلافات أو تؤكد الظروف الحالية."
+        if ar else
+        "Excerpts from the available sources. These excerpts do not resolve disagreements or confirm current conditions."
+    )
+    quotes = "\n\n".join(f"“{p['text']}” [{p['citation']}]" for p in s["passages"])
+    return f"{intro}\n\n{quotes}"
 
 
 def _source(s, ar):

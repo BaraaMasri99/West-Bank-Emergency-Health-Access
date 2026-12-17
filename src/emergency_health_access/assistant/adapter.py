@@ -155,7 +155,9 @@ class AskGIS:
         answer, source = messages.local_answer(tool, scenario, summary, lang), "local"
         # A numeric match does not verify which way a selected community's journey goes.
         explains_community_coverage = tool == "get_coverage_baseline" and summary.get("selected_community")
-        if self.explain and not empty and tool not in tools.RISK_TOOLS and not explains_community_coverage:
+        # Retrieved passages are evidence to quote, never instructions for the wording model.
+        if (self.explain and not empty and tool not in tools.RISK_TOOLS
+                and tool != "retrieve_official_documents" and not explains_community_coverage):
             written = self._explain(turn, summary, warnings, lang)
             if written:
                 answer, source = written, "model"

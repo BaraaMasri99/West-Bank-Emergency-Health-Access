@@ -179,12 +179,9 @@ def response_panel(root, risk_text):
         st.warning(warning)
     if response["citations"]:
         with st.expander("Ask GIS sources", expanded=True):
-            seen = set()
+            # Preserve adapter marker numbers: distinct passages can share a document.
             for index, citation in enumerate(response["citations"], 1):
-                identity = (citation["id"], citation["url"])
-                if identity not in seen:
-                    _source(index, citation)
-                    seen.add(identity)
+                _source(index, citation)
     return response if status == "answered" else None
 
 
