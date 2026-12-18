@@ -49,6 +49,6 @@ Full suite: 164 tests pass in a clean checkout. `tests/test_scrum18_release.py` 
 
 ## Findings for teammates
 
-1. **Wrong argument types have no project error envelope (MCP core).** If a caller sends `features` as a string, the MCP library rejects it before the tool runs. The response has no error code or trace ID. A fix in `mcp_server.create_server` would change every team tool's behaviour, so it needs team agreement first.
+1. **Wrong argument types have no project error envelope (MCP core). Fixed on 17 December 2026.** If a caller sent `features` as a string, the MCP library rejected it before the tool ran, with no error code or trace ID. `mcp_server.create_server` now returns `INVALID_ARGUMENTS` in the standard error envelope, with a trace ID and a log line, for every registered tool. Tools themselves are unchanged. The message names the fields and reasons, not the rejected values. Test: `tests/runtime/test_mcp_contracts.py`.
 2. **Model reloaded on every call (Hamza, `RegistryPredictor`).** The pipeline is read and unpickled on each prediction: about 39 ms per record with the SVM. An aggregate of the maximum 2,000 records would take well over a minute, and one explanation makes 16 predictions. Caching loaded pipelines by checksum in the runtime would fix this for every caller.
 3. **Ranking weights (reviewers).** One newly covered community of 1,464 people outranks large time savings, because each criterion is scaled to the best candidate. This still needs a reviewer decision.

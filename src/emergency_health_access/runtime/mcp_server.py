@@ -12,7 +12,8 @@ from typing import Any, NoReturn
 
 from mcp.server import MCPServer
 from mcp.server.mcpserver import Context
-from mcp.server.mcpserver.exceptions import ResourceNotFoundError, ToolError
+from mcp.server.mcpserver.exceptions import ResourceNotFoundError, ToolError, UnexpectedToolError
+from pydantic import ValidationError
 
 from emergency_health_access.gis.closure import CLOSURE_ID, load_closure
 from emergency_health_access.gis.coverage import THRESHOLDS, coverage_view, load_coverage
@@ -66,9 +67,9 @@ def _success(trace_id: str, data: Any) -> dict[str, Any]:
     return {"schema_version": SCHEMA_VERSION, "trace_id": trace_id, "data": data}
 
 
-def _raise_tool_error(
-    code: str, message: str, trace_id: str, *, retryable: bool = False
-) -> NoReturn:
+def _tool_error(
+    code: str, message: str, trace_id: str, *, retryable: bool = False, prefix: str = ""
+) -> ToolError:
     logger.warning(
         "MCP request rejected",
         extra={"event": "mcp_tool_error", "trace_id": trace_id, "error_code": code},
@@ -82,7 +83,39 @@ def _raise_tool_error(
             "retryable": retryable,
         },
     }
-    raise ToolError(json.dumps(error, ensure_ascii=False))
+    return ToolError(prefix + json.dumps(error, ensure_ascii=False))
+
+
+def _raise_tool_error(
+    code: str, message: str, trace_id: str, *, retryable: bool = False
+) -> NoReturn:
+    raise _tool_error(code, message, trace_id, retryable=retryable)
+
+
+class _EnvelopeServer(MCPServer):
+    """Reports arguments that fail a tool's input schema with the project error envelope.
+
+    The MCP library validates argument types before a tool runs, so without this a wrong
+    type or a missing argument returned plain library text with no error code or trace ID.
+    It applies to every registered tool, including teammates' tools.
+    """
+
+    async def call_tool(self, name, arguments, context=None):
+        try:
+            return await super().call_tool(name, arguments, context)
+        except ToolError as exc:
+            if isinstance(exc, UnexpectedToolError) or not isinstance(exc.__cause__, ValidationError):
+                raise
+            # Field names and reasons only: the rejected values are the caller's data.
+            problems = "; ".join(
+                f"{'.'.join(str(part) for part in err['loc']) or 'arguments'}: {err['msg']}"
+                for err in exc.__cause__.errors()
+            )
+            trace_id = _trace_id(context) if context is not None else str(uuid.uuid4())
+            raise _tool_error(
+                "INVALID_ARGUMENTS", f"Invalid arguments for {name}. {problems}.", trace_id,
+                prefix=f"Error executing tool {name}: ",
+            ) from exc
 
 
 def _as_rag_document(source: GISSource) -> dict[str, Any]:
@@ -98,7 +131,7 @@ def create_server(project_root: Path = PROJECT_ROOT) -> MCPServer:
         raise
 
     source_by_id = {source.dataset_id: source for source in sources}
-    server = MCPServer(
+    server = _EnvelopeServer(
         "West Bank Emergency Health Access GIS",
         instructions=(
             "Read-only source discovery for the West Bank emergency-health-access "

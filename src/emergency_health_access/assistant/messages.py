@@ -178,6 +178,13 @@ def _documents(s, ar):
     if s["evidence_status"] == "insufficient_evidence" or not s["passages"]:
         return ("لا توجد أدلة كافية في المصادر المتوفرة للإجابة عن هذا السؤال." if ar
                 else "The available sources do not contain enough evidence to answer this.")
+    conflicting = {c for group in s.get("conflicting_citations", []) for c in group}
+    if conflicting:
+        # Quote every side of the disagreement rather than the first two passages.
+        quotes = " ".join(f"{p['text']} [{p['citation']}]" for p in s["passages"]
+                          if p["citation"] in conflicting)
+        return (f"المصادر متعارضة ولا يمكن اختيار قيمة واحدة. النصوص (بالإنجليزية): {quotes}" if ar
+                else f"The sources disagree, so no single value can be given: {quotes}")
     quotes = " ".join(f"{p['text']} [{p['citation']}]" for p in s["passages"][:2])
     return f"من المصادر المتوفرة (بالإنجليزية): {quotes}" if ar else quotes
 
