@@ -54,6 +54,12 @@ No shared schema is replaced by a historical G2 copy.
 
 ## Verification
 
+The integrated suite passed **340 tests**. The canonical MCP rehearsal passed
+six tool calls, the unsupported-threshold check and six compressed layer reads.
+All 15 main schemas are preserved. Main's server, runtime requirements, GIS and
+assistant/UI implementation remain unchanged. The subsequent layout-history
+merges retain the exact tree that passed the suite.
+
 Current measured results and preservation checks are recorded in
 [verification.json](verification.json). Run from the repository root with
 Python 3.14 and a dedicated environment:
