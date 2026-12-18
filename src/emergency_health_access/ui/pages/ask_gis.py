@@ -1,5 +1,7 @@
 """Streamlit controls for the validated Ask GIS adapter."""
 import json
+import re
+import subprocess
 from html import escape
 from urllib.parse import urlsplit
 
@@ -127,6 +129,18 @@ def _run(root, question, risk_text):
     st.session_state[TURN] = response
 
 
+def deployed_revision(root):
+    """Report the actual checkout, including on Streamlit Cloud."""
+    try:
+        commit = subprocess.check_output(
+            ["git", "rev-parse", "--verify", "HEAD"], cwd=root, text=True,
+            stderr=subprocess.DEVNULL, timeout=2,
+        ).strip()
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return commit if re.fullmatch(r"[0-9a-f]{40}(?:[0-9a-f]{24})?", commit) else None
+
+
 def controls(root, risk_text):
     st.subheader("Ask GIS")
     st.caption("Ask in Arabic or English. Questions go to a language-model provider. Keep personal details out of questions and use only demo or synthetic risk records.")
@@ -182,6 +196,23 @@ def response_panel(root, risk_text):
             # Preserve adapter marker numbers: distinct passages can share a document.
             for index, citation in enumerate(response["citations"], 1):
                 _source(index, citation)
+    if response.get("request_id"):
+        showable_arguments = {"threshold_min", "limit", "facility_class", "closure_id"}
+        calls = [
+            {
+                **{key: call.get(key) for key in ("tool", "purpose", "status", "trace_id")},
+                "arguments": {key: value for key, value in call["arguments"].items()
+                              if key in showable_arguments},
+            }
+            for call in response["tool_calls"]
+        ]
+        with st.expander("Run details"):
+            st.json({
+                "revision": deployed_revision(root) or "Unavailable",
+                "request_id": response["request_id"],
+                "provider": response["provider"],
+                "tools": calls,
+            })
     return response if status == "answered" else None
 
 

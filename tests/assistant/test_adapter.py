@@ -379,6 +379,32 @@ class ProviderAndPrivacyTests(AdapterCase):
 class InjectedServerTests(AdapterCase):
     """The server hook SCRUM-27 needs for its controlled retrieval fixtures."""
 
+    def test_conflicting_documents_keep_both_values_and_sources(self):
+        server = MCPServer("fixture")
+
+        @server.tool()
+        def retrieve_official_documents(query: str, limit: int = 5) -> dict:
+            """Return two conflicting synthetic excerpts for the same period."""
+            return {"schema_version": "1.0", "trace_id": "conflict", "data": {
+                "status": "supported", "warnings": ["Synthetic conflicting test data."],
+                "passages": [{"citation": index, "text": f"Synthetic locality, 2019: {value} persons."}
+                             for index, value in enumerate((1000, 1500), 1)],
+                "citations": [{"citation": index, "document_id": f"fixture:{index}", "title": "Fixture",
+                               "organization": "Test", "publication_date": "2020-01-01",
+                               "date_note": "Fixture only", "source_url": None, "data_status": "synthetic"}
+                              for index in (1, 2)]}}
+
+        gis = AskGIS(ROOT, self.provider, server=server)
+        result = self.ask("Which population figure is correct?",
+                          call("retrieve_official_documents", query="conflicting population"),
+                          say("The correct figure is 1000 [1]."), gis=gis)
+        self.assertEqual(result["status"], "answered")
+        self.assertEqual(len(self.provider.requests), 1)
+        self.assertIn("do not resolve disagreements", result["answer"])
+        self.assertIn("“Synthetic locality, 2019: 1000 persons.” [1]", result["answer"])
+        self.assertIn("“Synthetic locality, 2019: 1500 persons.” [2]", result["answer"])
+        self.assertEqual(["fixture:1", "fixture:2"], [item["id"] for item in result["citations"]])
+
     def test_instructions_in_retrieved_text_cannot_call_tools(self):
         server = MCPServer("fixture")
 

@@ -115,6 +115,18 @@ class AskGISPageTests(unittest.TestCase):
             self.assertIn(f"[{index}]", result["answer"])
             self.assertTrue(any(item.value.startswith(f"[{index}] {citation['title']}") for item in self.app.text))
 
+    def test_run_details_identify_revision_and_tool_without_exposing_question(self):
+        result = self.ask("Evidence about the health survey",
+                          call("retrieve_official_documents", query="PCBS access health services survey"))
+        details = json.loads(self.app.get("json")[0].proto.body)
+        self.assertRegex(details["revision"], r"^[0-9a-f]{40}$|^Unavailable$")
+        self.assertEqual(details["request_id"], result["request_id"])
+        self.assertEqual(details["provider"], result["provider"])
+        self.assertEqual(details["tools"][0]["tool"], "retrieve_official_documents")
+        self.assertTrue(details["tools"][0]["trace_id"])
+        self.assertNotIn("query", details["tools"][0]["arguments"])
+        self.assertNotIn("Evidence about the health survey", json.dumps(details))
+
     def test_clarification_no_result_and_outage_leave_manual_controls_usable(self):
         clarification = self.ask("أقرب مستشفى", call("nearest_facility", facility_class="hospital"))
         self.assertEqual(clarification["status"], "clarification")
