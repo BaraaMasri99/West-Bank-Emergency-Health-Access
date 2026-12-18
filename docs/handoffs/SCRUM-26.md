@@ -12,8 +12,8 @@
 | Multi-turn tests: keep place, change place, reset, unsupported threshold or method | Done |
 | Safe structured failures; no credentials or household inputs in model payloads | Done. See the limit on free text below |
 | Real provider smoke test | Done on 16 December 2026: 4 of 4 questions passed, including an Arabic follow-up and a clarification with no GIS calls. Evidence: `artifacts/evaluation/ask_gis_smoke.json` |
-| Context and result contract agreed with SCRUM-28 | **Open.** Proposed in `schemas/assistant_result.schema.json`; needs Hamza's agreement |
-| Final acceptance | **Blocked** by SCRUM-31 and SCRUM-32, or a recorded no-extension decision under SCRUM-30 |
+| Context and result contract agreed with SCRUM-28 | Done. Defined in `schemas/assistant_result.schema.json`. Hamza's SCRUM-28 page (`ui/pages/ask_gis.py` on branch `SCRUM-28-ask-gis-streamlit`) is built on `AskGIS`, `new_context` and `context_with_place`, and links this file as its adapter contract |
+| Final acceptance | Done. No extension needed: on 17 December 2026 the instructor confirmed the five scenarios are the full scope, so SCRUM-31 and SCRUM-32 add nothing here. See [SCRUM-32](SCRUM-32.md) |
 
 ## Provider
 
