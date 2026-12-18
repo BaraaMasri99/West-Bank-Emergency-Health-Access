@@ -1,0 +1,1014 @@
+{
+  "schema_version": "1.0",
+  "task": "SCRUM-31 preparation only",
+  "started_at_utc": "2026-12-17T06:11:31.228459+00:00",
+  "finished_at_utc": "2026-12-17T06:11:38.469250+00:00",
+  "python_dependencies": {
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0"
+  },
+  "scope_gate": {
+    "status": "pending_recorded_scope_and_approved_sources",
+    "approved_new_requirements": [],
+    "canonical_issue": "SCRUM-30",
+    "ready_for_done": false,
+    "snapshot_date": "2026-12-17",
+    "matrix_commit": "85a44ba0629911b59988475368c084e3e33563e8",
+    "matrix_path": "docs/handoffs/SCRUM-30.md",
+    "note": "Frozen preparation decision state, not a live Jira check. Recheck recorded decisions before implementation or closure."
+  },
+  "audit_code_sha256": "8f20d89da80db99bc473d06288686d9fad9851f581ec9f70dd033c1b9316aaf5",
+  "checks": [
+    {
+      "check": "place_catalogue_keys",
+      "passed": true
+    },
+    {
+      "check": "access_points_keys",
+      "passed": true
+    },
+    {
+      "check": "crosswalk_keys",
+      "passed": true
+    },
+    {
+      "check": "boundary_population_keys",
+      "passed": true
+    },
+    {
+      "check": "coverage_keys",
+      "passed": true
+    },
+    {
+      "check": "same_place_ids",
+      "passed": true
+    },
+    {
+      "check": "crosswalk_targets_exist",
+      "passed": true
+    },
+    {
+      "check": "coverage_links_unchanged",
+      "passed": true
+    },
+    {
+      "check": "point_values_preserved",
+      "passed": true
+    },
+    {
+      "check": "coverage_point_values_preserved",
+      "passed": true
+    },
+    {
+      "check": "population_reference_year_2017",
+      "passed": true
+    },
+    {
+      "check": "point_crs_4326",
+      "passed": true
+    },
+    {
+      "check": "exact_identity_evidence_separate",
+      "passed": true
+    },
+    {
+      "check": "linked_place_counts",
+      "passed": true
+    },
+    {
+      "check": "summary_unique_boundary_population",
+      "passed": true
+    },
+    {
+      "check": "summary_linked_boundaries",
+      "passed": true
+    },
+    {
+      "check": "coverage_10_count",
+      "passed": true
+    },
+    {
+      "check": "coverage_10_population_once_per_boundary",
+      "passed": true
+    },
+    {
+      "check": "coverage_20_count",
+      "passed": true
+    },
+    {
+      "check": "coverage_20_population_once_per_boundary",
+      "passed": true
+    },
+    {
+      "check": "coverage_30_count",
+      "passed": true
+    },
+    {
+      "check": "coverage_30_population_once_per_boundary",
+      "passed": true
+    },
+    {
+      "check": "derived_handoff_geometry_valid",
+      "passed": true
+    },
+    {
+      "check": "linked_points_covered_by_derived_boundary",
+      "passed": true
+    },
+    {
+      "check": "derived_handoff_crs_4326",
+      "passed": true
+    },
+    {
+      "check": "all_inputs_unchanged_during_audit",
+      "passed": true
+    }
+  ],
+  "invariants_passed": true,
+  "layers": [
+    {
+      "dataset_id": "community_population_2017",
+      "source_path": "data/processed/common/West_Bank_Community_Points_and_Population_2017.geojson",
+      "data_status": "real",
+      "declared_geometry": "Point",
+      "catalogue_crs": "EPSG:4326",
+      "source_date": "2017",
+      "source_date_note": "Population reference year recorded in the supplied package.",
+      "source_name": "PRCS GIS / PCBS",
+      "source_urls": [
+        "https://gis.palestinercs.org/"
+      ],
+      "limitations": [
+        "Population values refer to 2017 and are not current headcounts.",
+        "Community identifiers are source-derived; do not infer missing population values."
+      ],
+      "scope_approved_for_new_analysis": false,
+      "audit": {
+        "features": 850,
+        "identifiers": {
+          "field": "community_id",
+          "rows": 850,
+          "unique_ids": 848,
+          "missing_ids": 0,
+          "duplicate_ids": {
+            "502778": 2,
+            "0": 2
+          }
+        },
+        "geometry_types": {
+          "Point": 850
+        },
+        "null_geometries": 0,
+        "empty_geometries": 0,
+        "invalid_geometries": 0,
+        "coordinate_errors": 0,
+        "features_with_z": 0,
+        "bounds_lonlat": [
+          34.90908420571282,
+          31.351062821288462,
+          35.54770353004757,
+          32.5421091515631
+        ],
+        "file_crs_member": null,
+        "coordinate_interpretation": "GeoJSON longitude/latitude; catalogue declares EPSG:4326",
+        "issues": [],
+        "repairs_applied": false
+      },
+      "identifier_role": "source_native_code_not_unique_place_id"
+    },
+    {
+      "dataset_id": "community_boundaries_2017",
+      "source_path": "data/processed/common/West_Bank_Community_Census_Boundaries_2017.geojson",
+      "data_status": "real",
+      "declared_geometry": "Polygon",
+      "catalogue_crs": "EPSG:4326",
+      "source_date": "2017",
+      "source_date_note": "Dataset year is recorded in its supplied source name and package field guide.",
+      "source_name": "GeoMOLG",
+      "source_urls": [
+        "https://orthophotos.geomolg.ps/adaptor/rest/services/Boundaries_03/MapServer/4"
+      ],
+      "limitations": [
+        "The raw source also contains Gaza; this processed file is filtered to the West Bank.",
+        "Source area and length attributes must not be interpreted as metric without checking source metadata."
+      ],
+      "scope_approved_for_new_analysis": false,
+      "audit": {
+        "features": 566,
+        "identifiers": {
+          "field": "community_boundary_id",
+          "rows": 566,
+          "unique_ids": 566,
+          "missing_ids": 0,
+          "duplicate_ids": {}
+        },
+        "geometry_types": {
+          "Polygon": 563,
+          "MultiPolygon": 3
+        },
+        "null_geometries": 0,
+        "empty_geometries": 0,
+        "invalid_geometries": 2,
+        "coordinate_errors": 0,
+        "features_with_z": 0,
+        "bounds_lonlat": [
+          34.88174160563842,
+          31.342705676050755,
+          35.57424350871358,
+          32.55251607620227
+        ],
+        "file_crs_member": null,
+        "coordinate_interpretation": "GeoJSON longitude/latitude; catalogue declares EPSG:4326",
+        "issues": [
+          {
+            "index": 423,
+            "id": "10175",
+            "issue": "invalid_geometry",
+            "reason": "Self-intersection[35.1186660498895 32.4606508153666]"
+          },
+          {
+            "index": 433,
+            "id": "10245",
+            "issue": "invalid_geometry",
+            "reason": "Self-intersection[35.1186660498895 32.4606508153666]"
+          }
+        ],
+        "repairs_applied": false
+      },
+      "identifier_role": "layer_feature_identifier_not_a_deduplication_decision"
+    },
+    {
+      "dataset_id": "health_facilities_master",
+      "source_path": "data/processed/common/West_Bank_Health_Facilities_Master.geojson",
+      "data_status": "real",
+      "declared_geometry": "Point",
+      "catalogue_crs": "EPSG:4326",
+      "source_date": null,
+      "source_date_note": "A per-record source snapshot date is not available for all merged records.",
+      "source_name": "PRCS GIS and GeoMOLG / OpenStreetMap-derived records",
+      "source_urls": [
+        "https://gis.palestinercs.org/",
+        "https://orthophotos.geomolg.ps/adaptor/rest/services/Facilities_OMS_02/MapServer/0"
+      ],
+      "limitations": [
+        "The source CRS declaration for the PRCS facility layer was incorrect; the processed copy transforms its UTM Zone 36N coordinates to WGS84.",
+        "Emergency capability is inferred from source names or service types and is not operationally verified.",
+        "Current operating status, opening hours, and capacity are not provided."
+      ],
+      "scope_approved_for_new_analysis": false,
+      "audit": {
+        "features": 1629,
+        "identifiers": {
+          "field": "facility_id",
+          "rows": 1629,
+          "unique_ids": 1629,
+          "missing_ids": 0,
+          "duplicate_ids": {}
+        },
+        "geometry_types": {
+          "Point": 1629
+        },
+        "null_geometries": 0,
+        "empty_geometries": 0,
+        "invalid_geometries": 0,
+        "coordinate_errors": 0,
+        "features_with_z": 49,
+        "bounds_lonlat": [
+          34.91097908790294,
+          31.355234975383297,
+          35.536669030827284,
+          32.54474601788203
+        ],
+        "file_crs_member": null,
+        "coordinate_interpretation": "GeoJSON longitude/latitude; catalogue declares EPSG:4326",
+        "issues": [],
+        "repairs_applied": false
+      },
+      "identifier_role": "layer_feature_identifier_not_a_deduplication_decision"
+    },
+    {
+      "dataset_id": "emergency_clinical_routing_candidates",
+      "source_path": "data/processed/scenario_1/West_Bank_Emergency_and_Clinical_Facilities_for_Routing.geojson",
+      "data_status": "real",
+      "declared_geometry": "Point",
+      "catalogue_crs": "EPSG:4326",
+      "source_date": null,
+      "source_date_note": "Per-record source snapshot dates are not available in the supplied package.",
+      "source_name": "PRCS GIS and GeoMOLG / OpenStreetMap-derived records",
+      "source_urls": [
+        "https://gis.palestinercs.org/",
+        "https://orthophotos.geomolg.ps/adaptor/rest/services/Facilities_OMS_02/MapServer/0"
+      ],
+      "limitations": [
+        "Routing candidacy does not establish current emergency capability or facility availability.",
+        "Operational availability and capacity are absent."
+      ],
+      "scope_approved_for_new_analysis": false,
+      "audit": {
+        "features": 804,
+        "identifiers": {
+          "field": "facility_id",
+          "rows": 804,
+          "unique_ids": 804,
+          "missing_ids": 0,
+          "duplicate_ids": {}
+        },
+        "geometry_types": {
+          "Point": 804
+        },
+        "null_geometries": 0,
+        "empty_geometries": 0,
+        "invalid_geometries": 0,
+        "coordinate_errors": 0,
+        "features_with_z": 35,
+        "bounds_lonlat": [
+          34.91097908790294,
+          31.355234975383297,
+          35.536669030827284,
+          32.54474601788203
+        ],
+        "file_crs_member": null,
+        "coordinate_interpretation": "GeoJSON longitude/latitude; catalogue declares EPSG:4326",
+        "issues": [],
+        "repairs_applied": false
+      },
+      "identifier_role": "layer_feature_identifier_not_a_deduplication_decision"
+    },
+    {
+      "dataset_id": "road_network_osm_derived",
+      "source_path": "data/processed/common/West_Bank_Road_Network_OSM_Derived_PRCS.geojson",
+      "data_status": "real",
+      "declared_geometry": "LineString",
+      "catalogue_crs": "EPSG:4326",
+      "source_date": null,
+      "source_date_note": "A direct source snapshot timestamp is not present in the supplied package.",
+      "source_name": "PRCS GIS / OpenStreetMap-derived",
+      "source_urls": [
+        "https://gis.palestinercs.org/"
+      ],
+      "limitations": [
+        "This is not a live traffic feed.",
+        "The layer does not supply verified speeds or all routing restrictions; one-way and disconnected-edge handling must be validated by the routing implementation.",
+        "Do not calculate linear distances directly from longitude/latitude coordinates."
+      ],
+      "scope_approved_for_new_analysis": false,
+      "audit": {
+        "features": 19903,
+        "identifiers": {
+          "field": "road_id",
+          "rows": 19903,
+          "unique_ids": 19903,
+          "missing_ids": 0,
+          "duplicate_ids": {}
+        },
+        "geometry_types": {
+          "MultiLineString": 19903
+        },
+        "null_geometries": 0,
+        "empty_geometries": 0,
+        "invalid_geometries": 0,
+        "coordinate_errors": 0,
+        "features_with_z": 0,
+        "bounds_lonlat": [
+          34.87891,
+          31.34484,
+          35.55716,
+          32.55145
+        ],
+        "file_crs_member": null,
+        "coordinate_interpretation": "GeoJSON longitude/latitude; catalogue declares EPSG:4326",
+        "issues": [],
+        "repairs_applied": false
+      },
+      "identifier_role": "layer_feature_identifier_not_a_deduplication_decision"
+    },
+    {
+      "dataset_id": "dated_access_obstacles",
+      "source_path": "data/processed/common/West_Bank_Access_Obstacles_and_Closures_Dated.geojson",
+      "data_status": "real",
+      "declared_geometry": "mixed",
+      "catalogue_crs": "EPSG:4326",
+      "source_date": "2022-2025; source-specific dates vary",
+      "source_date_note": "The package combines dated snapshots; where available, original record date fields are retained.",
+      "source_name": "OCHA oPt and PRCS GIS",
+      "source_urls": [
+        "https://gis.unocha.org/server/rest/services/Hosted/Closures_Nov_2025__view/FeatureServer/0",
+        "https://gis.unocha.org/server/rest/services/Hosted/BarrierGates2025_view/FeatureServer/0",
+        "https://gis.unocha.org/server/rest/services/Hosted/Closure_linear_2022a/FeatureServer/0",
+        "https://gis.palestinercs.org/"
+      ],
+      "limitations": [
+        "The layer combines sources and vintages; inspect source_dataset and original date/status attributes per feature.",
+        "The 2025 OCHA snapshot contained malformed raw point geometries; processed points were reconstructed from official x/y attributes.",
+        "Status may have changed since capture."
+      ],
+      "scope_approved_for_new_analysis": false,
+      "audit": {
+        "features": 1562,
+        "identifiers": {
+          "field": "obstacle_id",
+          "rows": 1562,
+          "unique_ids": 1562,
+          "missing_ids": 0,
+          "duplicate_ids": {}
+        },
+        "geometry_types": {
+          "Point": 1436,
+          "LineString": 123,
+          "MultiLineString": 3
+        },
+        "null_geometries": 0,
+        "empty_geometries": 0,
+        "invalid_geometries": 0,
+        "coordinate_errors": 0,
+        "features_with_z": 0,
+        "bounds_lonlat": [
+          34.891750552259566,
+          31.3557295,
+          35.55272116,
+          32.53947499
+        ],
+        "file_crs_member": null,
+        "coordinate_interpretation": "GeoJSON longitude/latitude; catalogue declares EPSG:4326",
+        "issues": [],
+        "repairs_applied": false
+      },
+      "identifier_role": "layer_feature_identifier_not_a_deduplication_decision"
+    },
+    {
+      "dataset_id": "planning_and_areas_abc",
+      "source_path": "data/processed/scenario_5/West_Bank_Planning_and_Site_Screening_Layers_GeoMOLG.geojson",
+      "data_status": "real",
+      "declared_geometry": "mixed",
+      "catalogue_crs": "EPSG:4326",
+      "source_date": null,
+      "source_date_note": "Layer vintages are not consistently supplied; verify each original layer's metadata before current planning.",
+      "source_name": "GeoMOLG",
+      "source_urls": [
+        "https://orthophotos.geomolg.ps/adaptor/rest/services/ABC_Areas_JurisdictionBorders_07/MapServer/0",
+        "https://orthophotos.geomolg.ps/adaptor/rest/services/MiscellaneousLayers_02/MapServer/1",
+        "https://orthophotos.geomolg.ps/adaptor/rest/services/SpatialDevlopmentGuidingPlans_02/MapServer",
+        "https://orthophotos.geomolg.ps/adaptor/rest/services/NaturalReserves_Amendments/MapServer"
+      ],
+      "limitations": [
+        "The merged layer includes jurisdiction areas, land cover, spatial-development plans, reserve amendments and proposed public facilities.",
+        "Layer vintages and source attribute units vary; inspect constraint_type and original attributes.",
+        "Proposed and draft planning features are not approved sites or legal determinations."
+      ],
+      "scope_approved_for_new_analysis": false,
+      "audit": {
+        "features": 3760,
+        "identifiers": {
+          "field": "planning_feature_id",
+          "rows": 3760,
+          "unique_ids": 3760,
+          "missing_ids": 0,
+          "duplicate_ids": {}
+        },
+        "geometry_types": {
+          "Polygon": 3639,
+          "MultiPolygon": 10,
+          "Point": 111
+        },
+        "null_geometries": 0,
+        "empty_geometries": 0,
+        "invalid_geometries": 5,
+        "coordinate_errors": 0,
+        "features_with_z": 0,
+        "bounds_lonlat": [
+          34.880373287515674,
+          31.34188616852371,
+          35.573171260923495,
+          32.55233268399319
+        ],
+        "file_crs_member": null,
+        "coordinate_interpretation": "GeoJSON longitude/latitude; catalogue declares EPSG:4326",
+        "issues": [
+          {
+            "index": 1946,
+            "id": "WB_PLAN_001947",
+            "issue": "invalid_geometry",
+            "reason": "Ring Self-intersection[35.160100901399 31.8437326908879]"
+          },
+          {
+            "index": 2232,
+            "id": "WB_PLAN_002233",
+            "issue": "invalid_geometry",
+            "reason": "Ring Self-intersection[35.2327661402286 31.5936733545479]"
+          },
+          {
+            "index": 2761,
+            "id": "WB_PLAN_002762",
+            "issue": "invalid_geometry",
+            "reason": "Ring Self-intersection[35.1633202778078 31.7008107319205]"
+          },
+          {
+            "index": 3298,
+            "id": "WB_PLAN_003299",
+            "issue": "invalid_geometry",
+            "reason": "Ring Self-intersection[35.2760862137996 32.0627150356547]"
+          },
+          {
+            "index": 3536,
+            "id": "WB_PLAN_003537",
+            "issue": "invalid_geometry",
+            "reason": "Ring Self-intersection[34.968043309448 31.5703772856777]"
+          }
+        ],
+        "repairs_applied": false
+      },
+      "identifier_role": "layer_feature_identifier_not_a_deduplication_decision"
+    },
+    {
+      "dataset_id": "pcbs_ahss_2003_metadata",
+      "source_path": "data/raw/pcbs_metadata/PCBS_Access_to_Health_Services_Survey_2003_Metadata.json",
+      "data_status": "metadata",
+      "declared_geometry": "none",
+      "catalogue_crs": null,
+      "source_date": "2003-11-15 to 2004-01-07; metadata version 2021",
+      "source_date_note": "These dates refer to the survey field period and metadata version, not current conditions.",
+      "source_name": "Palestinian Central Bureau of Statistics via IHSN",
+      "source_urls": [
+        "https://catalog.ihsn.org/api/catalog/WBG_2003_AHSS_v01_M"
+      ],
+      "limitations": [
+        "The package contains survey metadata, not respondent microdata.",
+        "Survey observations are historical and must not be treated as current access conditions.",
+        "The source metadata describes access restrictions and confidentiality obligations."
+      ],
+      "scope_approved_for_new_analysis": false,
+      "audit": {
+        "status": "nonspatial_metadata_or_demo_not_indicator_validation"
+      }
+    },
+    {
+      "dataset_id": "pcbs_ahss_2003_variables",
+      "source_path": "data/raw/pcbs_metadata/PCBS_Access_to_Health_Services_Survey_2003_Variables.json",
+      "data_status": "metadata",
+      "declared_geometry": "none",
+      "catalogue_crs": null,
+      "source_date": "2003-2004; metadata version 2021",
+      "source_date_note": "Survey and metadata vintage; not a current health-access measurement.",
+      "source_name": "Palestinian Central Bureau of Statistics via IHSN",
+      "source_urls": [
+        "https://catalog.ihsn.org/api/catalog/WBG_2003_AHSS_v01_M"
+      ],
+      "limitations": [
+        "Variable labels do not provide the underlying respondent records.",
+        "Any derived training data must be separately identified and approved."
+      ],
+      "scope_approved_for_new_analysis": false,
+      "audit": {
+        "status": "nonspatial_metadata_or_demo_not_indicator_validation"
+      }
+    },
+    {
+      "dataset_id": "synthetic_health_access_training",
+      "source_path": "data/synthetic/Virtual_PCBS_Compatible_Health_Access_Classification_Dataset.csv",
+      "data_status": "synthetic",
+      "declared_geometry": "none",
+      "catalogue_crs": null,
+      "source_date": null,
+      "source_date_note": "Generated demonstration data; rows record generation_seed=42.",
+      "source_name": "Generated in the supplied academic data package",
+      "source_urls": [],
+      "limitations": [
+        "This is synthetic demonstration data, not PCBS observations.",
+        "The package requires approval by the SCRUM-6 owner before using it as model-training data."
+      ],
+      "scope_approved_for_new_analysis": false,
+      "audit": {
+        "status": "nonspatial_metadata_or_demo_not_indicator_validation"
+      }
+    },
+    {
+      "dataset_id": "synthetic_candidate_zones",
+      "source_path": "data/synthetic/Virtual_Strategic_Emergency_Center_Candidate_Zones.csv",
+      "data_status": "synthetic",
+      "declared_geometry": "Point",
+      "catalogue_crs": "EPSG:4326",
+      "source_date": null,
+      "source_date_note": "Generated demonstration output; see generation_method and warning columns.",
+      "source_name": "Generated in the supplied academic data package",
+      "source_urls": [],
+      "limitations": [
+        "Candidate ranking is a preliminary proxy using population and straight-line distance.",
+        "Final analysis requires network routing, facility verification and legal/planning review."
+      ],
+      "scope_approved_for_new_analysis": false,
+      "audit": {
+        "features": 50,
+        "identifiers": {
+          "field": "virtual_candidate_zone_id",
+          "rows": 50,
+          "unique_ids": 50,
+          "missing_ids": 0,
+          "duplicate_ids": {}
+        },
+        "geometry_types": {
+          "Point": 50
+        },
+        "null_geometries": 0,
+        "empty_geometries": 0,
+        "invalid_geometries": 0,
+        "coordinate_errors": 0,
+        "features_with_z": 0,
+        "bounds_lonlat": [
+          34.9143966,
+          31.3561998,
+          35.5379917,
+          32.4721524
+        ],
+        "file_crs_member": null,
+        "coordinate_interpretation": "GeoJSON longitude/latitude; catalogue declares EPSG:4326",
+        "issues": [],
+        "repairs_applied": false
+      },
+      "geometry_origin": "CSV coordinates inspected in memory; no output layer created"
+    }
+  ],
+  "population": {
+    "checks": [
+      {
+        "check": "place_catalogue_keys",
+        "passed": true
+      },
+      {
+        "check": "access_points_keys",
+        "passed": true
+      },
+      {
+        "check": "crosswalk_keys",
+        "passed": true
+      },
+      {
+        "check": "boundary_population_keys",
+        "passed": true
+      },
+      {
+        "check": "coverage_keys",
+        "passed": true
+      },
+      {
+        "check": "same_place_ids",
+        "passed": true
+      },
+      {
+        "check": "crosswalk_targets_exist",
+        "passed": true
+      },
+      {
+        "check": "coverage_links_unchanged",
+        "passed": true
+      },
+      {
+        "check": "point_values_preserved",
+        "passed": true
+      },
+      {
+        "check": "coverage_point_values_preserved",
+        "passed": true
+      },
+      {
+        "check": "population_reference_year_2017",
+        "passed": true
+      },
+      {
+        "check": "point_crs_4326",
+        "passed": true
+      },
+      {
+        "check": "exact_identity_evidence_separate",
+        "passed": true
+      },
+      {
+        "check": "linked_place_counts",
+        "passed": true
+      },
+      {
+        "check": "summary_unique_boundary_population",
+        "passed": true
+      },
+      {
+        "check": "summary_linked_boundaries",
+        "passed": true
+      },
+      {
+        "check": "coverage_10_count",
+        "passed": true
+      },
+      {
+        "check": "coverage_10_population_once_per_boundary",
+        "passed": true
+      },
+      {
+        "check": "coverage_20_count",
+        "passed": true
+      },
+      {
+        "check": "coverage_20_population_once_per_boundary",
+        "passed": true
+      },
+      {
+        "check": "coverage_30_count",
+        "passed": true
+      },
+      {
+        "check": "coverage_30_population_once_per_boundary",
+        "passed": true
+      }
+    ],
+    "invariants_passed": true,
+    "place_points": 850,
+    "boundaries": 566,
+    "distinct_linked_boundaries": 537,
+    "boundaries_with_multiple_points": 143,
+    "missing_point_populations": 163,
+    "missing_boundary_populations": 13,
+    "source_id_match_status": {
+      "name_location_candidate_not_official_equivalence": 5,
+      "no_exact_source_id": 314,
+      "exact_source_id": 510,
+      "exact_id_spatial_conflict": 21
+    },
+    "population_comparison": {
+      "not_same_id_comparison": 319,
+      "equal": 470,
+      "different_numeric_values": 58,
+      "missing_point_population": 3
+    },
+    "known_population_distinct_linked_boundaries": 2861049,
+    "coverage_reconciliation": {
+      "10": {
+        "community_points": 455,
+        "unique_boundaries": 319,
+        "known_boundary_population_2017": 2390932
+      },
+      "20": {
+        "community_points": 613,
+        "unique_boundaries": 439,
+        "known_boundary_population_2017": 2753770
+      },
+      "30": {
+        "community_points": 640,
+        "unique_boundaries": 457,
+        "known_boundary_population_2017": 2774580
+      }
+    },
+    "identity_limitation": "Containment is a geographic relation, not an approved official-ID crosswalk or a population allocation method."
+  },
+  "derived_handoff": {
+    "metadata": [
+      {
+        "table_name": "community_access_points",
+        "geometry_type_name": "POINT",
+        "srs_id": 4326
+      },
+      {
+        "table_name": "boundary_population",
+        "geometry_type_name": "MULTIPOLYGON",
+        "srs_id": 4326
+      },
+      {
+        "table_name": "boundary_representatives",
+        "geometry_type_name": "POINT",
+        "srs_id": 4326
+      }
+    ],
+    "boundary_count": 566,
+    "point_count": 850,
+    "invalid_boundary_ids": [],
+    "points_not_covered_by_linked_boundary": [],
+    "measurement_samples": [
+      {
+        "boundary_id": "WB_BOUNDARY_GEOMOLG_150920",
+        "crs": "EPSG:32636",
+        "area_m2": 41222119.90426098,
+        "perimeter_m": 67151.21845365997
+      },
+      {
+        "boundary_id": "WB_BOUNDARY_GEOMOLG_301810",
+        "crs": "EPSG:32636",
+        "area_m2": 18140441.76401274,
+        "perimeter_m": 30497.84069657422
+      },
+      {
+        "boundary_id": "WB_BOUNDARY_GEOMOLG_10175",
+        "crs": "EPSG:32636",
+        "area_m2": 331390.0197453188,
+        "perimeter_m": 2861.439797264974
+      }
+    ],
+    "measurement_note": "Existing census polygons only. Planar UTM reference samples, not official cadastral areas or approved pilot analyses."
+  },
+  "source_geopackage_crs": [
+    {
+      "layer": "communities_population_2017",
+      "srs_id": 4326,
+      "type": "POINT"
+    },
+    {
+      "layer": "community_boundaries_2017",
+      "srs_id": 4326,
+      "type": "GEOMETRY"
+    },
+    {
+      "layer": "roads_osm_derived",
+      "srs_id": 4326,
+      "type": "MULTILINESTRING"
+    },
+    {
+      "layer": "health_facilities_master",
+      "srs_id": 4979,
+      "type": "POINT"
+    },
+    {
+      "layer": "emergency_clinical_facilities",
+      "srs_id": 4979,
+      "type": "POINT"
+    },
+    {
+      "layer": "dated_access_obstacles",
+      "srs_id": 4326,
+      "type": "GEOMETRY"
+    },
+    {
+      "layer": "main_roads_ocha",
+      "srs_id": 4326,
+      "type": "MULTILINESTRING"
+    },
+    {
+      "layer": "areas_a_b_c",
+      "srs_id": 4326,
+      "type": "GEOMETRY"
+    },
+    {
+      "layer": "land_cover",
+      "srs_id": 4326,
+      "type": "GEOMETRY"
+    },
+    {
+      "layer": "spatial_development_plans",
+      "srs_id": 4326,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "layer": "proposed_natural_reserve_amendments",
+      "srs_id": 4326,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "layer": "proposed_public_facilities",
+      "srs_id": 4326,
+      "type": "POINT"
+    }
+  ],
+  "facility_catalogue": {
+    "rows": 802,
+    "identifiers": {
+      "field": "facility_id",
+      "rows": 802,
+      "unique_ids": 802,
+      "missing_ids": 0,
+      "duplicate_ids": {}
+    },
+    "routing_extract_rows": 804,
+    "extract_not_in_catalogue": [
+      {
+        "facility_id": "WB_FAC_00516",
+        "facility_name": "The Charity Association Emergency_Access_Point",
+        "facility_type": "doctors"
+      },
+      {
+        "facility_id": "WB_FAC_01126",
+        "facility_name": "Emergency Clinic",
+        "facility_type": "doctors"
+      }
+    ],
+    "note": "The source master, routing extract and classified catalogue are different populations; no records were added or removed."
+  },
+  "metadata_csv": {
+    "bytes": 12276,
+    "usable": true,
+    "canonical_source": "data/catalogues/mcp_sources.json"
+  },
+  "inputs": [
+    {
+      "path": "data/catalogues/mcp_sources.json",
+      "sha256": "a4e2b57455705420e4e19c7fe46a726fcdd8a28cb049d56c35b36c709b7118d5",
+      "bytes": 15460
+    },
+    {
+      "path": "data/processed/common/West_Bank_Community_Points_and_Population_2017.geojson",
+      "sha256": "9dd7bd5bfa9226ed12a7ec07b90f2f442ad6f4d92d3ff81eb93fe8c7084a2968",
+      "bytes": 357676
+    },
+    {
+      "path": "data/processed/common/West_Bank_Community_Census_Boundaries_2017.geojson",
+      "sha256": "27a68bb9676440708cd83d438a91478fe2132b9d1f6a8acbceb6575a1df4ccc4",
+      "bytes": 22450011
+    },
+    {
+      "path": "data/processed/common/West_Bank_Health_Facilities_Master.geojson",
+      "sha256": "6af37574f10c98160b1201117675258d7f42a15dd93c14b22cdc455543efeca0",
+      "bytes": 726323
+    },
+    {
+      "path": "data/processed/scenario_1/West_Bank_Emergency_and_Clinical_Facilities_for_Routing.geojson",
+      "sha256": "a48bc99856bef2d6f62af61ff95198661f384d994c4dfcb1c5959d6c12558ad6",
+      "bytes": 383777
+    },
+    {
+      "path": "data/processed/common/West_Bank_Road_Network_OSM_Derived_PRCS.geojson",
+      "sha256": "202eeac1240c12fb49bbab85e2fc3f20c75d036c146447916c5bf3ecd705760e",
+      "bytes": 8119621
+    },
+    {
+      "path": "data/processed/common/West_Bank_Access_Obstacles_and_Closures_Dated.geojson",
+      "sha256": "e178864fe1232f08d8cdc76b4317246c63bb30cbef7e39bf4b0587afb602f591",
+      "bytes": 2429767
+    },
+    {
+      "path": "data/processed/scenario_5/West_Bank_Planning_and_Site_Screening_Layers_GeoMOLG.geojson",
+      "sha256": "ab3e35a7251abec2e1e05c4f949a080683ace119fb3c376bcba480991da4cd60",
+      "bytes": 17252497
+    },
+    {
+      "path": "data/raw/pcbs_metadata/PCBS_Access_to_Health_Services_Survey_2003_Metadata.json",
+      "sha256": "9e69984e0bb931b4d778f96200ab777a6390188dcba13f10b8d4f863d6c0bb7e",
+      "bytes": 12857
+    },
+    {
+      "path": "data/raw/pcbs_metadata/PCBS_Access_to_Health_Services_Survey_2003_Variables.json",
+      "sha256": "073b0bc58c0f149bd55cecadf3e108b74c522ebf8b31f4ac6f153f4e4d703159",
+      "bytes": 14882
+    },
+    {
+      "path": "data/synthetic/Virtual_PCBS_Compatible_Health_Access_Classification_Dataset.csv",
+      "sha256": "dc69a734dd01372c046790b2870e875f5ac1bff8c8853c753b68a742010f3d4a",
+      "bytes": 474791
+    },
+    {
+      "path": "data/synthetic/Virtual_Strategic_Emergency_Center_Candidate_Zones.csv",
+      "sha256": "15f2489fdad1676553099110da250d240e9ed4b4ebb2889777835866e740b9aa",
+      "bytes": 12547
+    },
+    {
+      "path": "data/catalogues/locality_centroids.csv",
+      "sha256": "4752b1f5c7f57ee51cd9c4d3dcf29b19bf74f71041209bf3ae158dd7e15d8855",
+      "bytes": 245213
+    },
+    {
+      "path": "data/catalogues/facilities.csv",
+      "sha256": "ac1bc68731c717badbeb71db3988f29b214393806f33b46f4825d9c77c866129",
+      "bytes": 187223
+    },
+    {
+      "path": "data/processed/population_handoff/community_access_points.csv",
+      "sha256": "77bd7309cacc3a7b36c8b37daf8d9dd886c190f82ac7154cec340ff1f2ce958e",
+      "bytes": 277889
+    },
+    {
+      "path": "data/processed/population_handoff/community_boundary_crosswalk.csv",
+      "sha256": "73a436d2562930a61afe2a49da17b2ef25a0b77dc91ff9173a1c1d8fa9863374",
+      "bytes": 141161
+    },
+    {
+      "path": "data/processed/population_handoff/boundary_population.csv",
+      "sha256": "bb92de3741c798ff745a70d56e568fefdb152c515a632f2b56652529f89f0126",
+      "bytes": 134442
+    },
+    {
+      "path": "data/processed/scenario_3/community_coverage.csv",
+      "sha256": "9b5c0936664f8fdc0eeff6f1bf190e1e48d0c7ef2f976f7d2ed6dfa04d806023",
+      "bytes": 143378
+    },
+    {
+      "path": "data/processed/scenario_3/coverage_summary.json",
+      "sha256": "a6513312f03bbbcf956f92fe99deda55cbe323f1b4b0675b41d99b29f24115c3",
+      "bytes": 1561
+    },
+    {
+      "path": "data/processed/population_handoff/SCRUM4_Community_Population_Handoff.gpkg",
+      "sha256": "9eba85453413252ef9bf265d9416cc804037929e6ee701af0aada8588c187744",
+      "bytes": 10399744
+    },
+    {
+      "path": "data/processed/West_Bank_Emergency_Access_Real_Data.gpkg",
+      "sha256": "d733d4e6463cdb8568b7862e0ad48ddf64dffb194bc4eb4f3f26fe2d9ce4bf1c",
+      "bytes": 26783744
+    },
+    {
+      "path": "data/catalogues/spatial_layers.csv",
+      "sha256": "8f83327f7e4c7c3645d6df2939ba44f3728880f571a6ca6ebf68d162d2a3ea45",
+      "bytes": 12276
+    }
+  ],
+  "limitations": [
+    "No source geometry repaired, IDs replaced, populations imputed or catalogue rewritten.",
+    "Spatial containment is not official statistical identity. Preserve NULL values and count boundary population once.",
+    "EPSG:4979 source facilities contain geographic Z coordinates; this audit does not certify vertical or 3D distances.",
+    "No approved pilot AOI/master plan, schools/buildings/parcel/walking source or PCBS extension is inferred from file availability.",
+    "No network closure, routing speed or current facility availability is reverified here."
+  ]
+}

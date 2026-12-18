@@ -1,0 +1,44 @@
+{
+  "checked_date": "2026-12-14",
+  "repository": "BaraaMasri99/West-Bank-Emergency-Health-Access",
+  "scope": "Pinned upstream consumer modules for integration tests, not a production branch merge.",
+  "files": [
+    {
+      "path": "tests/integration/upstream/emergency_health_access/gis/routing.py",
+      "upstream_path": "src/emergency_health_access/gis/routing.py",
+      "commit": "accdf51012177b821beb34ed40ba84d466e3dfb8",
+      "url": "https://github.com/BaraaMasri99/West-Bank-Emergency-Health-Access/blob/accdf51012177b821beb34ed40ba84d466e3dfb8/src/emergency_health_access/gis/routing.py",
+      "git_blob": "f2150c067b10846ee62475cd6f7bb22275d48733"
+    },
+    {
+      "path": "tests/integration/upstream/emergency_health_access/gis/scenario_requests.py",
+      "upstream_path": "src/emergency_health_access/gis/scenario_requests.py",
+      "commit": "accdf51012177b821beb34ed40ba84d466e3dfb8",
+      "url": "https://github.com/BaraaMasri99/West-Bank-Emergency-Health-Access/blob/accdf51012177b821beb34ed40ba84d466e3dfb8/src/emergency_health_access/gis/scenario_requests.py",
+      "git_blob": "ecec52b9b0be7ce92a41c35f7b9e7c42a8a835af"
+    },
+    {
+      "path": "tests/integration/upstream/emergency_health_access/gis/candidate_ranking.py",
+      "upstream_path": "src/emergency_health_access/gis/candidate_ranking.py",
+      "commit": "79daec4145eb983c5eed2d45bd0804b0fcbb4fb3",
+      "url": "https://github.com/BaraaMasri99/West-Bank-Emergency-Health-Access/blob/79daec4145eb983c5eed2d45bd0804b0fcbb4fb3/src/emergency_health_access/gis/candidate_ranking.py",
+      "git_blob": "f75670866f14ab532357be8bd1e6c0726627ccbe"
+    },
+    {
+      "path": "tests/integration/upstream/emergency_health_access/gis/errors.py",
+      "upstream_path": "src/emergency_health_access/gis/errors.py",
+      "commit": "79daec4145eb983c5eed2d45bd0804b0fcbb4fb3",
+      "url": "https://github.com/BaraaMasri99/West-Bank-Emergency-Health-Access/blob/79daec4145eb983c5eed2d45bd0804b0fcbb4fb3/src/emergency_health_access/gis/errors.py",
+      "git_blob": "d036fb380a24578fe70c78087624cfa1f95623ec"
+    },
+    {
+      "path": "tests/integration/upstream/emergency_health_access/gis/geometry.py",
+      "upstream_path": "src/emergency_health_access/gis/geometry.py",
+      "commit": "79daec4145eb983c5eed2d45bd0804b0fcbb4fb3",
+      "url": "https://github.com/BaraaMasri99/West-Bank-Emergency-Health-Access/blob/79daec4145eb983c5eed2d45bd0804b0fcbb4fb3/src/emergency_health_access/gis/geometry.py",
+      "git_blob": "862eef42d1b7f4cfde1e0b4a4c5ccc95050317de"
+    }
+  ],
+  "geometry": {"path":"tests/integration/upstream/road_graph_geometry.json.gz","upstream_path":"data/processed/road_network/review/road_graph_geometry.json.gz","commit":"accdf51012177b821beb34ed40ba84d466e3dfb8","git_blob":"f52a617f4374e23dc07386a25542e7761d0fd376","sha256":"1729c31f8da4f3395b0e902b8b543e5389c868a4b5766be841d9a30188e1b969"},
+  "graph_blobs": {"edges":"5f318b6693aedead3c269b42b2e197c36ba2de3e","nodes":"7fe574bf09fb78a598e71cfa4bede2487af69a27"}
+}

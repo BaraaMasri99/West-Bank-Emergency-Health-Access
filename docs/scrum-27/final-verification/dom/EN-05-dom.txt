@@ -1,0 +1,167 @@
+- iframe [active]:
+  - log
+  - log
+  - link "Skip to main content":
+    - /url: "#stMain"
+  - region "Sidebar":
+    - heading "Emergency Health Access" [level=1]
+    - paragraph: Mode
+    - radiogroup "Mode":
+      - radio "Machine Learning"
+      - paragraph: Machine Learning
+      - radio "GIS" [checked]
+      - paragraph: GIS
+  - banner:
+    - button "Expand sidebar":
+      - generic: keyboard_double_arrow_right
+    - button "Fork":
+      - generic: Fork
+    - button "source"
+    - button "Main menu":
+  - main:
+    - heading "GIS Assistant" [level=1]:
+      - text: GIS Assistant
+      - link "Link to heading":
+        - /url: "#gis-assistant"
+    - paragraph: Historical and modelled GIS analysis. Distances and times use the supplied road graph.
+    - paragraph: Origin input
+    - radiogroup "Origin input":
+      - radio "Locality" [checked]
+      - paragraph: Locality
+      - radio "Coordinates"
+      - paragraph: Coordinates
+      - radio "Map selection"
+      - paragraph: Map selection
+    - paragraph: Locality
+    - combobox "Locality"
+    - button "Clear value":
+    - button "Open":
+    - generic "Demo or synthetic risk inputs":
+      - generic: keyboard_arrow_right
+      - paragraph: Demo or synthetic risk inputs
+    - paragraph: GIS request
+    - textbox "GIS request":
+      - /placeholder: Nearest hospital from Nablus
+    - generic "Risk, ranking and evidence options":
+      - generic: keyboard_arrow_right
+      - paragraph: Risk, ranking and evidence options
+    - paragraph: Facility class
+    - combobox "Facility class"
+    - button "Open":
+    - checkbox "Show an alternate route if available" [checked]
+    - paragraph: Show an alternate route if available
+    - button "Run GIS request":
+      - paragraph: Run GIS request
+    - button "Show coverage gaps":
+      - paragraph: Show coverage gaps
+    - button "Compare road closure":
+      - paragraph: Compare road closure
+    - button "Analyze access risk":
+      - paragraph: Analyze access risk
+    - button "Rank candidate centres":
+      - paragraph: Rank candidate centres
+    - heading "Ask GIS" [level=3]:
+      - text: Ask GIS
+      - link "Link to heading":
+        - /url: "#ask-gis"
+    - paragraph: Ask in Arabic or English. Questions go to a language-model provider. Keep personal details out of questions and use only demo or synthetic risk records.
+    - paragraph: Ask GIS question
+    - textbox "Ask GIS question":
+      - /placeholder: وين أقرب مستشفى من نابلس؟
+    - button "Ask GIS" [active]:
+      - paragraph: Ask GIS
+    - button "New GIS chat":
+      - paragraph: New GIS chat
+    - generic: "Model prediction: No reported access difficulty (decision score -1.6923, which is not a probability). The model was trained on synthetic data and does not establish causes."
+    - paragraph: Synthetic inputs · Historical context · Associations only
+    - alert:
+      - paragraph: The model was trained on synthetic PCBS-compatible records, not on PCBS household microdata.
+    - alert:
+      - paragraph: PCBS AHSS 2003 is historical context (field period 2003-11-15 to 2004-01-07), not current conditions.
+    - alert:
+      - paragraph: estimated_travel_time_minutes is an estimate supplied by the caller, not a live travel time.
+    - alert:
+      - paragraph: A predicted class is a model estimate for decision support, not a clinical or eligibility assessment.
+    - alert:
+      - paragraph: Earlier project analysis saw this synthetic test split. The final evaluation is not independent validation.
+    - alert:
+      - paragraph: This model returns a decision score, not a probability.
+    - alert:
+      - paragraph: Training provenance includes synthetic data.
+    - generic "Ask GIS sources":
+      - generic: keyboard_arrow_down
+      - paragraph: Ask GIS sources
+    - generic: "[1] PCBS Access to Health Services Survey 2003 metadata · Palestinian Central Bureau of Statistics via IHSN · 2003-11-15 to 2004-01-07; metadata version 2021 · metadata"
+    - paragraph: These dates refer to the survey field period and metadata version, not current conditions.
+    - link "Open Ask GIS source 1":
+      - /url: https://catalog.ihsn.org/api/catalog/WBG_2003_AHSS_v01_M
+      - paragraph: Open Ask GIS source 1
+    - generic: "[2] West Bank community points and 2017 population · PRCS GIS / PCBS · 2017 · real"
+    - paragraph: Population reference year recorded in the supplied package.
+    - link "Open Ask GIS source 2":
+      - /url: https://gis.palestinercs.org/
+      - paragraph: Open Ask GIS source 2
+    - paragraph: "GIS context · West Bank health baseline · نابْلُس (35.26008, 32.22176) · Modelled road-network time · 2003 survey context · Sources: PCBS Access to Health Services Survey 2003 metadata, West Bank community points and 2017 population"
+    - heading "Historical health-access risk" [level=3]:
+      - text: Historical health-access risk
+      - link "Link to heading":
+        - /url: "#historical-health-access-risk"
+    - paragraph: svm-scrum17-5a67d4878bf4 · registry · Final synthetic test · Historical PCBS context
+    - alert:
+      - paragraph: The model was trained on synthetic PCBS-compatible records, not on PCBS household microdata.
+    - alert:
+      - paragraph: PCBS AHSS 2003 is historical context (field period 2003-11-15 to 2004-01-07), not current conditions.
+    - alert:
+      - paragraph: estimated_travel_time_minutes is an estimate supplied by the caller, not a live travel time.
+    - alert:
+      - paragraph: A predicted class is a model estimate for decision support, not a clinical or eligibility assessment.
+    - alert:
+      - paragraph: Earlier project analysis saw this synthetic test split. The final evaluation is not independent validation.
+    - alert:
+      - paragraph: This model returns a decision score, not a probability.
+    - alert:
+      - paragraph: Training provenance includes synthetic data.
+    - paragraph: Predicted access difficulty
+    - paragraph: No reported access difficulty
+    - paragraph: Decision score
+    - paragraph: "-1.6923"
+    - checkbox "Localities" [checked]
+    - paragraph: Localities
+    - checkbox "Routes" [checked]
+    - paragraph: Routes
+    - checkbox "Route endpoints" [checked]
+    - paragraph: Route endpoints
+    - button "Fullscreen":
+    - region "Map"
+    - list:
+      - text: ©
+      - link "OpenStreetMap":
+        - /url: https://www.openstreetmap.org/copyright
+      - text: contributors ©
+      - link "CARTO":
+        - /url: https://carto.com/about-carto/
+    - button "Zoom In"
+    - button "Zoom Out"
+    - paragraph: Grey · locality
+    - paragraph:
+      - link "© OpenStreetMap contributors":
+        - /url: https://www.openstreetmap.org/copyright
+    - paragraph: Spatial source
+    - combobox "Spatial source"
+    - button "Open":
+    - paragraph: "Officially sourced West Bank community points with 2017 population values. Stable join field: community_id."
+    - paragraph: PRCS GIS / PCBS · 2017 · real
+    - paragraph: Population reference year recorded in the supplied package.
+    - link "Open spatial source 1":
+      - /url: https://gis.palestinercs.org/
+      - paragraph: Open spatial source 1
+    - paragraph: Population values refer to 2017 and are not current headcounts.
+    - paragraph: Community identifiers are source-derived; do not infer missing population values.
+    - alert:
+      - paragraph: Historical population only; do not present as a current estimate.
+- link:
+  - /url: https://streamlit.io/cloud
+- link "App Creator Avatar":
+  - /url: https://share.streamlit.io/user/hamzahbisheh2006-ship-it
+  - img "App Creator Avatar"
+- iframe

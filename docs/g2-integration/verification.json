@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0",
+  "recorded_at_utc": "2026-12-18T20:08:17.185437+00:00",
+  "branch": "codex/g2-main-compatible",
+  "main_baseline": "fc20772bfebd2c5d360a8221d71276a429af5420",
+  "verified_commit_before_report": "2936e7533e460f5e757dbd2271844dc83ec24760",
+  "tested_code_commit": "f3749234ac60808a6c19a914ff131b8aca5b0ed7",
+  "tested_tree_unchanged_after_layout_merges": true,
+  "source_branches": {
+    "SCRUM-4-g2-prepare-the-routable-road-network-and-populat": {
+      "commit": "e66c08964fe732fa92c69833806c6df482bf26b1",
+      "included_in_local_history": true
+    },
+    "SCRUM-11-g2-implement-coverage-and-road-closure-scenarios": {
+      "commit": "e800374dc605d3e784d522a8ee80558cff2e10f3",
+      "included_in_local_history": true
+    },
+    "SCRUM-20-g2-verify-network-coverage-and-closure-outputs": {
+      "commit": "6df86169636f34ff79b7689bdf45c0eca047cf99",
+      "included_in_local_history": true
+    },
+    "SCRUM-27-gis-llm-verify-the-deployed-assistant-and-docume": {
+      "commit": "57fed5aa7a4581ad0d8aa68c214c69f866299d16",
+      "included_in_local_history": true
+    },
+    "SCRUM-31-g2-follow-up-to-scrum-4-and-scrum-11-deliver-ap": {
+      "commit": "3c12d953151e1a54a4d760b4f99cda39950bdb67",
+      "included_in_local_history": true
+    }
+  },
+  "preservation": {
+    "main_files": 384,
+    "unchanged_main_files": 382,
+    "intentional_documentation_edits": [
+      ".gitignore",
+      "README.md"
+    ],
+    "missing_main_files": [],
+    "unexpected_main_changes": [],
+    "schemas_preserved": [
+      "schemas/access_risk_result.schema.json",
+      "schemas/assistant_result.schema.json",
+      "schemas/candidate_ranking_result.schema.json",
+      "schemas/document_retrieval_result.schema.json",
+      "schemas/emergency_route.schema.json",
+      "schemas/facility.schema.json",
+      "schemas/mcp_error.schema.json",
+      "schemas/mcp_log_event.schema.json",
+      "schemas/mcp_success.schema.json",
+      "schemas/model_evaluation_metadata.schema.json",
+      "schemas/model_registry_entry.schema.json",
+      "schemas/place.schema.json",
+      "schemas/prediction_request.schema.json",
+      "schemas/prediction_response.schema.json",
+      "schemas/spatial_layer.schema.json"
+    ],
+    "frozen_hosted_evidence_files_unchanged": 84
+  },
+  "canonical_registry": [
+    {
+      "name": "list_gis_sources",
+      "required_arguments": []
+    },
+    {
+      "name": "get_gis_source",
+      "required_arguments": [
+        "source_id"
+      ]
+    },
+    {
+      "name": "search_gis_sources",
+      "required_arguments": [
+        "query"
+      ]
+    },
+    {
+      "name": "resolve_place",
+      "required_arguments": [
+        "query"
+      ]
+    },
+    {
+      "name": "search_facilities",
+      "required_arguments": []
+    },
+    {
+      "name": "nearest_facility",
+      "required_arguments": [
+        "origin"
+      ]
+    },
+    {
+      "name": "calculate_emergency_route",
+      "required_arguments": [
+        "origin",
+        "destination_facility_id"
+      ]
+    },
+    {
+      "name": "calculate_alternative_route",
+      "required_arguments": [
+        "origin",
+        "destination_facility_id"
+      ]
+    },
+    {
+      "name": "describe_spatial_layer",
+      "required_arguments": [
+        "layer_id"
+      ]
+    },
+    {
+      "name": "get_coverage_baseline",
+      "required_arguments": []
+    },
+    {
+      "name": "get_road_closure_comparison",
+      "required_arguments": []
+    },
+    {
+      "name": "predict_health_access_risk",
+      "required_arguments": [
+        "features"
+      ]
+    },
+    {
+      "name": "explain_risk_prediction",
+      "required_arguments": [
+        "features"
+      ]
+    },
+    {
+      "name": "aggregate_health_access_risk",
+      "required_arguments": [
+        "records"
+      ]
+    },
+    {
+      "name": "rank_candidate_centers",
+      "required_arguments": []
+    },
+    {
+      "name": "retrieve_official_documents",
+      "required_arguments": [
+        "query"
+      ]
+    }
+  ],
+  "legacy_registry_removed": true,
+  "tests": {
+    "command": "python -B -m unittest discover -s tests -t . -q",
+    "tests_run": 340,
+    "passed": true,
+    "duration_seconds": 121.618,
+    "console_sha256": "338ac73569408a7ee77836459a849256537d15a8004f59e71accd6bd16f17a07",
+    "includes_runtime_without_shapely_or_matplotlib": true,
+    "initial_git_environment_failure_resolved": true
+  },
+  "rehearsal": {
+    "status": "passed",
+    "canonical_mcp_calls": 6,
+    "unsupported_threshold_rejected": true,
+    "compressed_service_area_layers_checked": [
+      {
+        "scenario": "baseline",
+        "threshold_min": 10,
+        "line_features": 14550
+      },
+      {
+        "scenario": "baseline",
+        "threshold_min": 20,
+        "line_features": 18495
+      },
+      {
+        "scenario": "baseline",
+        "threshold_min": 30,
+        "line_features": 19152
+      },
+      {
+        "scenario": "closure",
+        "threshold_min": 10,
+        "line_features": 14547
+      },
+      {
+        "scenario": "closure",
+        "threshold_min": 20,
+        "line_features": 18494
+      },
+      {
+        "scenario": "closure",
+        "threshold_min": 30,
+        "line_features": 19151
+      }
+    ]
+  },
+  "python": "3.14.6",
+  "offline_dependencies": {
+    "shapely": "2.2.0",
+    "matplotlib": "3.11.2"
+  },
+  "runtime_requirements_changed": false,
+  "large_source_archive_and_failed_intermediates_excluded": true,
+  "publication_state_at_recording": "local_only_not_pushed",
+  "limitations": [
+    "Local integration tests and in-process MCP rehearsal; no deployed-release or live-LLM sign-off.",
+    "Historical directions, speeds, facilities and population limitations remain documented in the G2 handoff.",
+    "Shapely deprecation and SQLite resource warnings from the retained offline engine remain."
+  ]
+}

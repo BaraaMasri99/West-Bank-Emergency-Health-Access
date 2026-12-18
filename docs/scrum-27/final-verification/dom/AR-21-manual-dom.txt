@@ -1,0 +1,126 @@
+- iframe [active]:
+  - log
+  - log
+  - link "Skip to main content":
+    - /url: "#stMain"
+  - region "Sidebar":
+    - heading "Emergency Health Access" [level=1]
+    - paragraph: Mode
+    - radiogroup "Mode":
+      - radio "Machine Learning"
+      - paragraph: Machine Learning
+      - radio "GIS" [checked]
+      - paragraph: GIS
+  - banner:
+    - button "Expand sidebar":
+      - generic: keyboard_double_arrow_right
+    - button "Fork":
+      - generic: Fork
+    - button "source"
+    - button "Main menu":
+  - main:
+    - heading "GIS Assistant" [level=1]:
+      - text: GIS Assistant
+      - link "Link to heading":
+        - /url: "#gis-assistant"
+    - paragraph: Historical and modelled GIS analysis. Distances and times use the supplied road graph.
+    - paragraph: Origin input
+    - radiogroup "Origin input":
+      - radio "Locality" [checked]
+      - paragraph: Locality
+      - radio "Coordinates"
+      - paragraph: Coordinates
+      - radio "Map selection"
+      - paragraph: Map selection
+    - paragraph: Locality
+    - combobox "Locality"
+    - button "Clear value":
+    - button "Open":
+    - generic "Demo or synthetic risk inputs":
+      - generic: keyboard_arrow_right
+      - paragraph: Demo or synthetic risk inputs
+    - paragraph: GIS request
+    - textbox "GIS request":
+      - /placeholder: Nearest hospital from Nablus
+    - generic "Risk, ranking and evidence options":
+      - generic: keyboard_arrow_right
+      - paragraph: Risk, ranking and evidence options
+    - paragraph: Facility class
+    - combobox "Facility class"
+    - button "Open":
+    - checkbox "Show an alternate route if available" [checked]
+    - paragraph: Show an alternate route if available
+    - button "Run GIS request":
+      - paragraph: Run GIS request
+    - button "Show coverage gaps" [active]:
+      - paragraph: Show coverage gaps
+    - button "Compare road closure":
+      - paragraph: Compare road closure
+    - button "Analyze access risk":
+      - paragraph: Analyze access risk
+    - button "Rank candidate centres":
+      - paragraph: Rank candidate centres
+    - heading "Ask GIS" [level=3]:
+      - text: Ask GIS
+      - link "Link to heading":
+        - /url: "#ask-gis"
+    - paragraph: Ask in Arabic or English. Questions go to a language-model provider. Keep personal details out of questions and use only demo or synthetic risk records.
+    - paragraph: Ask GIS question
+    - textbox "Ask GIS question":
+      - /placeholder: وين أقرب مستشفى من نابلس؟
+    - button "Ask GIS":
+      - paragraph: Ask GIS
+    - button "New GIS chat":
+      - paragraph: New GIS chat
+    - paragraph: "GIS context · West Bank health baseline · نابْلُس (35.26008, 32.22176) · Modelled road-network time · 2017 population · Sources: West Bank community points and 2017 population, West Bank community census boundaries, 2017"
+    - heading "Emergency coverage gaps" [level=3]:
+      - text: Emergency coverage gaps
+      - link "Link to heading":
+        - /url: "#emergency-coverage-gaps"
+    - paragraph: Coverage threshold (minutes)
+    - radiogroup "Coverage threshold (minutes)":
+      - radio "10" [checked]
+      - paragraph: "10"
+      - radio "20"
+      - paragraph: "20"
+      - radio "30"
+      - paragraph: "30"
+    - paragraph: Within threshold
+    - paragraph: "455"
+    - paragraph: Over threshold
+    - paragraph: "188"
+    - paragraph: Unreachable on network
+    - paragraph: "46"
+    - paragraph: Unassessed (snap too far)
+    - paragraph: "161"
+    - paragraph: Baseline reviewed 2026-12-14 · Population reference 2017 · WGS84 community points (EPSG:4326)
+    - alert:
+      - paragraph: Estimated origin-to-centre travel times use assumed road speeds and directions. Facility availability is unknown. Communities beyond the 500 m road-network snap limit are unassessed.
+    - button "Show/hide columns":
+    - button "Download as CSV":
+    - button "Search":
+    - button "Fullscreen":
+    - checkbox "Show reachable road segments"
+    - paragraph: Show reachable road segments
+    - generic "Retrieved evidence":
+      - generic: keyboard_arrow_right
+      - paragraph: Retrieved evidence
+    - generic "Cited documents":
+      - generic: keyboard_arrow_right
+      - paragraph: Cited documents
+    - checkbox "Localities" [checked]
+    - paragraph: Localities
+    - checkbox "Routes" [checked]
+    - paragraph: Routes
+    - checkbox "Route endpoints" [checked]
+    - paragraph: Route endpoints
+    - paragraph: Teal · Within threshold | Amber · Over threshold | Red · Unreachable on network | Grey · Unassessed (snap too far)
+    - paragraph: Community identifiers are source-derived; do not infer missing population values.
+    - alert:
+      - paragraph: Historical population only; do not present as a current estimate.
+- link:
+  - /url: https://streamlit.io/cloud
+- link "App Creator Avatar":
+  - /url: https://share.streamlit.io/user/hamzahbisheh2006-ship-it
+  - img "App Creator Avatar"
+- iframe

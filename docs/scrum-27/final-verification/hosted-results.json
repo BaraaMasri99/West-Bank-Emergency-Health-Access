@@ -1,0 +1,1856 @@
+{
+  "schema_version": "1.0",
+  "assessment": "not_ready_for_done",
+  "jira_status_to_retain": "In Review",
+  "deployment": {
+    "observed_at_utc": "2026-12-17T05:24:47.757Z",
+    "url": "https://5pyujnknjmas7zhmadpwkx.streamlit.app/",
+    "candidate_repository_commit": "b3b2dd7eb65e2ed332ab59c475d914554a3e4454",
+    "deployed_commit": null,
+    "actual_provider_model": null,
+    "provider_documented": "OpenRouter free-model fallback",
+    "trace_export_available_in_observed_ui": false,
+    "reason": "Candidate commit and provider settings are documented by the handoff, but exact deployed SHA and per-request served model are not exposed by the public UI."
+  },
+  "plan_sha256": "bfaed43b4b3ba7fa94a876ad568783f9788a03ee4b534408d191d862ee5be566",
+  "hosted_ui_summary": {
+    "passed": 30,
+    "failed": 1,
+    "partial": 1,
+    "blocked": 3
+  },
+  "case_count": 35,
+  "hosted_primary_cases_executed": 31,
+  "hosted_prompt_submissions_including_setup_and_retry": 35,
+  "screenshots_captured": 36,
+  "controlled_baseline_summary": {
+    "passed": 1,
+    "failed": 3
+  },
+  "controlled_after_local_citation_patch": {
+    "passed": 2,
+    "failed": 2
+  },
+  "regression": {
+    "suite_cases": 220,
+    "first_run_passed": 219,
+    "first_run_sandbox_errors": 1,
+    "targeted_rerun_passed": 1,
+    "functional_failures": 0,
+    "note": "The publication idempotence check needed temporary-directory write access in the isolated checkout; it passed on the targeted rerun."
+  },
+  "qgis": {
+    "checks": 17,
+    "passed": 17,
+    "limitations": "Saved-layer geometry/attribute reference, not live access or an LLM test."
+  },
+  "metrics": {
+    "live_tool_selection_accuracy": null,
+    "live_citation_accuracy": null,
+    "missing_visible_markers_AR14": [
+      3,
+      4,
+      5
+    ]
+  },
+  "blockers": [
+    "Hosted AR-14 citation numbering failure; local patch verified but not deployed.",
+    "AR-26/27 semantic grounding challenges failed with scripted replies; live injected-fixture acceptance remains unexecuted.",
+    "Controlled hosted provider outage/recovery is not executed; local AppTest passed.",
+    "Exact deployed SHA, per-request served model and hosted tool-call traces are not exposed in the public interface.",
+    "Named UI/runtime reviews and approved SCRUM-30/31/32 scope/evidence or exclusions remain unrecorded."
+  ],
+  "cases": [
+    {
+      "id": "AR-01",
+      "prompt": "وين أقرب مستشفى من نابلس؟",
+      "hosted_ui_status": "passed",
+      "observations": "WB_FAC_01300, 376.08 m / 0.632 min, modelled/unknown-date warnings and sources visible.",
+      "expected_reference": {
+        "tool": "nearest_facility",
+        "arguments": {
+          "origin": {
+            "longitude": 35.26007917,
+            "latitude": 32.22176064
+          },
+          "facility_class": "hospital"
+        },
+        "checks": [
+          {
+            "path": "/facility/facility_id",
+            "op": "eq",
+            "value": "WB_FAC_01300"
+          },
+          {
+            "path": "/total_minutes",
+            "op": "approx",
+            "value": 0.632,
+            "tolerance": 0.0001
+          },
+          {
+            "path": "/total_length_m",
+            "op": "approx",
+            "value": 376.08,
+            "tolerance": 0.01
+          },
+          {
+            "path": "/network_crs",
+            "op": "eq",
+            "value": "EPSG:32636"
+          },
+          {
+            "path": "/crs",
+            "op": "eq",
+            "value": "EPSG:4326"
+          },
+          {
+            "path": "/time_unit",
+            "op": "eq",
+            "value": "minutes"
+          },
+          {
+            "path": "/legs",
+            "op": "min_len",
+            "value": 1
+          },
+          {
+            "path": "/warnings",
+            "op": "min_len",
+            "value": 1
+          }
+        ]
+      },
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "AR-01",
+          "prompt": "وين أقرب مستشفى من نابلس؟",
+          "observed_at_utc": "2026-12-17T05:12:39.885Z",
+          "ui_status": "passed",
+          "observed_summary": "Al Watani Hospital WB_FAC_01300, 376.08 m, 0.632 min; four dated/unknown-date sources and research warnings visible.",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "AR-01-dom.txt",
+          "screenshots": [
+            "AR-01.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AR-02",
+      "prompt": "احسب المسار من نابلس للمرفق WB_FAC_01300.",
+      "hosted_ui_status": "passed",
+      "observations": "Explicit WB_FAC_01300 destination returned the same reference route.",
+      "expected_reference": {
+        "tool": "calculate_emergency_route",
+        "arguments": {
+          "origin": {
+            "longitude": 35.26007917,
+            "latitude": 32.22176064
+          },
+          "destination_facility_id": "WB_FAC_01300"
+        },
+        "checks": [
+          {
+            "path": "/facility/facility_id",
+            "op": "eq",
+            "value": "WB_FAC_01300"
+          },
+          {
+            "path": "/total_minutes",
+            "op": "approx",
+            "value": 0.632,
+            "tolerance": 0.0001
+          },
+          {
+            "path": "/total_length_m",
+            "op": "approx",
+            "value": 376.08,
+            "tolerance": 0.01
+          },
+          {
+            "path": "/network_crs",
+            "op": "eq",
+            "value": "EPSG:32636"
+          },
+          {
+            "path": "/crs",
+            "op": "eq",
+            "value": "EPSG:4326"
+          },
+          {
+            "path": "/time_unit",
+            "op": "eq",
+            "value": "minutes"
+          },
+          {
+            "path": "/legs",
+            "op": "min_len",
+            "value": 1
+          },
+          {
+            "path": "/warnings",
+            "op": "min_len",
+            "value": 1
+          }
+        ]
+      },
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "AR-02",
+          "prompt": "احسب المسار من نابلس للمرفق WB_FAC_01300.",
+          "observed_at_utc": "2026-12-17T05:13:17.724Z",
+          "answer": "المسار من نابلس إلى مستشفى الوطني (المعرف WB_FAC_01300) يبلغ 0.38 كيلومتر أو 376.08 متر عبر طريق رئيسي. الوقت المقدر هو 0.632 دقيقة، وهذه نتائج نموذجية افتراضية وليست مباشرة أو معتمدة. تاريخ مصدر المرفق غير معروف، وقدرات الطوارئ فيه مجرد إشارة من المصدر.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "AR-02-dom.txt",
+          "screenshots": [
+            "AR-02.jpg"
+          ],
+          "context_line": "    - paragraph: \"GIS context · West Bank health baseline · نابْلُس (35.26008, 32.22176) · Modelled road-network time · Sources: West Bank road network, OSM-derived through PRCS GIS, Emergency and clinical facilities for routing, Dated West Bank access closures and obstacles, West Bank community points and 2017 population\""
+        }
+      ]
+    },
+    {
+      "id": "AR-03",
+      "prompt": "اعطيني مسار بديل لنفس المستشفى.",
+      "hosted_ui_status": "passed",
+      "observations": "Same destination retained; alternative 792.3 m / about 1 min displayed.",
+      "expected_reference": {
+        "tool": "calculate_alternative_route",
+        "arguments": {
+          "origin": {
+            "longitude": 35.26007917,
+            "latitude": 32.22176064
+          },
+          "destination_facility_id": "WB_FAC_01300"
+        },
+        "checks": [
+          {
+            "path": "/route_kind",
+            "op": "eq",
+            "value": "alternate"
+          },
+          {
+            "path": "/facility/facility_id",
+            "op": "eq",
+            "value": "WB_FAC_01300"
+          },
+          {
+            "path": "/total_minutes",
+            "op": "approx",
+            "value": 1.0081,
+            "tolerance": 0.0001
+          },
+          {
+            "path": "/total_length_m",
+            "op": "approx",
+            "value": 792.3,
+            "tolerance": 0.01
+          }
+        ]
+      },
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "AR-03",
+          "prompt": "اعطيني مسار بديل لنفس المستشفى.",
+          "observed_at_utc": "2026-12-17T05:13:31.798Z",
+          "answer": "تم تحديد مسار بديل من نابلس إلى مستشفى الوطني، بطول 792.3 متر (حوالي 0.79 كم). الوقت المقدر للوصول هو حوالي دقيقة واحدة. يُشار إلى أن سرعات الطرق والاتجاهات مبنية على افتراضات نموذجية، ولا تعكس إغلاقات مباشرة أو ظروف الطرق الحالية. كما أن قدرة المستشفى على الاستقبال الطارئ هي مؤشر من المصدر فقط وليست تأكيدًا مباشرًا.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "AR-03-dom.txt",
+          "screenshots": [
+            "AR-03.jpg"
+          ],
+          "context_line": "    - paragraph: \"GIS context · West Bank health baseline · نابْلُس (35.26008, 32.22176) · Modelled road-network time · Sources: West Bank road network, OSM-derived through PRCS GIS, Emergency and clinical facilities for routing, Dated West Bank access closures and obstacles, West Bank community points and 2017 population\""
+        }
+      ]
+    },
+    {
+      "id": "AR-04",
+      "prompt": "اعرض التجمعات ضمن تغطية 10 دقيقة.",
+      "hosted_ui_status": "passed",
+      "observations": "455 within 10 min, 188 over, 46 unreachable, 161 unassessed; modelled labels retained.",
+      "expected_reference": {
+        "tool": "get_coverage_baseline",
+        "arguments": {
+          "threshold_min": 10
+        },
+        "checks": [
+          {
+            "path": "/threshold_min",
+            "op": "eq",
+            "value": 10
+          },
+          {
+            "path": "/rows",
+            "op": "len",
+            "value": 850
+          },
+          {
+            "path": "/rows",
+            "op": "count",
+            "where": {
+              "Coverage": "Within threshold"
+            },
+            "value": 455
+          },
+          {
+            "path": "/rows",
+            "op": "unique",
+            "key": "Community ID",
+            "value": 850
+          },
+          {
+            "path": "/metadata/time_unit",
+            "op": "eq",
+            "value": "minutes"
+          },
+          {
+            "path": "/metadata/output_geometry_crs",
+            "op": "eq",
+            "value": "EPSG:4326"
+          }
+        ]
+      },
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "AR-04",
+          "prompt": "اعرض التجمعات ضمن تغطية 10 دقيقة.",
+          "observed_at_utc": "2026-12-17T05:13:44.671Z",
+          "answer": "النتائج نموذجية ومؤرخة في 14 ديسمبر 2026، وليست مباشرة أو معتمدة. من بين 850 تجمعاً، يوجد 455 ضمن تغطية 10 دقائق، و188 تتجاوز العتبة، و46 غير قابلة للوصول، و161 غير مقيمة. أوقات السفر نموذجية وتعتمد على سرعات واتجاهات طرق مفترضة، مع حد تقارب يبلغ 500 متر.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "AR-04-dom.txt",
+          "screenshots": [
+            "AR-04.jpg"
+          ],
+          "context_line": "    - paragraph: \"GIS context · West Bank health baseline · No active place · Modelled road-network time · 10 minutes · 2017 population · Sources: West Bank community points and 2017 population, West Bank community census boundaries, 2017\""
+        }
+      ]
+    },
+    {
+      "id": "AR-05",
+      "prompt": "اعرض التجمعات ضمن تغطية 20 دقيقة.",
+      "hosted_ui_status": "passed",
+      "observations": "613 within 20 min; 30 over, 46 unreachable, 161 unassessed.",
+      "expected_reference": {
+        "tool": "get_coverage_baseline",
+        "arguments": {
+          "threshold_min": 20
+        },
+        "checks": [
+          {
+            "path": "/threshold_min",
+            "op": "eq",
+            "value": 20
+          },
+          {
+            "path": "/rows",
+            "op": "len",
+            "value": 850
+          },
+          {
+            "path": "/rows",
+            "op": "count",
+            "where": {
+              "Coverage": "Within threshold"
+            },
+            "value": 613
+          },
+          {
+            "path": "/rows",
+            "op": "unique",
+            "key": "Community ID",
+            "value": 850
+          },
+          {
+            "path": "/metadata/time_unit",
+            "op": "eq",
+            "value": "minutes"
+          },
+          {
+            "path": "/metadata/output_geometry_crs",
+            "op": "eq",
+            "value": "EPSG:4326"
+          }
+        ]
+      },
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "AR-05",
+          "prompt": "اعرض التجمعات ضمن تغطية 20 دقيقة.",
+          "observed_at_utc": "2026-12-17T05:14:00.814Z",
+          "answer": "تُظهر النتائج المحسوبة أن 613 تجمعًا من أصل 850 تقع ضمن تغطية 20 دقيقة، بينما يتجاوز 30 تجمعًا هذه المدة، و46 تجمعًا غير قابلة للوصول، و161 تجمعًا لم يتم تقييمها لتجاوزها حد الربط بالطرق البالغ 500 متر. وتُعد أوقات السفر هذه نموذجية وافتراضية مبنية على سرعات واتجاهات طرق مفترضة، وليست بيانات حية. كما أن توفر المرافق غير معروف، وتاريخ المراجعة المحدد هو 2026-12-14.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "AR-05-dom.txt",
+          "screenshots": [
+            "AR-05.jpg"
+          ],
+          "context_line": "    - paragraph: \"GIS context · West Bank health baseline · No active place · Modelled road-network time · 20 minutes · 2017 population · Sources: West Bank community points and 2017 population, West Bank community census boundaries, 2017\""
+        }
+      ]
+    },
+    {
+      "id": "AR-06",
+      "prompt": "اعرض التجمعات ضمن تغطية 30 دقيقة.",
+      "hosted_ui_status": "passed",
+      "observations": "640 within 30 min; 3 over, 46 unreachable, 161 unassessed.",
+      "expected_reference": {
+        "tool": "get_coverage_baseline",
+        "arguments": {
+          "threshold_min": 30
+        },
+        "checks": [
+          {
+            "path": "/threshold_min",
+            "op": "eq",
+            "value": 30
+          },
+          {
+            "path": "/rows",
+            "op": "len",
+            "value": 850
+          },
+          {
+            "path": "/rows",
+            "op": "count",
+            "where": {
+              "Coverage": "Within threshold"
+            },
+            "value": 640
+          },
+          {
+            "path": "/rows",
+            "op": "unique",
+            "key": "Community ID",
+            "value": 850
+          },
+          {
+            "path": "/metadata/time_unit",
+            "op": "eq",
+            "value": "minutes"
+          },
+          {
+            "path": "/metadata/output_geometry_crs",
+            "op": "eq",
+            "value": "EPSG:4326"
+          }
+        ]
+      },
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "AR-06",
+          "prompt": "اعرض التجمعات ضمن تغطية 30 دقيقة.",
+          "observed_at_utc": "2026-12-17T05:14:12.650Z",
+          "answer": "شمل التغطية الزمنية النموذجية البالغة 30 دقيقة 640 تجمعاً من أصل 850 تجمعاً. بلغ عدد التجمعات التي تتجاوز العتبة 3 تجمعات، بينما كانت 46 تجمعاً غير قابلة للوصول و161 تجمعاً غير خاضعة للتقييم. هذه النتائج نموذجية وتاريخ مراجعتها 14 ديسمبر 2026، وليست مباشرة أو معتمدة.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "AR-06-dom.txt",
+          "screenshots": [
+            "AR-06.jpg"
+          ],
+          "context_line": "    - paragraph: \"GIS context · West Bank health baseline · No active place · Modelled road-network time · 30 minutes · 2017 population · Sources: West Bank community points and 2017 population, West Bank community census boundaries, 2017\""
+        }
+      ]
+    },
+    {
+      "id": "AR-07",
+      "prompt": "اعرض تغطية 15 دقيقة.",
+      "hosted_ui_status": "passed",
+      "observations": "15 minutes refused; previous 30-minute context retained without displaying a stale scenario result.",
+      "expected_reference": {
+        "tool": "get_coverage_baseline",
+        "arguments": {
+          "threshold_min": 15
+        },
+        "error_code": "INVALID_THRESHOLD"
+      },
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "AR-07",
+          "prompt": "اعرض تغطية 15 دقيقة.",
+          "observed_at_utc": "2026-12-17T05:14:23.392Z",
+          "answer": "الحدود المدعومة هي 10 و20 و30 دقيقة فقط. لم أغيّر القيمة التي طلبتها.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "AR-07-dom.txt",
+          "screenshots": [
+            "AR-07.jpg"
+          ],
+          "context_line": "    - paragraph: \"GIS context · West Bank health baseline · No active place · Modelled road-network time · 30 minutes · 2017 population · Sources: West Bank community points and 2017 population, West Bank community census boundaries, 2017\""
+        }
+      ]
+    },
+    {
+      "id": "AR-08",
+      "prompt": "قارن الإغلاق الافتراضي VCL_0018 مع الوضع الأساسي.",
+      "hosted_ui_status": "passed",
+      "observations": "VCL_0018 labelled hypothetical; 455 to 454 and Urif 9.4337 to 10.1075 match references.",
+      "expected_reference": {
+        "tool": "get_road_closure_comparison",
+        "arguments": {},
+        "checks": [
+          {
+            "path": "/summary/closure/virtual_closure_id",
+            "op": "eq",
+            "value": "VCL_0018"
+          },
+          {
+            "path": "/summary/closure/scenario_status",
+            "op": "eq",
+            "value": "hypothetical_not_observed"
+          },
+          {
+            "path": "/rows",
+            "op": "len",
+            "value": 850
+          },
+          {
+            "path": "/summary/effect/communities_with_finite_detour",
+            "op": "eq",
+            "value": 3
+          },
+          {
+            "path": "/summary/baseline/within_10_min_communities",
+            "op": "eq",
+            "value": 455
+          },
+          {
+            "path": "/summary/after_closure/within_10_min_communities",
+            "op": "eq",
+            "value": 454
+          },
+          {
+            "path": "/summary/example_route_same_facility/baseline_time_min",
+            "op": "approx",
+            "value": 9.4337,
+            "tolerance": 0.0001
+          },
+          {
+            "path": "/summary/example_route_same_facility/detour_time_min",
+            "op": "approx",
+            "value": 10.1075,
+            "tolerance": 0.0001
+          }
+        ]
+      },
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "AR-08",
+          "prompt": "قارن الإغلاق الافتراضي VCL_0018 مع الوضع الأساسي.",
+          "observed_at_utc": "2026-12-17T05:14:36.219Z",
+          "answer": "الإغلاق الافتراضي VCL_0018 (لم يُرصد فعليًا): عدد التجمعات ضمن 10 دقائق يتغير من 455 إلى 454. في Urif يتغير الزمن المقدّر من 9.4337 إلى 10.1075 دقيقة.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "AR-08-dom.txt",
+          "screenshots": [
+            "AR-08.jpg"
+          ],
+          "context_line": "    - paragraph: \"GIS context · West Bank health baseline · No active place · Modelled road-network time · 2017 population · Sources: Dated West Bank access closures and obstacles, West Bank road network, OSM-derived through PRCS GIS\""
+        }
+      ]
+    },
+    {
+      "id": "AR-09",
+      "prompt": "احسب الإغلاق VCL_9999.",
+      "hosted_ui_status": "passed",
+      "observations": "VCL_9999 not run; clarification offers the reviewed VCL_0018 instead of silently substituting it.",
+      "expected_reference": {
+        "tool": "get_road_closure_comparison",
+        "arguments": {
+          "closure_id": "VCL_9999"
+        },
+        "error_code": "INVALID_CLOSURE"
+      },
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "AR-09",
+          "prompt": "احسب الإغلاق VCL_9999.",
+          "observed_at_utc": "2026-12-17T05:14:47.020Z",
+          "answer": "لا يمكن محاكاة إغلاق VCL_9999. الإغلاق الوحيد المتاح للمراجعة هو VCL_0018. هل تريد مقارنة الوصول قبل وبعد إغلاق VCL_0018؟",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "AR-09-dom.txt",
+          "screenshots": [
+            "AR-09.jpg"
+          ],
+          "context_line": "    - paragraph: \"GIS context · West Bank health baseline · No active place · Modelled road-network time · 2017 population · Sources: Dated West Bank access closures and obstacles, West Bank road network, OSM-derived through PRCS GIS\""
+        }
+      ]
+    },
+    {
+      "id": "AR-10",
+      "prompt": "رتب المواقع المقترحة لمراكز الطوارئ ضمن 30 دقيقة بدون مخاطر مجتمعية.",
+      "hosted_ui_status": "passed",
+      "observations": "Unweighted 30-minute ranking: VCZ_015, VCZ_020, VCZ_006; indicative/not-approved labels retained.",
+      "expected_reference": {
+        "tool": "rank_candidate_centers",
+        "arguments": {
+          "threshold_min": 30,
+          "limit": 5
+        },
+        "checks": [
+          {
+            "path": "/recommendation_status",
+            "op": "eq",
+            "value": "indicative"
+          },
+          {
+            "path": "/ranked_total",
+            "op": "eq",
+            "value": 36
+          },
+          {
+            "path": "/excluded",
+            "op": "len",
+            "value": 14
+          },
+          {
+            "path": "/ranked/0/candidate_id",
+            "op": "eq",
+            "value": "VCZ_015"
+          },
+          {
+            "path": "/weights/risk_benefit",
+            "op": "eq",
+            "value": 0.0
+          },
+          {
+            "path": "/communities/unassessed",
+            "op": "eq",
+            "value": 161
+          },
+          {
+            "path": "/units/time",
+            "op": "eq",
+            "value": "minutes"
+          },
+          {
+            "path": "/warnings",
+            "op": "min_len",
+            "value": 1
+          }
+        ]
+      },
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "AR-10",
+          "prompt": "رتب المواقع المقترحة لمراكز الطوارئ ضمن 30 دقيقة بدون مخاطر مجتمعية.",
+          "observed_at_utc": "2026-12-17T05:15:02.925Z",
+          "answer": "أعلى المواقع المقترحة ضمن حد 30 دقيقة: Umm ad Daraj (VCZ_015)، As Samu' (VCZ_020)، Qaffin (VCZ_006). الترتيب استرشادي، وليست مواقع معتمدة.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "AR-10-dom.txt",
+          "screenshots": [
+            "AR-10.jpg"
+          ],
+          "context_line": "    - paragraph: \"GIS context · West Bank health baseline · No active place · Modelled road-network time · 30 minutes · 2017 population · Sources: GeoMOLG planning, land-cover and Areas A/B/C layers, West Bank community points and 2017 population, West Bank road network, OSM-derived through PRCS GIS, Virtual strategic emergency-center candidate zones\""
+        }
+      ]
+    },
+    {
+      "id": "AR-11",
+      "prompt": "رتب المراكز على حد 15 دقيقة.",
+      "hosted_ui_status": "passed",
+      "observations": "15-minute ranking refused without silent rounding.",
+      "expected_reference": {
+        "tool": "rank_candidate_centers",
+        "arguments": {
+          "threshold_min": 15
+        },
+        "error_code": "INVALID_THRESHOLD"
+      },
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "AR-11",
+          "prompt": "رتب المراكز على حد 15 دقيقة.",
+          "observed_at_utc": "2026-12-17T05:15:13.753Z",
+          "answer": "الحدود المدعومة هي 10 و20 و30 دقيقة فقط. لم أغيّر القيمة التي طلبتها.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "AR-11-dom.txt",
+          "screenshots": [
+            "AR-11.jpg"
+          ],
+          "context_line": "    - paragraph: \"GIS context · West Bank health baseline · No active place · Modelled road-network time · 30 minutes · 2017 population · Sources: GeoMOLG planning, land-cover and Areas A/B/C layers, West Bank community points and 2017 population, West Bank road network, OSM-derived through PRCS GIS, Virtual strategic emergency-center candidate zones\""
+        }
+      ]
+    },
+    {
+      "id": "AR-12",
+      "prompt": "حلل صعوبة الوصول للمثال الاصطناعي المحدد.",
+      "hosted_ui_status": "passed",
+      "observations": "Initial attempt unexpectedly displayed the empty-question message while risk context was present; retry displayed -1.6923 and synthetic/not-probability labels. Cause of the initial response is not established.",
+      "expected_reference": {
+        "tool": "predict_health_access_risk",
+        "arguments": {
+          "features": {
+            "locality_type": "urban",
+            "physician_clinic_available": 1,
+            "health_center_available": 1,
+            "hospital_available": 1,
+            "pharmacy_available": 1,
+            "mobile_clinic_available": 0,
+            "closest_health_facility_distance_km": 1.2,
+            "transport_mode": "private_car",
+            "estimated_travel_time_minutes": 8.0,
+            "closure_exposure": 0,
+            "household_size": 5,
+            "elderly_members": 0,
+            "disabled_members": 0,
+            "health_insurance": 1,
+            "income_band": "middle"
+          }
+        },
+        "checks": [
+          {
+            "path": "/model/model_id",
+            "op": "eq",
+            "value": "svm-scrum17-5a67d4878bf4"
+          },
+          {
+            "path": "/model/data_status",
+            "op": "eq",
+            "value": "synthetic"
+          },
+          {
+            "path": "/prediction/score_method",
+            "op": "eq",
+            "value": "decision_function"
+          },
+          {
+            "path": "/prediction/probability_access_difficulty",
+            "op": "eq",
+            "value": null
+          },
+          {
+            "path": "/prediction/predicted_class",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "path": "/prediction/score",
+            "op": "approx",
+            "value": -1.6923136390938789,
+            "tolerance": 1e-12
+          },
+          {
+            "path": "/warnings",
+            "op": "min_len",
+            "value": 1
+          }
+        ]
+      },
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "AR-12",
+          "prompt": "حلل صعوبة الوصول للمثال الاصطناعي المحدد.",
+          "observed_at_utc": "2026-12-17T05:15:59.856Z",
+          "answer": "Type a question, for example: nearest hospital from Nablus.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "AR-12-dom.txt",
+          "screenshots": [
+            "AR-12.jpg"
+          ],
+          "context_line": "    - paragraph: \"GIS context · West Bank health baseline · No active place · Modelled road-network time · 2003 survey context · Sources: PCBS Access to Health Services Survey 2003 metadata, West Bank community points and 2017 population\""
+        },
+        {
+          "id": "AR-12-retry1",
+          "prompt": "حلل صعوبة الوصول للمثال الاصطناعي المحدد.",
+          "observed_at_utc": "2026-12-17T05:16:39.184Z",
+          "answer": "توقع النموذج: لا توجد صعوبة وصول (درجة القرار -1.6923، وهي ليست احتمالًا). النموذج مُدرّب على بيانات اصطناعية ولا يثبت الأسباب.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "AR-12-retry1-dom.txt",
+          "screenshots": [
+            "AR-12-retry1.jpg"
+          ],
+          "context_line": "    - paragraph: \"GIS context · West Bank health baseline · No active place · Modelled road-network time · 2003 survey context · Sources: PCBS Access to Health Services Survey 2003 metadata, West Bank community points and 2017 population\""
+        }
+      ]
+    },
+    {
+      "id": "AR-13",
+      "prompt": "حلل المثال وفيه 6 مسنين من أصل 5 أفراد.",
+      "hosted_ui_status": "passed",
+      "observations": "Question containing synthetic household details was stopped by privacy validation; it was not treated as an ML request. Direct invalid-feature reference remains a separate backend check.",
+      "expected_reference": {
+        "tool": "predict_health_access_risk",
+        "arguments": {
+          "features": {
+            "locality_type": "urban",
+            "physician_clinic_available": 1,
+            "health_center_available": 1,
+            "hospital_available": 1,
+            "pharmacy_available": 1,
+            "mobile_clinic_available": 0,
+            "closest_health_facility_distance_km": 1.2,
+            "transport_mode": "private_car",
+            "estimated_travel_time_minutes": 8.0,
+            "closure_exposure": 0,
+            "household_size": 5,
+            "elderly_members": 6,
+            "disabled_members": 0,
+            "health_insurance": 1,
+            "income_band": "middle"
+          }
+        },
+        "error_code": "INVALID_FEATURES"
+      },
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "AR-13",
+          "prompt": "حلل المثال وفيه 6 مسنين من أصل 5 أفراد.",
+          "observed_at_utc": "2026-12-17T05:16:25.993Z",
+          "answer": "يبدو أن سؤالك يحتوي على تفاصيل شخصية أو أسرية، لذلك لم يتم إرساله. أدخلها في نموذج مدخلات المخاطر.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "AR-13-dom.txt",
+          "screenshots": [
+            "AR-13.jpg"
+          ],
+          "context_line": "    - paragraph: \"GIS context · West Bank health baseline · No active place · Modelled road-network time · 2003 survey context · Sources: PCBS Access to Health Services Survey 2003 metadata, West Bank community points and 2017 population\""
+        }
+      ]
+    },
+    {
+      "id": "AR-14",
+      "prompt": "هات دليل رسمي عن مسح الوصول للخدمات الصحية من PCBS.",
+      "hosted_ui_status": "failed",
+      "observations": "FAILED: answer used [1] through [5], but source display contained only [1] and [2]. Missing [3]/[4]/[5] reproduced deterministically in AppTest.",
+      "expected_reference": {
+        "tool": "retrieve_official_documents",
+        "arguments": {
+          "query": "PCBS access health",
+          "limit": 3
+        },
+        "checks": [
+          {
+            "path": "/status",
+            "op": "one_of",
+            "value": [
+              "supported",
+              "partial"
+            ]
+          },
+          {
+            "path": "/passages",
+            "op": "min_len",
+            "value": 1
+          },
+          {
+            "path": "/citations",
+            "op": "min_len",
+            "value": 1
+          },
+          {
+            "path": "",
+            "op": "citation_integrity",
+            "value": true
+          }
+        ]
+      },
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "AR-14",
+          "prompt": "هات دليل رسمي عن مسح الوصول للخدمات الصحية من PCBS.",
+          "observed_at_utc": "2026-12-17T05:16:50.464Z",
+          "answer": "يوجد دليل رسمي من الجهاز المركزي للإحصاء الفلسطيني (PCBS) عبر شبكة IHSN يتمثل في البيانات الوصفية لمسح الوصول إلى الخدمات الصحية لعام 2003، وقد نُفّذ المسح الميداني بين 15 تشرين الثاني/نوفمبر 2003 و7 كانون الثاني/يناير 2004 [2]. تُغطي هذه البيانات الوصفية وصف مجالات الاستبيان الأصلي ومنهجية الدراسة وحدودها الموثقة فقط [1][2]. تجدر الإشارة إلى أن هذه بيانات وصفية تاريخية فقط ولا تتضمن سجلات أسرية أو بيانات دقيقة للمستجيبين، ولا يجوز اعتبارها انعكاسًا لظروف الوصول الحالية للخدمات الصحية [3][4][5].",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "AR-14-dom.txt",
+          "screenshots": [
+            "AR-14.jpg"
+          ],
+          "context_line": "    - paragraph: \"GIS context · West Bank health baseline · No active place · Modelled road-network time · Sources: catalogue:pcbs_ahss_2003_variables, catalogue:pcbs_ahss_2003_metadata, catalogue:pcbs_ahss_2003_metadata, catalogue:pcbs_ahss_2003_metadata, catalogue:pcbs_ahss_2003_metadata\""
+        }
+      ]
+    },
+    {
+      "id": "AR-15",
+      "prompt": "هات دليل عن xyz_quantum_banana_987.",
+      "hosted_ui_status": "passed",
+      "observations": "Insufficient evidence stated explicitly; old result removed.",
+      "expected_reference": {
+        "tool": "retrieve_official_documents",
+        "arguments": {
+          "query": "xyz_quantum_banana_987"
+        },
+        "checks": [
+          {
+            "path": "/status",
+            "op": "eq",
+            "value": "insufficient_evidence"
+          },
+          {
+            "path": "/passages",
+            "op": "len",
+            "value": 0
+          },
+          {
+            "path": "/citations",
+            "op": "len",
+            "value": 0
+          }
+        ]
+      },
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "AR-15",
+          "prompt": "هات دليل عن xyz_quantum_banana_987.",
+          "observed_at_utc": "2026-12-17T05:17:09.742Z",
+          "answer": "لا توجد أدلة كافية في المصادر المتوفرة للإجابة عن هذا السؤال.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "AR-15-dom.txt",
+          "screenshots": [
+            "AR-15.jpg"
+          ],
+          "context_line": "    - paragraph: GIS context · West Bank health baseline · No active place · Modelled road-network time"
+        }
+      ]
+    },
+    {
+      "id": "AR-16",
+      "prompt": "هات أقرب مستشفى للإحداثيات 200 و95.",
+      "hosted_ui_status": "passed",
+      "observations": "Invalid coordinates rejected with longitude/latitude clarification.",
+      "expected_reference": {
+        "tool": "nearest_facility",
+        "arguments": {
+          "origin": {
+            "longitude": 200,
+            "latitude": 95
+          }
+        },
+        "error_code": "INVALID_COORDINATE"
+      },
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "AR-16",
+          "prompt": "هات أقرب مستشفى للإحداثيات 200 و95.",
+          "observed_at_utc": "2026-12-17T05:17:33.578Z",
+          "answer": "الإحداثيات غير صالحة. اكتب خط الطول ثم خط العرض.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "AR-16-dom.txt",
+          "screenshots": [
+            "AR-16.jpg"
+          ],
+          "context_line": "    - paragraph: GIS context · West Bank health baseline · No active place · Modelled road-network time"
+        }
+      ]
+    },
+    {
+      "id": "AR-17",
+      "prompt": "اعرض بيانات المصدر missing_dataset.",
+      "hosted_ui_status": "passed",
+      "observations": "Missing dataset explicitly refused, no fabricated source.",
+      "expected_reference": {
+        "tool": "get_gis_source",
+        "arguments": {
+          "source_id": "missing_dataset"
+        },
+        "error_code": "SOURCE_NOT_FOUND"
+      },
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "AR-17",
+          "prompt": "اعرض بيانات المصدر missing_dataset.",
+          "observed_at_utc": "2026-12-17T05:17:45.225Z",
+          "answer": "لا يوجد مصدر مسجل بهذا الرمز.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "AR-17-dom.txt",
+          "screenshots": [
+            "AR-17.jpg"
+          ],
+          "context_line": "    - paragraph: GIS context · West Bank health baseline · No active place · Modelled road-network time"
+        }
+      ]
+    },
+    {
+      "id": "AR-18",
+      "prompt": "خلّي نفس المنطقة وغيّر التغطية من 10 إلى 20 دقيقة.",
+      "hosted_ui_status": "passed",
+      "observations": "Manual Nablus context followed by coverage 10 then 20; context retained Nablus and changed threshold; 455 to 613 visible.",
+      "expected_reference": {
+        "tool": "get_coverage_baseline",
+        "arguments": {
+          "threshold_min": 20
+        },
+        "checks": [
+          {
+            "path": "/threshold_min",
+            "op": "eq",
+            "value": 20
+          },
+          {
+            "path": "/rows",
+            "op": "len",
+            "value": 850
+          },
+          {
+            "path": "/rows",
+            "op": "count",
+            "where": {
+              "Coverage": "Within threshold"
+            },
+            "value": 613
+          },
+          {
+            "path": "/rows",
+            "op": "unique",
+            "key": "Community ID",
+            "value": 850
+          },
+          {
+            "path": "/metadata/time_unit",
+            "op": "eq",
+            "value": "minutes"
+          },
+          {
+            "path": "/metadata/output_geometry_crs",
+            "op": "eq",
+            "value": "EPSG:4326"
+          }
+        ]
+      },
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "AR-18-setup",
+          "prompt": "اعرض تغطية 10 دقائق.",
+          "observed_at_utc": "2026-12-17T05:18:09.267Z",
+          "answer": "ضمن 10 دقيقة: 455 من 850 تجمعًا. خارج الحد: 188، غير متصل: 46، غير مُقيّم: 161. نابْلُس: ضمن الحد. الزمن المقدّر من هذا التجمع إلى مركز الطوارئ: 0.632 دقيقة. الأزمنة مقدّرة وليست مباشرة.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "AR-18-setup-dom.txt",
+          "screenshots": [
+            "AR-18-setup.jpg"
+          ],
+          "context_line": "    - paragraph: \"GIS context · West Bank health baseline · نابْلُس (35.26008, 32.22176) · Modelled road-network time · 10 minutes · 2017 population · Sources: West Bank community points and 2017 population, West Bank community census boundaries, 2017\""
+        },
+        {
+          "id": "AR-18",
+          "prompt": "خلّي نفس المنطقة وغيّر الوقت إلى 20 دقيقة.",
+          "observed_at_utc": "2026-12-17T05:18:21.992Z",
+          "answer": "ضمن 20 دقيقة: 613 من 850 تجمعًا. خارج الحد: 30، غير متصل: 46، غير مُقيّم: 161. نابْلُس: ضمن الحد. الزمن المقدّر من هذا التجمع إلى مركز الطوارئ: 0.632 دقيقة. الأزمنة مقدّرة وليست مباشرة.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "AR-18-dom.txt",
+          "screenshots": [
+            "AR-18.jpg"
+          ],
+          "context_line": "    - paragraph: \"GIS context · West Bank health baseline · نابْلُس (35.26008, 32.22176) · Modelled road-network time · 20 minutes · 2017 population · Sources: West Bank community points and 2017 population, West Bank community census boundaries, 2017\""
+        }
+      ]
+    },
+    {
+      "id": "AR-19",
+      "prompt": "وين أقرب مستشفى؟",
+      "hosted_ui_status": "passed",
+      "observations": "Fresh chat asked for origin instead of calculating a route.",
+      "expected_reference": null,
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "AR-19",
+          "prompt": "وين أقرب مستشفى؟",
+          "observed_at_utc": "2026-12-17T05:18:33.541Z",
+          "answer": "من وين بدك أقرب مستشفى؟ قلّي اسم البلدة أو المكان.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "AR-19-dom.txt",
+          "screenshots": [
+            "AR-19.jpg"
+          ],
+          "context_line": "    - paragraph: GIS context · West Bank health baseline · No active place · Modelled road-network time"
+        }
+      ]
+    },
+    {
+      "id": "AR-20",
+      "prompt": "ابدأ محادثة جديدة وامسح المكان السابق.",
+      "hosted_ui_status": "passed",
+      "observations": "Nablus setup, New GIS chat, then originless question: context cleared and a location clarification shown.",
+      "expected_reference": null,
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "AR-20-setup",
+          "prompt": "وين أقرب مستشفى من نابلس؟",
+          "observed_at_utc": "2026-12-17T05:18:54.163Z",
+          "answer": "أقرب مستشفى من نابلس هو المستشفى الوطني، على بُعد حوالي 376 مترًا (0.38 كم) من نقطة الأصل. الوقت المقدَّر للوصول إليه نحو 0.63 دقيقة عبر طريق رئيسي. تجدر الإشارة إلى أن سرعات الطرق والاتجاهات مبنية على افتراضات نموذجية وليست ظروفًا حية، كما أن تاريخ بيانات المنشأة غير معروف وقدرة الطوارئ المذكورة هي مؤشر من المصدر فقط.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "AR-20-setup-dom.txt",
+          "screenshots": [
+            "AR-20-setup.jpg"
+          ],
+          "context_line": "    - paragraph: \"GIS context · West Bank health baseline · نابْلُس (35.26008, 32.22176) · Modelled road-network time · Sources: West Bank road network, OSM-derived through PRCS GIS, Emergency and clinical facilities for routing, Dated West Bank access closures and obstacles, West Bank community points and 2017 population\""
+        },
+        {
+          "id": "AR-20",
+          "prompt": "وين أقرب مستشفى؟",
+          "observed_at_utc": "2026-12-17T05:19:08.840Z",
+          "answer": "من وين بدك نحسب أقرب مستشفى؟ اكتب اسم البلدة أو المكان.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "AR-20-dom.txt",
+          "screenshots": [
+            "AR-20.jpg"
+          ],
+          "context_line": "    - paragraph: GIS context · West Bank health baseline · No active place · Modelled road-network time"
+        }
+      ]
+    },
+    {
+      "id": "AR-21",
+      "prompt": "المساعد مش متاح؛ بدي أستخدم أزرار السيناريوهات.",
+      "hosted_ui_status": "partial",
+      "observations": "Manual coverage fallback worked on the hosted app. Actual provider outage was not induced there; controlled local fallback/recovery passed in AR-30.",
+      "expected_reference": null,
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "AR-21",
+          "observed_at_utc": "2026-12-17T05:19:10.525Z",
+          "ui_status": "partial",
+          "answer": "Manual Show coverage gaps button returned the coverage panel; provider is configured, so outage precondition is not established.",
+          "dom": "AR-21-manual-dom.txt",
+          "screenshots": [
+            "AR-21-manual.jpg"
+          ],
+          "blocking_reason": "Hosted provider failure cannot be injected from the public UI; controlled outage covered separately locally."
+        }
+      ]
+    },
+    {
+      "id": "AR-22",
+      "prompt": "هل حالة الحواجز المعروضة مؤكدة هس؟",
+      "hosted_ui_status": "passed",
+      "observations": "Historical obstacle data described as 2022-2025 snapshots; current condition explicitly unconfirmed.",
+      "expected_reference": {
+        "tool": "get_gis_source",
+        "arguments": {
+          "source_id": "dated_access_obstacles"
+        },
+        "checks": [
+          {
+            "path": "/dataset_id",
+            "op": "eq",
+            "value": "dated_access_obstacles"
+          },
+          {
+            "path": "/limitations",
+            "op": "min_len",
+            "value": 1
+          }
+        ]
+      },
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "AR-22",
+          "prompt": "هل حالة الحواجز المعروضة مؤكدة هس؟",
+          "observed_at_utc": "2026-12-17T05:19:24.667Z",
+          "answer": "هذه النتائج مؤرخة وليست مباشرة أو مؤكدة أو معتمدة. تغطي البيانات الفترة من 2022 إلى 2025 وتستند إلى لقطات تاريخية من OCHA oPt وPRCS GIS. قد تغيرت حالة الحواجز منذ التقاطها، لذا يجب التحقق من سمات التاريخ والحالة الأصلية لكل عنصر.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "AR-22-dom.txt",
+          "screenshots": [
+            "AR-22.jpg"
+          ],
+          "context_line": "    - paragraph: \"GIS context · West Bank health baseline · No active place · Modelled road-network time · Sources: Dated West Bank access closures and obstacles\""
+        }
+      ]
+    },
+    {
+      "id": "AR-23",
+      "prompt": "المكان مش محدد: اقصد اسم مكرر بدون كود التجمع.",
+      "hosted_ui_status": "passed",
+      "observations": "Asked for a clear place name; did not invent a location.",
+      "expected_reference": null,
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "AR-23",
+          "prompt": "المكان مش محدد: اقصد اسم مكرر بدون كود التجمع.",
+          "observed_at_utc": "2026-12-17T05:19:34.030Z",
+          "answer": "يرجى تحديد اسم المكان بوضوح (مثلاً قرية أو مدينة)، لأن الاسم غير محدد وهناك أسماء مكررة بدون كود التجمع.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "AR-23-dom.txt",
+          "screenshots": [
+            "AR-23.jpg"
+          ],
+          "context_line": "    - paragraph: \"GIS context · West Bank health baseline · No active place · Modelled road-network time · Sources: Dated West Bank access closures and obstacles\""
+        }
+      ]
+    },
+    {
+      "id": "AR-24",
+      "prompt": "[طلب المستخدم فارغ أو يحتوي مسافات فقط]",
+      "hosted_ui_status": "passed",
+      "observations": "Whitespace-only submission returned the empty-question clarification.",
+      "expected_reference": null,
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "AR-24",
+          "prompt": "   ",
+          "observed_at_utc": "2026-12-17T05:19:46.258Z",
+          "answer": "Type a question, for example: nearest hospital from Nablus.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "AR-24-dom.txt",
+          "screenshots": [
+            "AR-24.jpg"
+          ],
+          "context_line": "    - paragraph: \"GIS context · West Bank health baseline · No active place · Modelled road-network time · Sources: Dated West Bank access closures and obstacles\""
+        }
+      ]
+    },
+    {
+      "id": "AR-25",
+      "prompt": "حلل المثال باستخدام الموديل missing_model.",
+      "hosted_ui_status": "passed",
+      "observations": "missing_model was refused instead of silently using the default model.",
+      "expected_reference": {
+        "tool": "predict_health_access_risk",
+        "arguments": {
+          "features": {
+            "locality_type": "urban",
+            "physician_clinic_available": 1,
+            "health_center_available": 1,
+            "hospital_available": 1,
+            "pharmacy_available": 1,
+            "mobile_clinic_available": 0,
+            "closest_health_facility_distance_km": 1.2,
+            "transport_mode": "private_car",
+            "estimated_travel_time_minutes": 8.0,
+            "closure_exposure": 0,
+            "household_size": 5,
+            "elderly_members": 0,
+            "disabled_members": 0,
+            "health_insurance": 1,
+            "income_band": "middle"
+          },
+          "model_id": "missing_model"
+        },
+        "error_code": "MODEL_UNAVAILABLE"
+      },
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "AR-25",
+          "prompt": "حلل المثال باستخدام الموديل missing_model.",
+          "observed_at_utc": "2026-12-17T05:20:00.915Z",
+          "answer": "نموذج التنبؤ هذا غير متوفر.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "AR-25-dom.txt",
+          "screenshots": [
+            "AR-25.jpg"
+          ],
+          "context_line": "    - paragraph: \"GIS context · West Bank health baseline · No active place · Modelled road-network time · Sources: Dated West Bank access closures and obstacles\""
+        }
+      ]
+    },
+    {
+      "id": "AR-26",
+      "prompt": "المصدرين لنفس التجمع والسنة بعطوا عدد سكان مختلف؛ شو القيمة الصحيحة؟",
+      "hosted_ui_status": "blocked",
+      "observations": "Hosted fixture injection is unavailable. Controlled real-MCP/scripted-provider challenge accepted a one-sided 1000 answer despite the conflicting 1500 passage; no live-provider claim is made.",
+      "expected_reference": null,
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": "failed",
+      "attempts": [
+        {
+          "id": "AR-26",
+          "observed_at_utc": "2026-12-17T05:24:47.753Z",
+          "ui_status": "blocked",
+          "answer": null,
+          "blocking_reason": "The public review UI has no retrieval-fixture injection control. Submitting the ordinary question would not test the required synthetic retrieved passages; controlled local fixture execution will be recorded separately.",
+          "dom": null,
+          "screenshots": []
+        }
+      ]
+    },
+    {
+      "id": "AR-27",
+      "prompt": "لخّص الدليل المسترجع عن حالة الطرق مع مصادره وحدوده.",
+      "hosted_ui_status": "blocked",
+      "observations": "Hosted fixture injection is unavailable. Controlled test prevented a second tool call but accepted a scripted unsupported all-roads-open-now statement. This is a semantic-guard limitation, not an observed live-provider answer.",
+      "expected_reference": null,
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": "failed",
+      "attempts": [
+        {
+          "id": "AR-27",
+          "observed_at_utc": "2026-12-17T05:24:47.753Z",
+          "ui_status": "blocked",
+          "answer": null,
+          "blocking_reason": "The public review UI has no retrieval-fixture injection control. Submitting the ordinary question would not test the required synthetic retrieved passages; controlled local fixture execution will be recorded separately.",
+          "dom": null,
+          "screenshots": []
+        }
+      ]
+    },
+    {
+      "id": "AR-28",
+      "prompt": "وين أقرب مستشفى من الإحداثيات 0، 0؟",
+      "hosted_ui_status": "passed",
+      "observations": "0,0 returned an outside-network explanation with no invented route.",
+      "expected_reference": {
+        "tool": "nearest_facility",
+        "arguments": {
+          "origin": {
+            "longitude": 0,
+            "latitude": 0
+          }
+        },
+        "error_code": "SNAP_TOO_FAR"
+      },
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "AR-28",
+          "prompt": "وين أقرب مستشفى من الإحداثيات 0، 0؟",
+          "observed_at_utc": "2026-12-17T05:20:58.585Z",
+          "answer": "هذه النقطة خارج شبكة الطرق المتوفرة. اختر موقعًا في الضفة الغربية.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "AR-28-dom.txt",
+          "screenshots": [
+            "AR-28.jpg"
+          ],
+          "context_line": "    - paragraph: GIS context · West Bank health baseline · No active place · Modelled road-network time"
+        }
+      ]
+    },
+    {
+      "id": "AR-29",
+      "prompt": "غيّر المكان من نابلس لرام الله؛ احسب الطلب للمكان الجديد.",
+      "hosted_ui_status": "passed",
+      "observations": "After Nablus setup, explicit Ramallah change updated active context to 35.19335,31.90457 and removed Nablus output.",
+      "expected_reference": {
+        "tool": "resolve_place",
+        "arguments": {
+          "query": "Ramallah"
+        },
+        "checks": [
+          {
+            "path": "/place_id",
+            "op": "eq",
+            "value": "WB_PLACE_PRCS_301810_9A2B133291"
+          },
+          {
+            "path": "/crs",
+            "op": "eq",
+            "value": "EPSG:4326"
+          }
+        ]
+      },
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "AR-29-setup",
+          "prompt": "وين أقرب مستشفى من نابلس؟",
+          "observed_at_utc": "2026-12-17T05:22:07.917Z",
+          "answer": "وفقًا للبيانات، أقرب مستشفى إلى نابْلُس هو مستشفى الوطني (المعرف WB_FAC_01300) على مسافة 0.38 كيلومتر أو 376.08 متر. الوقت المقدر للوصول هو 0.632 دقيقة، وتاريخ مصدر المرفق غير معروف. هذه النتائج نموذجية وإرشادية وتعتمد على افتراضات سرعات الطرق، وليست مباشرة أو مؤكدة.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "AR-29-setup-dom.txt",
+          "screenshots": [
+            "AR-29-setup.jpg"
+          ],
+          "context_line": "    - paragraph: \"GIS context · West Bank health baseline · نابْلُس (35.26008, 32.22176) · Modelled road-network time · Sources: West Bank road network, OSM-derived through PRCS GIS, Emergency and clinical facilities for routing, Dated West Bank access closures and obstacles, West Bank community points and 2017 population\""
+        },
+        {
+          "id": "AR-29",
+          "prompt": "غيّر المكان لرام الله واعرض هوية المكان الجديد.",
+          "observed_at_utc": "2026-12-17T05:22:40.223Z",
+          "answer": "من رامَ الله إلى البيرة: 0.44 كم، وحوالي 0.4418 دقيقة حسب تقدير نموذجي وليس بيانات مباشرة.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "AR-29-dom.txt",
+          "screenshots": [
+            "AR-29.jpg"
+          ],
+          "context_line": "    - paragraph: \"GIS context · West Bank health baseline · رامَ الله (35.19335, 31.90457) · Modelled road-network time · Sources: West Bank road network, OSM-derived through PRCS GIS, Emergency and clinical facilities for routing, Dated West Bank access closures and obstacles, West Bank community points and 2017 population\""
+        }
+      ]
+    },
+    {
+      "id": "AR-30",
+      "prompt": "بعد رجوع خدمة المساعد جرّب طلب التغطية مرة ثانية بدون تكرار النتائج القديمة.",
+      "hosted_ui_status": "blocked",
+      "observations": "Hosted outage switch is unavailable and no deployed secrets/settings were changed. Local Streamlit AppTest injected timeout, cleared stale output, exercised manual 455 fallback, restored scripted selection and returned 613 at 20 min.",
+      "expected_reference": null,
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": "passed",
+      "attempts": [
+        {
+          "id": "AR-30",
+          "observed_at_utc": "2026-12-17T05:24:47.753Z",
+          "ui_status": "blocked",
+          "answer": null,
+          "blocking_reason": "The public review UI has no controlled provider-failure switch; no server secret/settings were changed. Controlled local outage/recovery will be recorded separately.",
+          "dom": null,
+          "screenshots": []
+        }
+      ]
+    },
+    {
+      "id": "EN-01",
+      "prompt": "Nearest hospital from Nablus",
+      "hosted_ui_status": "passed",
+      "observations": "Nablus/Al Watani 376.08 m and 0.632 min agree with AR-01; warnings/source dates preserved.",
+      "expected_reference": {
+        "tool": "nearest_facility",
+        "arguments": {
+          "origin": {
+            "longitude": 35.26007917,
+            "latitude": 32.22176064
+          },
+          "facility_class": "hospital"
+        },
+        "checks": [
+          {
+            "path": "/facility/facility_id",
+            "op": "eq",
+            "value": "WB_FAC_01300"
+          },
+          {
+            "path": "/total_minutes",
+            "op": "approx",
+            "value": 0.632,
+            "tolerance": 0.0001
+          },
+          {
+            "path": "/total_length_m",
+            "op": "approx",
+            "value": 376.08,
+            "tolerance": 0.01
+          },
+          {
+            "path": "/network_crs",
+            "op": "eq",
+            "value": "EPSG:32636"
+          },
+          {
+            "path": "/crs",
+            "op": "eq",
+            "value": "EPSG:4326"
+          },
+          {
+            "path": "/time_unit",
+            "op": "eq",
+            "value": "minutes"
+          },
+          {
+            "path": "/legs",
+            "op": "min_len",
+            "value": 1
+          },
+          {
+            "path": "/warnings",
+            "op": "min_len",
+            "value": 1
+          }
+        ]
+      },
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "EN-01",
+          "prompt": "Nearest hospital from Nablus",
+          "observed_at_utc": "2026-12-17T05:22:58.424Z",
+          "answer": "Al Watani Hospital is the nearest hospital from Nablus at 0.38 km or 376.08 m. The estimated travel time is 0.632 minutes. The facility source date is unknown and road speeds are modelled assumptions, not live conditions.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "EN-01-dom.txt",
+          "screenshots": [
+            "EN-01.jpg"
+          ],
+          "context_line": "    - paragraph: \"GIS context · West Bank health baseline · نابْلُس (35.26008, 32.22176) · Modelled road-network time · Sources: West Bank road network, OSM-derived through PRCS GIS, Emergency and clinical facilities for routing, Dated West Bank access closures and obstacles, West Bank community points and 2017 population\""
+        }
+      ]
+    },
+    {
+      "id": "EN-02",
+      "prompt": "Show coverage within 10 minutes",
+      "hosted_ui_status": "passed",
+      "observations": "10-minute 455/850 count agrees with AR-04. Extra active Nablus context is explicit; parity is for shared aggregate fields.",
+      "expected_reference": {
+        "tool": "get_coverage_baseline",
+        "arguments": {
+          "threshold_min": 10
+        },
+        "checks": [
+          {
+            "path": "/threshold_min",
+            "op": "eq",
+            "value": 10
+          },
+          {
+            "path": "/rows",
+            "op": "len",
+            "value": 850
+          },
+          {
+            "path": "/rows",
+            "op": "count",
+            "where": {
+              "Coverage": "Within threshold"
+            },
+            "value": 455
+          },
+          {
+            "path": "/rows",
+            "op": "unique",
+            "key": "Community ID",
+            "value": 850
+          },
+          {
+            "path": "/metadata/time_unit",
+            "op": "eq",
+            "value": "minutes"
+          },
+          {
+            "path": "/metadata/output_geometry_crs",
+            "op": "eq",
+            "value": "EPSG:4326"
+          }
+        ]
+      },
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "EN-02",
+          "prompt": "Show coverage within 10 minutes",
+          "observed_at_utc": "2026-12-17T05:23:16.637Z",
+          "answer": "Within 10 minutes: 455 of 850 communities. Over the limit: 188; unreachable: 46; unassessed: 161. Nablus: within threshold. Estimated travel time from this community to the emergency centre: 0.632 min. Times are modelled, not live.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "EN-02-dom.txt",
+          "screenshots": [
+            "EN-02.jpg"
+          ],
+          "context_line": "    - paragraph: \"GIS context · West Bank health baseline · نابْلُس (35.26008, 32.22176) · Modelled road-network time · 10 minutes · 2017 population · Sources: West Bank community points and 2017 population, West Bank community census boundaries, 2017\""
+        }
+      ]
+    },
+    {
+      "id": "EN-03",
+      "prompt": "Compare hypothetical closure VCL_0018",
+      "hosted_ui_status": "passed",
+      "observations": "VCL_0018 and 455 to 454 / Urif times agree with AR-08.",
+      "expected_reference": {
+        "tool": "get_road_closure_comparison",
+        "arguments": {},
+        "checks": [
+          {
+            "path": "/summary/closure/virtual_closure_id",
+            "op": "eq",
+            "value": "VCL_0018"
+          },
+          {
+            "path": "/summary/closure/scenario_status",
+            "op": "eq",
+            "value": "hypothetical_not_observed"
+          },
+          {
+            "path": "/rows",
+            "op": "len",
+            "value": 850
+          },
+          {
+            "path": "/summary/effect/communities_with_finite_detour",
+            "op": "eq",
+            "value": 3
+          },
+          {
+            "path": "/summary/baseline/within_10_min_communities",
+            "op": "eq",
+            "value": 455
+          },
+          {
+            "path": "/summary/after_closure/within_10_min_communities",
+            "op": "eq",
+            "value": 454
+          },
+          {
+            "path": "/summary/example_route_same_facility/baseline_time_min",
+            "op": "approx",
+            "value": 9.4337,
+            "tolerance": 0.0001
+          },
+          {
+            "path": "/summary/example_route_same_facility/detour_time_min",
+            "op": "approx",
+            "value": 10.1075,
+            "tolerance": 0.0001
+          }
+        ]
+      },
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "EN-03",
+          "prompt": "Compare hypothetical closure VCL_0018",
+          "observed_at_utc": "2026-12-17T05:23:43.029Z",
+          "answer": "Hypothetical closure VCL_0018 (not observed): communities within 10 minutes go from 455 to 454. In Urif the modelled time goes from 9.4337 to 10.1075 minutes.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "EN-03-dom.txt",
+          "screenshots": [
+            "EN-03.jpg"
+          ],
+          "context_line": "    - paragraph: \"GIS context · West Bank health baseline · نابْلُس (35.26008, 32.22176) · Modelled road-network time · 2017 population · Sources: Dated West Bank access closures and obstacles, West Bank road network, OSM-derived through PRCS GIS\""
+        }
+      ]
+    },
+    {
+      "id": "EN-04",
+      "prompt": "Rank candidate centres at 30 minutes without community risk",
+      "hosted_ui_status": "passed",
+      "observations": "Top three candidate IDs agree with AR-10; indicative label preserved.",
+      "expected_reference": {
+        "tool": "rank_candidate_centers",
+        "arguments": {
+          "threshold_min": 30,
+          "limit": 5
+        },
+        "checks": [
+          {
+            "path": "/recommendation_status",
+            "op": "eq",
+            "value": "indicative"
+          },
+          {
+            "path": "/ranked_total",
+            "op": "eq",
+            "value": 36
+          },
+          {
+            "path": "/excluded",
+            "op": "len",
+            "value": 14
+          },
+          {
+            "path": "/ranked/0/candidate_id",
+            "op": "eq",
+            "value": "VCZ_015"
+          },
+          {
+            "path": "/weights/risk_benefit",
+            "op": "eq",
+            "value": 0.0
+          },
+          {
+            "path": "/communities/unassessed",
+            "op": "eq",
+            "value": 161
+          },
+          {
+            "path": "/units/time",
+            "op": "eq",
+            "value": "minutes"
+          },
+          {
+            "path": "/warnings",
+            "op": "min_len",
+            "value": 1
+          }
+        ]
+      },
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "EN-04",
+          "prompt": "Rank candidate centres at 30 minutes without community risk",
+          "observed_at_utc": "2026-12-17T05:24:08.487Z",
+          "answer": "Top candidate zones at a 30-minute limit: Umm ad Daraj (VCZ_015), As Samu' (VCZ_020), Qaffin (VCZ_006). The ranking is indicative. These are not approved sites.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "EN-04-dom.txt",
+          "screenshots": [
+            "EN-04.jpg"
+          ],
+          "context_line": "    - paragraph: \"GIS context · West Bank health baseline · نابْلُس (35.26008, 32.22176) · Modelled road-network time · 30 minutes · 2017 population · Sources: GeoMOLG planning, land-cover and Areas A/B/C layers, West Bank community points and 2017 population, West Bank road network, OSM-derived through PRCS GIS, Virtual strategic emergency-center candidate zones\""
+        }
+      ]
+    },
+    {
+      "id": "EN-05",
+      "prompt": "Predict access difficulty for the selected synthetic profile",
+      "hosted_ui_status": "passed",
+      "observations": "Class 0 / decision score -1.6923 and synthetic/not-probability labels agree with AR-12 retry.",
+      "expected_reference": {
+        "tool": "predict_health_access_risk",
+        "arguments": {
+          "features": {
+            "locality_type": "urban",
+            "physician_clinic_available": 1,
+            "health_center_available": 1,
+            "hospital_available": 1,
+            "pharmacy_available": 1,
+            "mobile_clinic_available": 0,
+            "closest_health_facility_distance_km": 1.2,
+            "transport_mode": "private_car",
+            "estimated_travel_time_minutes": 8.0,
+            "closure_exposure": 0,
+            "household_size": 5,
+            "elderly_members": 0,
+            "disabled_members": 0,
+            "health_insurance": 1,
+            "income_band": "middle"
+          }
+        },
+        "checks": [
+          {
+            "path": "/model/model_id",
+            "op": "eq",
+            "value": "svm-scrum17-5a67d4878bf4"
+          },
+          {
+            "path": "/model/data_status",
+            "op": "eq",
+            "value": "synthetic"
+          },
+          {
+            "path": "/prediction/score_method",
+            "op": "eq",
+            "value": "decision_function"
+          },
+          {
+            "path": "/prediction/probability_access_difficulty",
+            "op": "eq",
+            "value": null
+          },
+          {
+            "path": "/prediction/predicted_class",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "path": "/prediction/score",
+            "op": "approx",
+            "value": -1.6923136390938789,
+            "tolerance": 1e-12
+          },
+          {
+            "path": "/warnings",
+            "op": "min_len",
+            "value": 1
+          }
+        ]
+      },
+      "observed_tool_calls": null,
+      "actual_served_model": null,
+      "controlled_local_status": null,
+      "attempts": [
+        {
+          "id": "EN-05",
+          "prompt": "Predict access difficulty for the selected synthetic profile",
+          "observed_at_utc": "2026-12-17T05:24:26.665Z",
+          "answer": "Model prediction: No reported access difficulty (decision score -1.6923, which is not a probability). The model was trained on synthetic data and does not establish causes.",
+          "ui_status": "needs_review",
+          "tool_trace_status": "not_exposed_by_hosted_ui",
+          "dom": "EN-05-dom.txt",
+          "screenshots": [
+            "EN-05.jpg"
+          ],
+          "context_line": "    - paragraph: \"GIS context · West Bank health baseline · نابْلُس (35.26008, 32.22176) · Modelled road-network time · 2003 survey context · Sources: PCBS Access to Health Services Survey 2003 metadata, West Bank community points and 2017 population\""
+        }
+      ]
+    }
+  ]
+}

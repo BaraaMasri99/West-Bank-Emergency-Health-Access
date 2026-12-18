@@ -1,0 +1,112 @@
+- iframe [active]:
+  - link "Skip to main content":
+    - /url: "#stMain"
+  - region "Sidebar":
+    - heading "Emergency Health Access" [level=1]
+    - paragraph: Mode
+    - radiogroup "Mode":
+      - radio "Machine Learning"
+      - paragraph: Machine Learning
+      - radio "GIS" [checked]
+      - paragraph: GIS
+  - banner:
+    - button "Fork":
+      - generic: Fork
+    - button "source"
+    - button "Main menu":
+  - main:
+    - heading "GIS Assistant" [level=1]:
+      - text: GIS Assistant
+      - link "Link to heading":
+        - /url: "#gis-assistant"
+    - paragraph: Historical and modelled GIS analysis. Distances and times use the supplied road graph.
+    - paragraph: Origin input
+    - radiogroup "Origin input":
+      - radio "Locality" [checked]
+      - paragraph: Locality
+      - radio "Coordinates"
+      - paragraph: Coordinates
+      - radio "Map selection"
+      - paragraph: Map selection
+    - paragraph: Locality
+    - combobox "Locality"
+    - button "Open":
+    - generic "Demo or synthetic risk inputs":
+      - generic: keyboard_arrow_right
+      - paragraph: Demo or synthetic risk inputs
+    - paragraph: GIS request
+    - textbox "GIS request":
+      - /placeholder: Nearest hospital from Nablus
+    - generic "Risk, ranking and evidence options":
+      - generic: keyboard_arrow_right
+      - paragraph: Risk, ranking and evidence options
+    - paragraph: Facility class
+    - combobox "Facility class"
+    - button "Open":
+    - checkbox "Show an alternate route if available" [checked]
+    - paragraph: Show an alternate route if available
+    - button "Run GIS request":
+      - paragraph: Run GIS request
+    - button "Show coverage gaps":
+      - paragraph: Show coverage gaps
+    - button "Compare road closure":
+      - paragraph: Compare road closure
+    - button "Analyze access risk":
+      - paragraph: Analyze access risk
+    - button "Rank candidate centres":
+      - paragraph: Rank candidate centres
+    - heading "Ask GIS" [level=3]:
+      - text: Ask GIS
+      - link "Link to heading":
+        - /url: "#ask-gis"
+    - paragraph: Ask in Arabic or English. Questions go to a language-model provider. Keep personal details out of questions and use only demo or synthetic risk records.
+    - paragraph: Ask GIS question
+    - textbox "Ask GIS question":
+      - /placeholder: وين أقرب مستشفى من نابلس؟
+    - button "Ask GIS" [active]:
+      - paragraph: Ask GIS
+    - button "New GIS chat":
+      - paragraph: New GIS chat
+    - status:
+      - paragraph: الحدود المدعومة هي 10 و20 و30 دقيقة فقط. لم أغيّر القيمة التي طلبتها.
+    - paragraph: "GIS context · West Bank health baseline · No active place · Modelled road-network time · 30 minutes · 2017 population · Sources: GeoMOLG planning, land-cover and Areas A/B/C layers, West Bank community points and 2017 population, West Bank road network, OSM-derived through PRCS GIS, Virtual strategic emergency-center candidate zones"
+    - checkbox "Localities" [checked]
+    - paragraph: Localities
+    - checkbox "Routes" [checked]
+    - paragraph: Routes
+    - checkbox "Route endpoints" [checked]
+    - paragraph: Route endpoints
+    - button "Fullscreen":
+    - region "Map"
+    - list:
+      - text: ©
+      - link "OpenStreetMap":
+        - /url: https://www.openstreetmap.org/copyright
+      - text: contributors ©
+      - link "CARTO":
+        - /url: https://carto.com/about-carto/
+    - button "Zoom In"
+    - button "Zoom Out"
+    - paragraph: Grey · locality
+    - paragraph:
+      - link "© OpenStreetMap contributors":
+        - /url: https://www.openstreetmap.org/copyright
+    - paragraph: Spatial source
+    - combobox "Spatial source"
+    - button "Open":
+    - paragraph: "Officially sourced West Bank community points with 2017 population values. Stable join field: community_id."
+    - paragraph: PRCS GIS / PCBS · 2017 · real
+    - paragraph: Population reference year recorded in the supplied package.
+    - link "Open spatial source 1":
+      - /url: https://gis.palestinercs.org/
+      - paragraph: Open spatial source 1
+    - paragraph: Population values refer to 2017 and are not current headcounts.
+    - paragraph: Community identifiers are source-derived; do not infer missing population values.
+    - alert:
+      - paragraph: Historical population only; do not present as a current estimate.
+- link:
+  - /url: https://streamlit.io/cloud
+- link "App Creator Avatar":
+  - /url: https://share.streamlit.io/user/hamzahbisheh2006-ship-it
+  - img "App Creator Avatar"
+- iframe

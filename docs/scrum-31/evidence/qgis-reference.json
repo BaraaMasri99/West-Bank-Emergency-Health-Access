@@ -1,0 +1,558 @@
+{
+  "schema_version": "1.0",
+  "task": "SCRUM-31 preparation only",
+  "finished_at_utc": "2026-12-17T06:11:53.260243+00:00",
+  "qgis_version": "3.44.15-Solothurn",
+  "reference_sha256": "6374626959d8fb18564481aa906b88456c68b75bb0bbb2ff2fe0e3063a420251",
+  "audit_code_sha256": "35167a327aa0f532fa91913d3215a7762df6cb2ab992ae7c00eb1d2a5da128e6",
+  "method": "QGIS OGR geometry validity, recorded point/boundary intersections and planar projected geometry measurements",
+  "measurement_crs": "EPSG:32636",
+  "observations": [
+    {
+      "dataset_id": "community_population_2017",
+      "features": 850,
+      "invalid_geometries": 0,
+      "null_geometries": 0,
+      "empty_geometries": 0,
+      "qgis_crs": "EPSG:4326"
+    },
+    {
+      "dataset_id": "community_boundaries_2017",
+      "features": 566,
+      "invalid_geometries": 2,
+      "null_geometries": 0,
+      "empty_geometries": 0,
+      "qgis_crs": "EPSG:4326"
+    },
+    {
+      "dataset_id": "health_facilities_master",
+      "features": 1629,
+      "invalid_geometries": 0,
+      "null_geometries": 0,
+      "empty_geometries": 0,
+      "qgis_crs": "EPSG:4979"
+    },
+    {
+      "dataset_id": "emergency_clinical_routing_candidates",
+      "features": 804,
+      "invalid_geometries": 0,
+      "null_geometries": 0,
+      "empty_geometries": 0,
+      "qgis_crs": "EPSG:4979"
+    },
+    {
+      "dataset_id": "road_network_osm_derived",
+      "features": 19903,
+      "invalid_geometries": 0,
+      "null_geometries": 0,
+      "empty_geometries": 0,
+      "qgis_crs": "EPSG:4326"
+    },
+    {
+      "dataset_id": "dated_access_obstacles",
+      "features": 1562,
+      "invalid_geometries": 0,
+      "null_geometries": 0,
+      "empty_geometries": 0,
+      "qgis_crs": "EPSG:4326"
+    },
+    {
+      "dataset_id": "planning_and_areas_abc",
+      "features": 3760,
+      "invalid_geometries": 5,
+      "null_geometries": 0,
+      "empty_geometries": 0,
+      "qgis_crs": "EPSG:4326"
+    }
+  ],
+  "measurement_samples": [
+    {
+      "boundary_id": "WB_BOUNDARY_GEOMOLG_150920",
+      "area_m2": 41222119.90427173,
+      "perimeter_m": 67151.21845365997
+    },
+    {
+      "boundary_id": "WB_BOUNDARY_GEOMOLG_301810",
+      "area_m2": 18140441.763983853,
+      "perimeter_m": 30497.84069657422
+    },
+    {
+      "boundary_id": "WB_BOUNDARY_GEOMOLG_10175",
+      "area_m2": 331390.01974606357,
+      "perimeter_m": 2861.439797264974
+    }
+  ],
+  "checks": [
+    {
+      "name": "community_population_2017:features",
+      "observed": 850,
+      "expected": 850,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "community_population_2017:invalid_geometries",
+      "observed": 0,
+      "expected": 0,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "community_population_2017:null_geometries",
+      "observed": 0,
+      "expected": 0,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "community_population_2017:empty_geometries",
+      "observed": 0,
+      "expected": 0,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "community_population_2017:qgis_crs",
+      "observed": "EPSG:4326",
+      "expected": "EPSG:4326",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "community_boundaries_2017:features",
+      "observed": 566,
+      "expected": 566,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "community_boundaries_2017:invalid_geometries",
+      "observed": 2,
+      "expected": 2,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "community_boundaries_2017:null_geometries",
+      "observed": 0,
+      "expected": 0,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "community_boundaries_2017:empty_geometries",
+      "observed": 0,
+      "expected": 0,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "community_boundaries_2017:qgis_crs",
+      "observed": "EPSG:4326",
+      "expected": "EPSG:4326",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "health_facilities_master:features",
+      "observed": 1629,
+      "expected": 1629,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "health_facilities_master:invalid_geometries",
+      "observed": 0,
+      "expected": 0,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "health_facilities_master:null_geometries",
+      "observed": 0,
+      "expected": 0,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "health_facilities_master:empty_geometries",
+      "observed": 0,
+      "expected": 0,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "health_facilities_master:qgis_crs",
+      "observed": "EPSG:4979",
+      "expected": "EPSG:4326",
+      "tolerance": null,
+      "passed": false
+    },
+    {
+      "name": "emergency_clinical_routing_candidates:features",
+      "observed": 804,
+      "expected": 804,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "emergency_clinical_routing_candidates:invalid_geometries",
+      "observed": 0,
+      "expected": 0,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "emergency_clinical_routing_candidates:null_geometries",
+      "observed": 0,
+      "expected": 0,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "emergency_clinical_routing_candidates:empty_geometries",
+      "observed": 0,
+      "expected": 0,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "emergency_clinical_routing_candidates:qgis_crs",
+      "observed": "EPSG:4979",
+      "expected": "EPSG:4326",
+      "tolerance": null,
+      "passed": false
+    },
+    {
+      "name": "road_network_osm_derived:features",
+      "observed": 19903,
+      "expected": 19903,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "road_network_osm_derived:invalid_geometries",
+      "observed": 0,
+      "expected": 0,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "road_network_osm_derived:null_geometries",
+      "observed": 0,
+      "expected": 0,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "road_network_osm_derived:empty_geometries",
+      "observed": 0,
+      "expected": 0,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "road_network_osm_derived:qgis_crs",
+      "observed": "EPSG:4326",
+      "expected": "EPSG:4326",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "dated_access_obstacles:features",
+      "observed": 1562,
+      "expected": 1562,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "dated_access_obstacles:invalid_geometries",
+      "observed": 0,
+      "expected": 0,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "dated_access_obstacles:null_geometries",
+      "observed": 0,
+      "expected": 0,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "dated_access_obstacles:empty_geometries",
+      "observed": 0,
+      "expected": 0,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "dated_access_obstacles:qgis_crs",
+      "observed": "EPSG:4326",
+      "expected": "EPSG:4326",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "planning_and_areas_abc:features",
+      "observed": 3760,
+      "expected": 3760,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "planning_and_areas_abc:invalid_geometries",
+      "observed": 5,
+      "expected": 5,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "planning_and_areas_abc:null_geometries",
+      "observed": 0,
+      "expected": 0,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "planning_and_areas_abc:empty_geometries",
+      "observed": 0,
+      "expected": 0,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "planning_and_areas_abc:qgis_crs",
+      "observed": "EPSG:4326",
+      "expected": "EPSG:4326",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "derived_boundary_count",
+      "observed": 566,
+      "expected": 566,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "derived_point_count",
+      "observed": 850,
+      "expected": 850,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "derived_boundary_crs",
+      "observed": "EPSG:4326",
+      "expected": "EPSG:4326",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "derived_point_crs",
+      "observed": "EPSG:4326",
+      "expected": "EPSG:4326",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "derived_invalid_boundaries",
+      "observed": [],
+      "expected": [],
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "points_outside_recorded_boundary",
+      "observed": [],
+      "expected": [],
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "WB_BOUNDARY_GEOMOLG_150920:transform_status",
+      "observed": 0,
+      "expected": 0,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "WB_BOUNDARY_GEOMOLG_150920:area_m2",
+      "observed": 41222119.90427173,
+      "expected": 41222119.90426098,
+      "tolerance": 0.1,
+      "passed": true
+    },
+    {
+      "name": "WB_BOUNDARY_GEOMOLG_150920:perimeter_m",
+      "observed": 67151.21845365997,
+      "expected": 67151.21845365997,
+      "tolerance": 0.01,
+      "passed": true
+    },
+    {
+      "name": "WB_BOUNDARY_GEOMOLG_301810:transform_status",
+      "observed": 0,
+      "expected": 0,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "WB_BOUNDARY_GEOMOLG_301810:area_m2",
+      "observed": 18140441.763983853,
+      "expected": 18140441.76401274,
+      "tolerance": 0.1,
+      "passed": true
+    },
+    {
+      "name": "WB_BOUNDARY_GEOMOLG_301810:perimeter_m",
+      "observed": 30497.84069657422,
+      "expected": 30497.84069657422,
+      "tolerance": 0.01,
+      "passed": true
+    },
+    {
+      "name": "WB_BOUNDARY_GEOMOLG_10175:transform_status",
+      "observed": 0,
+      "expected": 0,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "WB_BOUNDARY_GEOMOLG_10175:area_m2",
+      "observed": 331390.01974606357,
+      "expected": 331390.0197453188,
+      "tolerance": 0.1,
+      "passed": true
+    },
+    {
+      "name": "WB_BOUNDARY_GEOMOLG_10175:perimeter_m",
+      "observed": 2861.439797264974,
+      "expected": 2861.439797264974,
+      "tolerance": 0.01,
+      "passed": true
+    },
+    {
+      "name": "data/processed/common/West_Bank_Community_Points_and_Population_2017.geojson:same_as_python_input",
+      "observed": "9dd7bd5bfa9226ed12a7ec07b90f2f442ad6f4d92d3ff81eb93fe8c7084a2968",
+      "expected": "9dd7bd5bfa9226ed12a7ec07b90f2f442ad6f4d92d3ff81eb93fe8c7084a2968",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "data/processed/common/West_Bank_Community_Points_and_Population_2017.geojson:unchanged_after_qgis",
+      "observed": "9dd7bd5bfa9226ed12a7ec07b90f2f442ad6f4d92d3ff81eb93fe8c7084a2968",
+      "expected": "9dd7bd5bfa9226ed12a7ec07b90f2f442ad6f4d92d3ff81eb93fe8c7084a2968",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "data/processed/common/West_Bank_Community_Census_Boundaries_2017.geojson:same_as_python_input",
+      "observed": "27a68bb9676440708cd83d438a91478fe2132b9d1f6a8acbceb6575a1df4ccc4",
+      "expected": "27a68bb9676440708cd83d438a91478fe2132b9d1f6a8acbceb6575a1df4ccc4",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "data/processed/common/West_Bank_Community_Census_Boundaries_2017.geojson:unchanged_after_qgis",
+      "observed": "27a68bb9676440708cd83d438a91478fe2132b9d1f6a8acbceb6575a1df4ccc4",
+      "expected": "27a68bb9676440708cd83d438a91478fe2132b9d1f6a8acbceb6575a1df4ccc4",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "data/processed/common/West_Bank_Health_Facilities_Master.geojson:same_as_python_input",
+      "observed": "6af37574f10c98160b1201117675258d7f42a15dd93c14b22cdc455543efeca0",
+      "expected": "6af37574f10c98160b1201117675258d7f42a15dd93c14b22cdc455543efeca0",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "data/processed/common/West_Bank_Health_Facilities_Master.geojson:unchanged_after_qgis",
+      "observed": "6af37574f10c98160b1201117675258d7f42a15dd93c14b22cdc455543efeca0",
+      "expected": "6af37574f10c98160b1201117675258d7f42a15dd93c14b22cdc455543efeca0",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "data/processed/scenario_1/West_Bank_Emergency_and_Clinical_Facilities_for_Routing.geojson:same_as_python_input",
+      "observed": "a48bc99856bef2d6f62af61ff95198661f384d994c4dfcb1c5959d6c12558ad6",
+      "expected": "a48bc99856bef2d6f62af61ff95198661f384d994c4dfcb1c5959d6c12558ad6",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "data/processed/scenario_1/West_Bank_Emergency_and_Clinical_Facilities_for_Routing.geojson:unchanged_after_qgis",
+      "observed": "a48bc99856bef2d6f62af61ff95198661f384d994c4dfcb1c5959d6c12558ad6",
+      "expected": "a48bc99856bef2d6f62af61ff95198661f384d994c4dfcb1c5959d6c12558ad6",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "data/processed/common/West_Bank_Road_Network_OSM_Derived_PRCS.geojson:same_as_python_input",
+      "observed": "202eeac1240c12fb49bbab85e2fc3f20c75d036c146447916c5bf3ecd705760e",
+      "expected": "202eeac1240c12fb49bbab85e2fc3f20c75d036c146447916c5bf3ecd705760e",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "data/processed/common/West_Bank_Road_Network_OSM_Derived_PRCS.geojson:unchanged_after_qgis",
+      "observed": "202eeac1240c12fb49bbab85e2fc3f20c75d036c146447916c5bf3ecd705760e",
+      "expected": "202eeac1240c12fb49bbab85e2fc3f20c75d036c146447916c5bf3ecd705760e",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "data/processed/common/West_Bank_Access_Obstacles_and_Closures_Dated.geojson:same_as_python_input",
+      "observed": "e178864fe1232f08d8cdc76b4317246c63bb30cbef7e39bf4b0587afb602f591",
+      "expected": "e178864fe1232f08d8cdc76b4317246c63bb30cbef7e39bf4b0587afb602f591",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "data/processed/common/West_Bank_Access_Obstacles_and_Closures_Dated.geojson:unchanged_after_qgis",
+      "observed": "e178864fe1232f08d8cdc76b4317246c63bb30cbef7e39bf4b0587afb602f591",
+      "expected": "e178864fe1232f08d8cdc76b4317246c63bb30cbef7e39bf4b0587afb602f591",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "data/processed/scenario_5/West_Bank_Planning_and_Site_Screening_Layers_GeoMOLG.geojson:same_as_python_input",
+      "observed": "ab3e35a7251abec2e1e05c4f949a080683ace119fb3c376bcba480991da4cd60",
+      "expected": "ab3e35a7251abec2e1e05c4f949a080683ace119fb3c376bcba480991da4cd60",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "data/processed/scenario_5/West_Bank_Planning_and_Site_Screening_Layers_GeoMOLG.geojson:unchanged_after_qgis",
+      "observed": "ab3e35a7251abec2e1e05c4f949a080683ace119fb3c376bcba480991da4cd60",
+      "expected": "ab3e35a7251abec2e1e05c4f949a080683ace119fb3c376bcba480991da4cd60",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "data/processed/population_handoff/SCRUM4_Community_Population_Handoff.gpkg:same_as_python_input",
+      "observed": "9eba85453413252ef9bf265d9416cc804037929e6ee701af0aada8588c187744",
+      "expected": "9eba85453413252ef9bf265d9416cc804037929e6ee701af0aada8588c187744",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "data/processed/population_handoff/SCRUM4_Community_Population_Handoff.gpkg:unchanged_after_qgis",
+      "observed": "9eba85453413252ef9bf265d9416cc804037929e6ee701af0aada8588c187744",
+      "expected": "9eba85453413252ef9bf265d9416cc804037929e6ee701af0aada8588c187744",
+      "tolerance": null,
+      "passed": true
+    }
+  ],
+  "passed": false,
+  "ready_for_done": false,
+  "limitations": [
+    "Matching known source defects is successful audit parity, not approval of invalid source geometries.",
+    "Tolerance 0.1 m2 / 0.01 m is software comparison tolerance, not positional accuracy or instructor acceptance.",
+    "Samples are existing derived census boundaries, not approved pilot or cadastral outputs.",
+    "Point containment does not prove official statistical identity or allocate population.",
+    "No project saved, geometry repaired, source rewritten, new tool executed or 3D height validated."
+  ]
+}

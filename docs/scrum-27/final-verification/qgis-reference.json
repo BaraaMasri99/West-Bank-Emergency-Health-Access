@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0",
+  "execution": "independent_qgis_saved_layer_checks",
+  "finished_at_utc": "2026-12-17T05:29:18.164216+00:00",
+  "qgis_version": "3.44.15-Solothurn",
+  "measurement_crs": "EPSG:32636",
+  "distance_unit": "metres",
+  "inputs": [
+    {
+      "path": "data/processed/scenario_3/community_coverage_points.geojson",
+      "sha256": "a5c060b7b8ff83f07a7ec58668fc33a9a2f1812e07971de835c435401988d375",
+      "crs": "EPSG:4326",
+      "features": 850
+    },
+    {
+      "path": "data/processed/scenario_4/baseline_example_route.geojson",
+      "sha256": "9a5899ccd9a68a78ea8ae70e798b1472feac549c7d08d5ae5afa8534e6497dc3",
+      "crs": "EPSG:4326",
+      "features": 1
+    },
+    {
+      "path": "data/processed/scenario_4/detour_example_route.geojson",
+      "sha256": "4a699df65d3396cce6e09d2b4895b0d643853e2d55d470f5a0bf44e8033e4934",
+      "crs": "EPSG:4326",
+      "features": 1
+    },
+    {
+      "path": "data/processed/scenario_4/selected_closed_segment.geojson",
+      "sha256": "f26b44ea9f95105f63143858e1d2734f16fb976eb755c29eaacfe83bc551d2bd",
+      "crs": "EPSG:4326",
+      "features": 1
+    }
+  ],
+  "checks": [
+    {
+      "name": "data/processed/scenario_3/community_coverage_points.geojson:crs",
+      "observed": "EPSG:4326",
+      "expected": "EPSG:4326",
+      "passed": true
+    },
+    {
+      "name": "community_count",
+      "observed": 850,
+      "expected": 850,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "unique_place_ids",
+      "observed": 850,
+      "expected": 850,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "valid_point_geometries",
+      "observed": 850,
+      "expected": 850,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "unreachable",
+      "observed": 46,
+      "expected": 46,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "unassessed_snap_too_far",
+      "observed": 161,
+      "expected": 161,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "within_10_minutes",
+      "observed": 455,
+      "expected": 455,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "within_20_minutes",
+      "observed": 613,
+      "expected": 613,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "within_30_minutes",
+      "observed": 640,
+      "expected": 640,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "data/processed/scenario_4/baseline_example_route.geojson:crs",
+      "observed": "EPSG:4326",
+      "expected": "EPSG:4326",
+      "passed": true
+    },
+    {
+      "name": "data/processed/scenario_4/detour_example_route.geojson:crs",
+      "observed": "EPSG:4326",
+      "expected": "EPSG:4326",
+      "passed": true
+    },
+    {
+      "name": "data/processed/scenario_4/selected_closed_segment.geojson:crs",
+      "observed": "EPSG:4326",
+      "expected": "EPSG:4326",
+      "passed": true
+    },
+    {
+      "name": "baseline_length_metres",
+      "observed": 5109.9397681159335,
+      "expected": 5109.92,
+      "tolerance": 0.02,
+      "passed": true
+    },
+    {
+      "name": "detour_length_metres",
+      "observed": 5309.559972140912,
+      "expected": 5309.55,
+      "tolerance": 0.02,
+      "passed": true
+    },
+    {
+      "name": "detour_extra_metres",
+      "observed": 199.6202040249782,
+      "expected": 199.63,
+      "tolerance": 0.03,
+      "passed": true
+    },
+    {
+      "name": "baseline_uses_closed_segment",
+      "observed": true,
+      "expected": true,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "name": "detour_avoids_closed_segment",
+      "observed": true,
+      "expected": true,
+      "tolerance": null,
+      "passed": true
+    }
+  ],
+  "closed_buffer_overlap_metres": {
+    "baseline": 118.95403995162116,
+    "detour": 0.020070024791899975
+  },
+  "passed": true,
+  "limitations": [
+    "Coverage counts audit saved estimated-time attributes; shortest paths and speeds are not independently recomputed.",
+    "Saved synthetic closure only; not observed road access.",
+    "No PCBS source approval, hosted assistant, map/table UI or LLM behavior is verified."
+  ]
+}
