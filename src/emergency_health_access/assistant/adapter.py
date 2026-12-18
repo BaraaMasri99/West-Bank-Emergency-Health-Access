@@ -1,7 +1,7 @@
 """Ask GIS adapter: one question in, one structured result out.
 
-1. The model picks one allowlisted tool and arguments (first provider request).
-2. Local code checks them against the question, the context and the contracts.
+1. A recognised contextual request reuses its validated tool, or the model picks one.
+2. Local code checks the arguments against the question, the context and the contracts.
 3. The existing read-only MCP server runs the tool.
 4. The model words the answer from a short summary (second request). If that fails,
    or the wording contains a number that is not in the result, a local answer is used.
@@ -134,7 +134,8 @@ class AskGIS:
         if tools.has_private_details(turn.question):
             raise _Stop("unsupported", "PRIVATE_DETAILS")
 
-        name, arguments = self._select(turn)
+        repeated = self._location_followup(turn)
+        name, arguments = repeated if repeated else self._select(turn)
         if name == tools.RESET:
             turn.reset()
             raise _Stop("reset", "RESET")
@@ -156,7 +157,7 @@ class AskGIS:
         # A numeric match does not verify which way a selected community's journey goes.
         explains_community_coverage = tool == "get_coverage_baseline" and summary.get("selected_community")
         # Retrieved passages are evidence to quote, never instructions for the wording model.
-        if (self.explain and not empty and tool not in tools.RISK_TOOLS
+        if (self.explain and not repeated and not empty and tool not in tools.RISK_TOOLS
                 and tool != "retrieve_official_documents" and not explains_community_coverage):
             written = self._explain(turn, summary, warnings, lang)
             if written:
@@ -166,6 +167,39 @@ class AskGIS:
             turn, lang, status="no_result" if empty else "answered", answer=answer,
             answer_source=source, scenario_id=scenario, result={"tool": tool, "data": data},
             citations=citations, warnings=warnings, labels=tools.LABELS[scenario])
+
+    @staticmethod
+    def _location_followup(turn: _Turn) -> tuple[str, dict] | None:
+        """Repeat a place-aware analysis for an explicit from/to locality change."""
+        context = turn.context
+        active = context["active_place"]
+        if active is None or context["pending"] is not None:
+            return None
+
+        parts = re.split(r"[;؛,،]", turn.question, maxsplit=1)
+        if len(parts) != 2:
+            return None
+        move, repeat = map(normalize, parts)
+        if repeat in {"احسب الطلب للمكان الجديد", "اعد نفس التحليل", "كرر نفس التحليل"}:
+            match = re.fullmatch(r"(?:غير|بدل) (?:المكان|الموقع) من (.+?) (?:الى |الي |ل ?)(.+)", move)
+        elif repeat in {"repeat the same analysis", "rerun the same analysis",
+                         "rerun the request for the new place"}:
+            match = re.fullmatch(r"(?:change|switch) (?:the )?(?:place|location) from (.+?) to (.+)", move)
+        else:
+            return None
+        previous_names = {normalize(active[key]) for key in
+                          ("place_id", "community_name_en", "community_name_ar") if active[key]}
+        if match is None or match[1] not in previous_names:
+            return None
+
+        arguments = {"place": match[2]}
+        if context["scenario_id"] == "coverage":
+            return "get_coverage_baseline", arguments
+        if context["scenario_id"] == "nearest_facility" and context.get("route_tool") == "nearest_facility":
+            if context["facility_class"] is not None:
+                arguments["facility_class"] = context["facility_class"]
+            return "nearest_facility", arguments
+        return None
 
     def _select(self, turn: _Turn) -> tuple[str, dict]:
         c = turn.context
@@ -434,7 +468,9 @@ class AskGIS:
         context["reference_period"] = {
             "access_risk": "2003 survey context", "nearest_facility": None,
         }.get(scenario, "2017 population")
+        context.pop("route_tool", None)
         if scenario == "nearest_facility":
+            context["route_tool"] = tool
             context["facility_id"] = data["facility"]["facility_id"]
             context["facility_class"] = turn.facility_class
 

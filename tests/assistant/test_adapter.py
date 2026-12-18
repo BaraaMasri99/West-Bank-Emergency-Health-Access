@@ -221,6 +221,33 @@ class ContextTests(AdapterCase):
             result = self.ask(question, call("nearest_facility", place=name), context=self.at("Nablus"))
             self.assertEqual(result["context"]["active_place"]["community_name_en"], "Ramallah")
 
+    def test_explicit_location_followup_repeats_the_prior_nearest_hospital_without_provider(self):
+        first = self.ask("Nearest hospital from Nablus",
+                         call("nearest_facility", place="Nablus", facility_class="hospital"))
+        initial_requests = len(self.provider.requests)
+        for prompt in ("غيّر المكان من نابلس لرام الله؛ احسب الطلب للمكان الجديد.",
+                       "Change the location from Nablus to Ramallah; repeat the same analysis."):
+            result = self.ask(prompt, ProviderError("PROVIDER_LIMIT_REACHED"), context=first["context"])
+            self.assertEqual(len(self.provider.requests), initial_requests)
+            self.assertEqual(result["status"], "answered")
+            self.assertEqual(result["answer_source"], "local")
+            self.assertEqual(result["context"]["active_place"]["place_id"], "WB_PLACE_PRCS_301810_9A2B133291")
+            scenario_call = next(c for c in result["tool_calls"] if c["purpose"] == "scenario")
+            self.assertEqual(scenario_call["tool"], "nearest_facility")
+            self.assertEqual(scenario_call["arguments"]["facility_class"], "hospital")
+            self.assertAlmostEqual(scenario_call["arguments"]["origin"]["longitude"], 35.19335433)
+
+    def test_location_followup_keeps_the_coverage_threshold(self):
+        first = self.ask("Coverage within 20 minutes from Nablus",
+                         call("get_coverage_baseline", place="Nablus", threshold_min=20))
+        initial_requests = len(self.provider.requests)
+        second = self.ask("غيّر المكان من نابلس إلى رام الله، أعد نفس التحليل.",
+                          ProviderError("PROVIDER_LIMIT_REACHED"), context=first["context"])
+        self.assertEqual(len(self.provider.requests), initial_requests)
+        self.assertEqual(second["status"], "answered")
+        self.assertEqual(second["context"]["active_place"]["community_name_en"], "Ramallah")
+        self.assertEqual(second["result"]["data"]["threshold_min"], 20)
+
     def test_place_missed_by_the_model_does_not_reuse_the_old_one(self):
         for question in ("Nearest hospital from Ramallah", "أقرب مستشفى لرام الله"):
             result = self.ask(question, call("nearest_facility"), context=self.at("Nablus"))

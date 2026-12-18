@@ -276,7 +276,7 @@ def _render(service, selection, scenario_handlers):
                     place = matching_places[0]
                 elif not place or (place["longitude"], place["latitude"]) != (origin["longitude"], origin["latitude"]):
                     place = origin
-            ask_gis.sync_manual_result(result, place, threshold=threshold)
+            ask_gis.sync_manual_result(result, place, threshold=threshold, facility_class=facility_class)
         except (GISError, ScenarioError) as exc:
             st.error(str(exc))
         except (OSError, ValueError, KeyError) as exc:

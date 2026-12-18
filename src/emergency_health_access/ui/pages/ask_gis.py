@@ -71,17 +71,20 @@ def reset():
     st.session_state[CONTEXT] = new_context()
 
 
-def sync_manual_result(result, place, *, threshold=None):
+def sync_manual_result(result, place, *, threshold=None, facility_class=None):
     updated = context_with_place(context(), place) if place else dict(context())
+    updated.pop("route_tool", None)
     scenario = result["scenario_id"]
     route = result.get("route")
+    if route:
+        updated["route_tool"] = "nearest_facility"
     closure = result.get("closure")
 
     sources = result.get("evidence") or (route or {}).get("evidence", [])
     updated.update(
         scenario_id=scenario, pending=None,
         facility_id=route["facility"]["facility_id"] if route else None,
-        facility_class=route["facility"]["facility_class"] if route else None,
+        facility_class=facility_class if route else None,
         closure_id=closure["summary"]["closure"]["virtual_closure_id"] if closure else None,
         source_ids=[source["dataset_id"] for source in sources],
         reference_period={

@@ -115,6 +115,29 @@ class AskGISPageTests(unittest.TestCase):
             self.assertIn(f"[{index}]", result["answer"])
             self.assertTrue(any(item.value.startswith(f"[{index}] {citation['title']}") for item in self.app.text))
 
+    def test_location_followup_replaces_previous_route_on_the_map(self):
+        first = self.ask("Nearest hospital from Nablus",
+                         call("nearest_facility", place="Nablus", facility_class="hospital"))
+        result = self.ask("غيّر المكان من نابلس لرام الله؛ احسب الطلب للمكان الجديد.",
+                          ProviderError("PROVIDER_LIMIT_REACHED"))
+        self.assertEqual(result["status"], "answered")
+        self.assertNotEqual(first["result"]["data"]["facility"]["facility_id"],
+                            result["result"]["data"]["facility"]["facility_id"])
+        self.assertEqual(result["context"]["active_place"]["community_name_en"], "Ramallah")
+        self.assertIn("main", self.layers())
+
+    def test_location_followup_can_repeat_the_manual_hospital_analysis(self):
+        self.select_locality("Nablus")
+        next(field for field in self.app.selectbox if field.label == "Facility class").set_value("hospital")
+        self.button("Run GIS request")
+        result = self.ask("غيّر المكان من نابلس لرام الله؛ احسب الطلب للمكان الجديد.",
+                          ProviderError("PROVIDER_LIMIT_REACHED"))
+        self.assertEqual(result["status"], "answered")
+        self.assertEqual(result["context"]["active_place"]["community_name_en"], "Ramallah")
+        self.assertEqual(result["context"]["facility_class"], "hospital")
+        self.assertEqual(self.provider.requests, [])
+        self.assertIn("main", self.layers())
+
     def test_run_details_identify_revision_and_tool_without_exposing_question(self):
         result = self.ask("Evidence about the health survey",
                           call("retrieve_official_documents", query="PCBS access health services survey"))
