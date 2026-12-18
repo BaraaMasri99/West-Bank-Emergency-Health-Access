@@ -75,7 +75,12 @@ st.session_state["gis_context"] = result["context"]
 
 - A place, coordinate, threshold or ID must come from the question, the active context or an offered option. Otherwise the user is asked.
 - Thresholds other than 10, 20 and 30 minutes are refused, never converted. Walking, straight-line and distance limits are refused.
-- Model wording is used only if every number and ID in it appears in the tool result. Otherwise fixed wording is used (`answer_source: "local"`). This checks numbers, not the meaning of each sentence.
+- Model wording is used only if it passes these checks. Otherwise fixed wording is used (`answer_source: "local"`):
+  - Every number, ID and citation marker appears in the tool result.
+  - No sentence claims live or current conditions without negating them. For example, "all roads are open now" or "كل الطرق مفتوحة الآن" is rejected, but "not live" is allowed. Added after SCRUM-27 AR-27.
+  - If passages make the same statement with different numbers, the answer must say the sources disagree and cite every passage involved. Otherwise the fixed wording quotes all sides, and a warning is added. Added after SCRUM-27 AR-26.
+
+  These are pattern checks, not a full reading of meaning. A conflict worded differently in each source is not detected.
 - The wording request has no tools, so instructions inside a retrieved document cannot run one.
 - Risk inputs and risk results are never sent. Questions that appear to contain household details or an ID number are stopped before sending. This is a pattern check and can miss cases, so **the page should tell users not to type personal details**.
 

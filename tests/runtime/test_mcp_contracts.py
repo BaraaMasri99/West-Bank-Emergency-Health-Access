@@ -82,6 +82,34 @@ class EnvelopeAndLogContractTests(unittest.IsolatedAsyncioTestCase):
                     error.validate(envelope)
                     self.assertEqual(envelope["error"]["code"], code)
 
+    async def test_wrong_argument_types_get_the_project_error_envelope(self):
+        # The MCP library rejects these before the tool runs, for core and teammates' tools alike.
+        error = _validator("mcp_error")
+        calls = [
+            ("search_gis_sources", {"query": "roads", "limit": "five"}, "limit"),
+            ("predict_health_access_risk", {"features": "not a record"}, "features"),
+            ("get_coverage_baseline", {"threshold_min": "ten"}, "threshold_min"),
+            ("nearest_facility", {}, "origin"),
+        ]
+        trace_ids = set()
+        async with Client(self.server) as client:
+            for tool, arguments, field in calls:
+                with self.subTest(tool=tool):
+                    result = await client.call_tool(tool, arguments)
+                    self.assertTrue(result.is_error)
+                    envelope = _error_envelope(result)
+                    error.validate(envelope)
+                    self.assertEqual(envelope["error"]["code"], "INVALID_ARGUMENTS")
+                    self.assertIn(field, envelope["error"]["message"])
+                    self.assertNotIn("not a record", envelope["error"]["message"])
+                    trace_ids.add(envelope["error"]["trace_id"])
+            valid = await client.call_tool("get_coverage_baseline", {"threshold_min": 10})
+            self.assertFalse(valid.is_error)
+
+        self.assertEqual(len(trace_ids), len(calls))
+        logged = {e["trace_id"] for e in self._log_events() if e.get("error_code") == "INVALID_ARGUMENTS"}
+        self.assertEqual(logged, trace_ids)
+
     async def test_log_lines_match_the_log_schema_and_share_the_trace_id(self):
         log_event = _validator("mcp_log_event")
         async with Client(self.server) as client:

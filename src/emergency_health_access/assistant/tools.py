@@ -208,6 +208,60 @@ def answer_is_grounded(answer: str, evidence: str, citations: set[int] = frozens
                for number in numbers(answer))
 
 
+# Nothing in this prototype is live, so a sentence that states current conditions is unsupported
+# unless it negates them ("not live", "ليست بيانات حية").
+_NOW = re.compile(r"\b(?:now|currently|right now|at the moment|at present|presently|live|real[- ]?time)\b"
+                  r"|الآن|(?<!\w)الان(?!\w)|حالي|في الوقت الراهن|لحظي|(?<!\w)حية(?!\w)", re.IGNORECASE)
+_OPEN = re.compile(r"\b(?:roads?|routes?|streets?)\b[^.!?]*\b(?:open|clear|passable|unobstructed)\b"
+                   r"|(?:طرق|طريق|شوارع|شارع)[^.!؟]*(?:مفتوح|سالك)", re.IGNORECASE)
+_NEGATION = re.compile(r"\b(?:not|no|never|cannot|unknown|without|neither|nor)\b|n't\b"
+                       r"|(?<!\w)[وف]?(?:لا|ليس|ليست|ليسا|غير|لم|لن)(?!\w)|مجهول", re.IGNORECASE)
+_SENTENCE = re.compile(r"(?<=[.!?؟؛;])\s+|\n+")
+_CONFLICT = re.compile(r"conflict|disagree|differ|inconsistent|contradict"
+                       r"|تعارض|متعارض|تختلف|يختلف|اختلاف|مختلف|تناقض|متضارب", re.IGNORECASE)
+_YEAR = re.compile(r"(?<![\d.])(?:19|20)\d\d(?![\d.])")
+
+
+def claims_current_conditions(answer: str) -> bool:
+    """True if a sentence states live or current conditions without negating them."""
+    return any((_NOW.search(s) or _OPEN.search(s)) and not _NEGATION.search(s)
+               for s in _SENTENCE.split(answer))
+
+
+def conflicting_citations(passages: list[dict[str, Any]]) -> list[list[int]]:
+    """Citations whose passages make the same statement with different numbers.
+
+    Statements match when their text is identical once numbers are masked. Years stay in the
+    text, so values for different years are not a conflict. Reworded statements are not detected.
+    """
+    statements: dict[str, dict[tuple, set[int]]] = {}
+    for passage in passages:
+        for sentence in _SENTENCE.split(western(passage["text"])):
+            masked = _YEAR.sub(lambda m: f"y{m.group()}", sentence)
+            values = tuple(sorted(numbers(masked)))
+            if values:
+                key = " ".join(_NUMBER.sub("#", masked).lower().split())
+                statements.setdefault(key, {}).setdefault(values, set()).add(passage["citation"])
+    groups = []
+    for variants in statements.values():
+        cited = set().union(*variants.values())
+        if len(variants) > 1 and len(cited) > 1 and sorted(cited) not in groups:
+            groups.append(sorted(cited))
+    return groups
+
+
+def acknowledges_conflict(answer: str, groups: list[list[int]]) -> bool:
+    """The answer says the sources disagree and cites every passage involved."""
+    markers = {int(m) for m in re.findall(r"\[\s*(\d+)\s*\]", western(answer))}
+    return bool(_CONFLICT.search(answer)) and all(set(group) <= markers for group in groups)
+
+
+def conflict_warning(groups: list[list[int]]) -> str:
+    cited = "; ".join(" and ".join(f"[{c}]" for c in group) for group in groups)
+    return (f"Sources disagree: passages {cited} give different values for the same statement. "
+            "Do not choose one; check which source is current.")
+
+
 # --- Compact summaries: the only tool output that can reach the model ---
 
 def _route(data, place):
@@ -263,6 +317,7 @@ def _ranking(data, _place):
 def _documents(data, _place):
     return {"evidence_status": data["status"],
             "passages": [{"citation": p["citation"], "text": p["text"]} for p in data["passages"]],
+            "conflicting_citations": conflicting_citations(data["passages"]),
             "citations": [{"citation": c["citation"], "title": c["title"],
                            "organization": c["organization"], "date": c["publication_date"],
                            "date_note": c["date_note"]} for c in data["citations"]]}
@@ -302,7 +357,12 @@ def result_warnings(tool: str, data: dict[str, Any]) -> list[str]:
                 "Travel times are modelled from assumed road speeds and directions."]
     if tool == "get_gis_source":
         return [w for w in (data["warning"], *data["limitations"]) if w]
-    return list(data.get("warnings", []))
+    warnings = list(data.get("warnings", []))
+    if tool == "retrieve_official_documents":
+        conflicts = conflicting_citations(data.get("passages", []))
+        if conflicts:
+            warnings.append(conflict_warning(conflicts))
+    return warnings
 
 
 def catalogue_citation(source: dict[str, Any]) -> dict[str, Any]:

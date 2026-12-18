@@ -23,6 +23,7 @@
       "properties": {
         "code": {
           "enum": [
+            "INVALID_ARGUMENTS",
             "INVALID_LIMIT",
             "INVALID_QUERY",
             "INVALID_STATUS",

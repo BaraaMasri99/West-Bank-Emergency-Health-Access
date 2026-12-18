@@ -381,6 +381,83 @@ class InjectedServerTests(AdapterCase):
         self.assertEqual([c["tool"] for c in result["tool_calls"]], ["retrieve_official_documents"])
         self.assertIsNone(result["citations"][0]["date"])
 
+    @staticmethod
+    def documents_server(*texts):
+        """Synthetic passages, one document each, as in SCRUM-27 AR-26 and AR-27."""
+        server = MCPServer("fixture")
+
+        @server.tool()
+        def retrieve_official_documents(query: str, limit: int = 5) -> dict:
+            """Fixture."""
+            return {"schema_version": "1.0", "trace_id": "fixture", "data": {
+                "status": "supported", "warnings": ["Synthetic fixture."],
+                "passages": [{"citation": i, "text": text} for i, text in enumerate(texts, 1)],
+                "citations": [{"citation": i, "document_id": f"fixture:{i}", "title": f"Fixture {i}",
+                               "organization": "Test", "publication_date": None, "date_note": "Unknown",
+                               "source_url": None, "data_status": "synthetic"}
+                              for i in range(1, len(texts) + 1)]}}
+
+        return server
+
+    def test_conflicting_evidence_is_not_resolved_by_choosing_one_value(self):
+        gis = AskGIS(ROOT, self.provider, server=self.documents_server(
+            "Synthetic test only: TEST_LOCALITY population in 2019 is 1000.",
+            "Synthetic test only: TEST_LOCALITY population in 2019 is 1500."))
+        ask = lambda wording, question="What was the population in 2019?": self.ask(
+            question, call("retrieve_official_documents", query="population"), say(wording), gis=gis)
+
+        for wording in ("The population was 1000 [1].", "The population was 1000 [1], not 1500 [2].",
+                        "The sources differ: 1000 [1]."):
+            result = ask(wording)
+            self.assertEqual(result["answer_source"], "local", wording)
+            self.assertIn("1000", result["answer"])
+            self.assertIn("1500", result["answer"])
+            self.assertIn("disagree", result["answer"])
+        self.assertTrue(any("Sources disagree" in w for w in result["warnings"]))
+        self.assertIn("conflicting_citations", self.provider.requests[1]["messages"][1]["content"])
+
+        result = ask("The sources disagree: one gives 1000 [1] and the other 1500 [2].")
+        self.assertEqual(result["answer_source"], "model")
+        arabic = ask("كم عدد السكان؟", "كم عدد السكان؟")
+        self.assertEqual(arabic["answer_source"], "local")
+        self.assertIn("متعارضة", arabic["answer"])
+
+    def test_current_condition_claims_fall_back_to_local_wording(self):
+        gis = AskGIS(ROOT, self.provider, server=self.documents_server(
+            "Obstacle records are historical snapshots from 2022 to 2025. Current road status is unknown."))
+        for question, wording, source in (
+                ("Are the roads open?", "All roads are open now [1].", "local"),
+                ("هل الطرق مفتوحة؟", "كل الطرق مفتوحة الآن [1].", "local"),
+                ("Are the roads open?", "The roads are passable [1].", "local"),
+                ("Are the roads open?", "The records are historical, and current road status is unknown [1].",
+                 "model"),
+                ("هل الطرق مفتوحة؟", "السجلات تاريخية من 2022 إلى 2025، وليست بيانات حية [1].", "model")):
+            result = self.ask(question, call("retrieve_official_documents", query="roads"), say(wording),
+                              gis=gis)
+            self.assertEqual(result["answer_source"], source, wording)
+            self.assertNotIn("open now", result["answer"])
+
+
+class AnswerGuardTests(unittest.TestCase):
+    def test_current_condition_claims(self):
+        for text in ("All roads are open now.", "كل الطرق مفتوحة الآن.", "The road is currently closed.",
+                     "Live traffic shows a 12-minute trip.", "يمكن الوصول حاليًا إلى المستشفى."):
+            self.assertTrue(tools.claims_current_conditions(text), text)
+        for text in ("Times are modelled, not live.", "هذه تقديرات وليست بيانات حية.",
+                     "Facility availability is unknown, so it cannot be confirmed now.",
+                     "A modelled 455 of 850 communities are within 10 minutes.",
+                     "الخدمات الصحية متوفرة في 455 تجمعًا ضمن 10 دقائق.", "The data are not known."):
+            self.assertFalse(tools.claims_current_conditions(text), text)
+
+    def test_conflicts_need_the_same_statement_with_different_values(self):
+        passage = lambda i, year, value: {"citation": i, "text": f"Locality X population in {year} is {value}."}
+        self.assertEqual(tools.conflicting_citations(
+            [passage(1, 2019, 1000), passage(2, 2019, 1500), passage(3, 2019, 1000)]), [[1, 2, 3]])
+        self.assertEqual(tools.conflicting_citations([passage(1, 2019, 1000), passage(2, 2020, 1500)]), [])
+        self.assertEqual(tools.conflicting_citations([passage(1, 2019, 1000), passage(2, 2019, 1000)]), [])
+        self.assertEqual(tools.conflicting_citations(
+            [{"citation": 1, "text": "Value 3 and value 4."}, {"citation": 1, "text": "Value 3 and value 5."}]), [])
+
 
 if __name__ == "__main__":
     unittest.main()

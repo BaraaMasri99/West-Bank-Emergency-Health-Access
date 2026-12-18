@@ -210,8 +210,13 @@ class AskGIS:
         except ProviderError:
             return None
         answer = reply["content"].strip()
+        conflicts = summary.get("conflicting_citations", [])
         if not answer or len(answer) > 2000 or not tools.answer_is_grounded(
                 answer, evidence, {c["citation"] for c in summary.get("citations", [])}):
+            return None
+        # Numbers alone do not show what a sentence claims.
+        if tools.claims_current_conditions(answer) or (
+                conflicts and not tools.acknowledges_conflict(answer, conflicts)):
             return None
         return answer if tools.language(answer) == lang else None
 
