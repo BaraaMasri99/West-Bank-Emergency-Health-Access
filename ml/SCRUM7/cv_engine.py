@@ -1,5 +1,6 @@
 import hashlib
 import platform
+from importlib.metadata import version, PackageNotFoundError
 import sklearn
 import pandas as pd
 import json
@@ -115,14 +116,15 @@ def tune_model(model, param_grid, X_train, y_train, folds):
 
     search.fit(X_train, y_train)
 
+    search.training_data_hash_ = training_hash(X_train, y_train)
+    return search
+
+
+def training_hash(X_train, y_train):
     training_data = pd.concat([X_train, y_train], axis=1)
     content = training_data.to_csv(index=True, lineterminator="\n")
 
-    search.training_data_hash_ = hashlib.sha256(
-        content.encode("utf-8")
-    ).hexdigest()
-
-    return search
+    return hashlib.sha256(content.encode("utf-8")).hexdigest()
 
 
 def summarize_tuning(search):
@@ -145,6 +147,9 @@ def save_tuning_result(search, model_name, output_dir):
     model_path = output_dir / f"{model_name}.joblib"
     results_path = output_dir / f"{model_name}_results.json"
 
+    if model_path.exists() or results_path.exists():
+        raise FileExistsError(f"Choose a new directory for {model_name}")
+
     results = summarize_tuning(search)
 
     settings = get_experiment_settings(search)
@@ -165,12 +170,21 @@ def save_tuning_result(search, model_name, output_dir):
         allow_nan=False
     )
 
-    joblib.dump(search.best_estimator_, model_path)
+    with model_path.open("xb") as binary:
+        joblib.dump(search.best_estimator_, binary)
+    with results_path.open("x", encoding="utf-8") as output:
+        output.write(content)
 
-    results_path.write_text(
-        content,
-        encoding="utf-8"
-    )
+
+def environment_versions():
+    versions = {"python": platform.python_version()}
+    for package in ("scikit-learn", "numpy", "pandas", "scipy", "joblib",
+                    "xgboost", "PyYAML", "jsonschema", "streamlit"):
+        try:
+            versions[package] = version(package)
+        except PackageNotFoundError:
+            versions[package] = None
+    return versions
 
 
 def get_experiment_settings(search):
@@ -185,6 +199,7 @@ def get_experiment_settings(search):
         "search_method": "GridSearchCV",
         "param_grid": search.param_grid,
         "model_params": search.estimator.named_steps["model"].get_params(),
+        "environment": environment_versions(),
         "python_version": platform.python_version(),
         "sklearn_version": sklearn.__version__,
         "numpy_version": np.__version__,

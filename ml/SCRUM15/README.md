@@ -63,12 +63,15 @@ Final model evaluation is outside the scope of SCRUM-15.
 
 Hyperparameter tuning reduced the training-validation gap for both tree-based models while improving their validation performance.
 
+The training-validation gaps were calculated using the same cross-validation folds used during model tuning.
+
 ## Project Files
 
 - `model_configs.py`: Model configurations and parameter grids.
 - `train_models.py`: Unified model training system.
 - `overfitting_analysis.py`: Training-validation gap analysis.
 - `prepare_saved_results.py`: Preparation of saved comparison results.
+- `prepare_handoff.py`: Generation of the model training handoff.
 - `requirements.txt`: Recorded SCRUM-15 dependency versions.
 - `tests/test_training.py`: Automated training tests.
 - `outputs/`: Reference models, metrics and analysis results.
@@ -79,6 +82,8 @@ Hyperparameter tuning reduced the training-validation gap for both tree-based mo
 Run all commands from the project root.
 
 ### Install dependencies
+
+Use the following pins for a separate training environment. Use root `requirements.txt` for the integrated application, including GIS. The two profiles pin different PyYAML releases (6.0.4 for local M2 verification and 6.0.5 for deployment).
 
 ```bash
 python -m pip install -r ml/SCRUM15/requirements.txt
@@ -106,21 +111,17 @@ python -c "from ml.SCRUM15.train_models import train_all_models; train_all_model
 
 Each experiment uses a unique run directory to prevent overwriting previous experiments.
 
-### Generate comparison results
+### Verify reference results
 
-```bash
-python -m ml.SCRUM15.prepare_saved_results
-```
+Run `python -m ml.SCRUM22.audit_reproducibility` from the repository root. The original preparation scripts now refuse to replace existing files. See the [M2 handoff](../SCRUM22/README.md) for the locked evaluation review and integrated UI tests.
 
-### Run overfitting analysis
-
-```bash
-python -m ml.SCRUM15.overfitting_analysis
-```
+The comparison, overfitting analysis, and handoff scripts use the reference artifacts in the `outputs/` directory. Newly trained pipelines are saved separately in unique run directories.
 
 ### Run automated tests
 
 ```bash
+python -m unittest discover -s ml/SCRUM6/tests -v
+python -m unittest discover -s ml/SCRUM7/tests -v
 python -m unittest discover -s ml/SCRUM15/tests -v
 ```
 
@@ -132,23 +133,89 @@ The Streamlit page is located at:
 
 The dashboard supports model selection, training progress, baseline and tuned metrics, model comparison charts, best hyperparameters, search grids, library versions and overfitting analysis.
 
-The page was tested locally using a temporary Streamlit launcher. Full integration with the shared application shell remains subject to team integration.
+SCRUM-22 verified this page inside the integrated Streamlit shell using AppTest and an isolated Gaussian NB run.
+
+## Model Training Handoff
+
+The unified model training handoff is available at:
+
+`ml/SCRUM15/outputs/model_training_handoff.json`
+
+The handoff contains:
+
+- Paths to all five trained pipelines.
+- Pipeline SHA-256 checksums.
+- Model results and their SHA-256 checksums.
+- Baseline and tuned cross-validation metrics.
+- Best hyperparameters and search grids.
+- Training data and CV fold hashes.
+- Dataset and split provenance.
+- Random seed and model selection metric.
+- Prediction score methods and decision thresholds.
+- Recorded model training environment versions.
+
+The handoff supports final evaluation, experiment reproducibility auditing, and model registry integration.
 
 ## Verification Results
 
-- Automated tests: 7/7 passed.
-- Full five-model training: passed.
-- Repeated experiment result comparison: 5/5 passed.
-- Saved pipeline loading and prediction: 5/5 passed.
-- Preliminary runtime compatibility checks: 5/5 passed.
-- Identical training data and CV fold hashes: verified.
+| Verification | Result |
+|---|---:|
+| SCRUM-6 automated tests | 4/4 passed |
+| SCRUM-7 automated tests | 12/12 passed |
+| SCRUM-15 automated tests | 7/7 passed |
+| Total automated tests | 23/23 passed |
+| Full five-model training | 5/5 passed |
+| Repeated experiment result comparison | 5/5 passed |
+| Saved pipeline loading and prediction | 5/5 passed |
+| Scikit-learn 1.8.0 compatibility | 5/5 passed |
+| Preliminary runtime compatibility checks | 5/5 passed |
+| Dependency consistency check | Passed |
+| Training data and CV fold hashes | Verified |
+
+All 23 automated tests were successfully executed after switching the local environment to scikit-learn 1.8.0.
+
+All five updated pipelines were loaded successfully without scikit-learn version mismatch warnings.
+
+Prediction compatibility was verified using training samples without accessing the reserved test partition.
+
+## Dependency Version Alignment
+
+The original SCRUM-15 implementation trained and saved all five models using scikit-learn 1.10.0.
+
+To align with the team's evaluation and deployment environment, all five models were subsequently retrained and saved using scikit-learn 1.8.0.
+
+The compatibility update was provided by Basel in commit:
+
+`8aef8183b84d0aed786efd2e00833cb2318f209d`
+
+The update preserved:
+
+- Original training code.
+- Frozen training partition.
+- Cross-validation folds.
+- Random seed.
+- Hyperparameter search grids.
+- Best hyperparameters.
+- Mean cross-validation accuracy.
+- Mean cross-validation F1-score.
+- Training comparison results.
+- Overfitting analysis results.
+
+The pipeline artifacts, recorded environment metadata, and corresponding SHA-256 checksums were updated.
+
+According to the compatibility update, the cross-validation comparison and overfitting analysis files remained byte-identical to the original results.
+
+The updated pipelines were incorporated into the SCRUM-15 branch through a fast-forward merge.
 
 ## Recorded Environment
 
+The following versions describe the local verification environment and SCRUM-15 dependency configuration.
+
 | Dependency | Version |
 |---|---|
-| Python | 3.14.0 |
-| Scikit-learn | 1.10.0 |
+| Python (Model Retraining) | 3.14.10 |
+| Python (Local Verification) | 3.14.0 |
+| Scikit-learn | 1.8.0 |
 | NumPy | 2.5.5 |
 | Pandas | 3.1.2 |
 | SciPy | 1.18.1 |
@@ -158,15 +225,39 @@ The page was tested locally using a temporary Streamlit launcher. Full integrati
 | Streamlit | 1.68.0 |
 | JSONSchema | 4.26.0 |
 
+The team's agreed scikit-learn version is pinned in `requirements.txt`.
+
+The installed local dependencies were checked using:
+
+```bash
+python -m pip check
+```
+
+Result:
+
+```text
+No broken requirements found.
+```
+
+Historical pipeline metadata records Python, scikit-learn, NumPy and pandas. Other versions in this table describe local verification only.
+
+Complete dependency version parity across all team environments remains subject to verification.
+
 ## Integration Notes and Limitations
 
 The models were trained using synthetic data. Cross-validation results should not be interpreted as independently validated real-world performance.
 
-The saved models require a compatible runtime environment. The team must coordinate its final Scikit-learn version before publishing models to the shared registry.
+Cross-validation metrics were used for model tuning and selection and do not replace final held-out test evaluation.
 
-Runtime prediction compatibility was checked on training samples, but actual registration in the shared Model Registry has not been performed.
+The saved reference pipelines use scikit-learn 1.8.0, aligned with the team's evaluation and deployment requirements.
 
-Final test evaluation is reserved for the responsible team member.
+All five updated pipelines were successfully loaded and tested locally under scikit-learn 1.8.0.
+
+Runtime prediction compatibility was checked on training samples. Actual registration in the shared Model Registry was not performed as part of this SCRUM-15 verification.
+
+For the integrated Training and Tuning page verification, see SCRUM-22.
+
+Final test evaluation is outside the scope of SCRUM-15 and is handled separately by the responsible team member.
 
 ## Author
 

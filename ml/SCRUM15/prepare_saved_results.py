@@ -22,6 +22,9 @@ OUTPUT_DIR = Path(__file__).resolve().parent / "outputs"
 
 def main():
 
+    output_path = OUTPUT_DIR / "training_comparison.json"
+    if output_path.exists():
+        raise FileExistsError(output_path)
     X, y = load_training_data()
     folds = make_cv_splits(X, y)
 
@@ -51,7 +54,8 @@ def main():
 
         settings = saved.pop("experiment_settings")
 
-        assert settings["folds_hash"] == get_folds_hash(folds)
+        if settings["folds_hash"] != get_folds_hash(folds):
+            raise ValueError(f"{name}: unexpected CV folds")
 
         if name == "gaussian_nb":
 
@@ -76,12 +80,8 @@ def main():
             "tuned": saved
         })
 
-    output_path = OUTPUT_DIR / "training_comparison.json"
-
-    output_path.write_text(
-        json.dumps(all_results, indent=4, allow_nan=False),
-        encoding="utf-8"
-    )
+    with output_path.open("x", encoding="utf-8") as output:
+        json.dump(all_results, output, indent=4, allow_nan=False)
 
     print("Training comparison saved successfully.")
 
