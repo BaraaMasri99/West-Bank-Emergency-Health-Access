@@ -129,6 +129,7 @@
         },
         "facility_id": {"type": ["string", "null"]},
         "facility_class": {"type": ["string", "null"]},
+        "route_tool": {"enum": ["nearest_facility", "calculate_emergency_route", "calculate_alternative_route"]},
         "scenario_id": {"enum": ["nearest_facility", "access_risk", "coverage", "road_closure", "candidate_centres", null]},
         "closure_id": {"type": ["string", "null"]},
         "source_ids": {"type": "array", "items": {"type": "string"}},

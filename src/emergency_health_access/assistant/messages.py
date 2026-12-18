@@ -124,13 +124,20 @@ def _route(s, ar):
 
 def _coverage(s, ar):
     place = s["selected_community"]
-    if ar:
+    extra = ""
+    if place:
         status = {COVERED: "ضمن الحد", OUTSIDE: "خارج الحد", UNREACHABLE: "غير متصل بالشبكة"}
-        extra = f" {place['name']}: {status.get(place['status'], 'غير مُقيّم')}." if place else ""
+        status_label = status.get(place["status"], "غير مُقيّم") if ar else place["status"].lower()
+        name = (place.get("name_ar") if ar else None) or place["name"]
+        extra = f" {name}: {status_label}."
+        minutes = place["estimated_minutes"]
+        if minutes is not None:
+            extra += (f" الزمن المقدّر من هذا التجمع إلى مركز الطوارئ: {minutes:g} دقيقة." if ar else
+                      f" Estimated travel time from this community to the emergency centre: {minutes:g} min.")
+    if ar:
         return (f"ضمن {s['threshold_minutes']} دقيقة: {s['within_threshold']} من "
                 f"{s['communities_total']} تجمعًا. خارج الحد: {s['over_threshold']}، غير متصل: "
                 f"{s['unreachable']}، غير مُقيّم: {s['unassessed']}.{extra} الأزمنة مقدّرة وليست مباشرة.")
-    extra = f" {place['name']}: {place['status'].lower()}." if place else ""
     return (f"Within {s['threshold_minutes']} minutes: {s['within_threshold']} of "
             f"{s['communities_total']} communities. Over the limit: {s['over_threshold']}; unreachable: "
             f"{s['unreachable']}; unassessed: {s['unassessed']}.{extra} Times are modelled, not live.")
@@ -178,15 +185,17 @@ def _documents(s, ar):
     if s["evidence_status"] == "insufficient_evidence" or not s["passages"]:
         return ("لا توجد أدلة كافية في المصادر المتوفرة للإجابة عن هذا السؤال." if ar
                 else "The available sources do not contain enough evidence to answer this.")
-    conflicting = {c for group in s.get("conflicting_citations", []) for c in group}
-    if conflicting:
-        # Quote every side of the disagreement rather than the first two passages.
-        quotes = " ".join(f"{p['text']} [{p['citation']}]" for p in s["passages"]
-                          if p["citation"] in conflicting)
-        return (f"المصادر متعارضة ولا يمكن اختيار قيمة واحدة. النصوص (بالإنجليزية): {quotes}" if ar
-                else f"The sources disagree, so no single value can be given: {quotes}")
-    quotes = " ".join(f"{p['text']} [{p['citation']}]" for p in s["passages"][:2])
-    return f"من المصادر المتوفرة (بالإنجليزية): {quotes}" if ar else quotes
+    intro = (
+        "مقتطفات من المصادر المتوفرة. المقتطفات لا تحسم الاختلافات أو تؤكد الظروف الحالية."
+        if ar else
+        "Excerpts from the available sources. These excerpts do not resolve disagreements or confirm current conditions."
+    )
+    if s.get("conflicting_citations"):
+        # Say so first when passages give different values for the same statement.
+        intro = ("المصادر متعارضة ولا يمكن اختيار قيمة واحدة. " if ar
+                 else "The sources disagree, so no single value can be given. ") + intro
+    quotes = "\n\n".join(f"“{p['text']}” [{p['citation']}]" for p in s["passages"])
+    return f"{intro}\n\n{quotes}"
 
 
 def _source(s, ar):

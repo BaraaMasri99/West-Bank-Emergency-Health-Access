@@ -69,6 +69,8 @@ def risk_panel(result):
     probability = prediction["probability_access_difficulty"]
     value = f"{probability:.1%}" if probability is not None else f"{prediction['score']:.4f}"
     st.metric("Estimated probability" if probability is not None else "Decision score", value)
+    if "explanation" not in result:
+        return []
     st.caption("Feature contributions use training-reference values and describe associations.")
     contributions = [
         {**item, "value": str(item["value"]), "reference_value": str(item["reference_value"])}

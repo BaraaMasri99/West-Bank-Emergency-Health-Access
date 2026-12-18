@@ -81,6 +81,8 @@ st.session_state["gis_context"] = result["context"]
   - If passages make the same statement with different numbers, the answer must say the sources disagree and cite every passage involved. Otherwise the fixed wording quotes all sides, and a warning is added. Added after SCRUM-27 AR-26.
 
   These are pattern checks, not a full reading of meaning. A conflict worded differently in each source is not detected.
+
+  Since SCRUM-28, answers from `retrieve_official_documents` are never worded by the model: the passages are quoted locally, and the answer opens by saying the sources disagree when a conflict is detected. The checks above still apply to model wording for the other tools.
 - The wording request has no tools, so instructions inside a retrieved document cannot run one.
 - Risk inputs and risk results are never sent. Questions that appear to contain household details or an ID number are stopped before sending. This is a pattern check and can miss cases, so **the page should tell users not to type personal details**.
 

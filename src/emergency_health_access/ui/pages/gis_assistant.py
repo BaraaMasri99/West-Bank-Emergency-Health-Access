@@ -12,7 +12,7 @@ from emergency_health_access.gis.errors import ScenarioError
 from emergency_health_access.gis.routing import FACILITY_CLASSES, GISError, routing_service
 from emergency_health_access.gis.scenario_requests import SCENARIOS, dispatch
 from emergency_health_access.registry.gis_catalog import CatalogError
-from emergency_health_access.ui.pages import gis_results
+from emergency_health_access.ui.pages import ask_gis, gis_results
 
 
 def show_evidence(sources):
@@ -43,10 +43,18 @@ def route_panel(data):
         st.warning(warning)
 
 
-def coverage_panel(root, coverage):
-    threshold = st.radio("Coverage threshold (minutes)", THRESHOLDS, horizontal=True,
-                         key="gis_coverage_threshold")
-    rows = coverage_view(coverage, threshold)
+def coverage_panel(root, coverage, *, snapshot=False):
+    if snapshot:
+        threshold = coverage["threshold_min"]
+        rows = coverage["rows"]
+        snap_limit = coverage["snap_limit_m"]
+        st.caption(f"Coverage threshold · {threshold} minutes")
+    else:
+        threshold = st.radio("Coverage threshold (minutes)", THRESHOLDS, horizontal=True,
+                             key="gis_coverage_threshold")
+        rows = coverage_view(coverage, threshold)
+        snap_limit = coverage["snap_limit"]
+        ask_gis.context()["measurement"]["threshold_min"] = threshold
     counts = Counter(row["Coverage"] for row in rows)
     for column, status in zip(st.columns(len(COVERAGE_COLORS)), COVERAGE_COLORS):
         column.metric(status, counts[status])
@@ -56,7 +64,7 @@ def coverage_panel(root, coverage):
                "WGS84 community points (EPSG:4326)")
     st.warning("Estimated origin-to-centre travel times use assumed road speeds and directions. "
                "Facility availability is unknown. "
-               f"Communities beyond the {coverage['snap_limit']:g} m road-network snap limit are unassessed.")
+               f"Communities beyond the {snap_limit:g} m road-network snap limit are unassessed.")
     st.dataframe(rows, hide_index=True, column_order=[
         "Community", "Governorate", "Coverage", "Estimated minutes", "Network snap (m)",
         "Community ID", "Nearest centre ID",
@@ -82,9 +90,11 @@ def draw_map(service, primary, alternate, extra, picked, *, coverage_rows=None):
                                 get_radius=95, radius_min_pixels=3, pickable=True))
         labels.append("Grey · locality")
     center = primary["origin"] if primary else (None if extra else picked)
-    for route_data, color, label in ((alternate, [216, 132, 32], "Orange · alternate route"),
-                                     (primary, [38, 99, 188], "Blue · main route")):
+    for route_data in (alternate, primary):
         if show_routes and route_data and route_data["geometry"] is not None:
+            is_alternate = route_data["route_kind"] == "alternate"
+            color = [216, 132, 32] if is_alternate else [38, 99, 188]
+            label = "Orange · alternate route" if is_alternate else "Blue · main route"
             layers.append(pdk.Layer("GeoJsonLayer", {"type": "Feature", "geometry": route_data["geometry"],
                                                       "properties": {}}, id=route_data["route_kind"],
                                     get_line_color=color, line_width_min_pixels=4))
@@ -133,10 +143,13 @@ def draw_map(service, primary, alternate, extra, picked, *, coverage_rows=None):
     )
     if labels:
         st.caption("  |  ".join(labels))
-    selected = event.selection.objects.get("gis-localities", [])
+    selected = event["selection"]["objects"].get("gis-localities", [])
     if selected and selected[0].get("place_id") in service.places:
-        st.session_state["gis_map_place"] = selected[0]["place_id"]
-        st.caption(f"Map selection: {selected[0]['name']}. Choose Map selection as the origin.")
+        ask_gis.sync_map_place(service.places[selected[0]["place_id"]])
+        st.caption(f"Map selection: {selected[0]['name']}. Choose Map selection as the manual origin.")
+    else:
+        ask_gis.sync_map_place(None)
+    st.caption("[© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)")
 
 
 def render(*, root, selection, scenario_handlers=None, **_):
@@ -175,12 +188,16 @@ def _render(service, selection, scenario_handlers):
         else:
             st.info("Select a locality on the map below.")
 
+    ask_gis.sync_control_place(place)
+    with st.expander("Demo or synthetic risk inputs"):
+        risk_input = st.text_area(
+            "Risk inputs (JSON)", key="gis_risk_inputs",
+            help="Enter synthetic features or community records. A blank input uses a packaged example.",
+        )
+
     with st.form("gis_request"):
         query = st.text_input("GIS request", placeholder="Nearest hospital from Nablus")
         with st.expander("Risk, ranking and evidence options"):
-            risk_input = st.text_area("Risk inputs (JSON)",
-                                      help="Enter one feature object or a list of community records. "
-                                           "A blank input uses a packaged synthetic example.")
             risk_level = st.selectbox("Risk aggregation", ["community", "governorate"])
             ranking_threshold = st.selectbox("Candidate coverage threshold (minutes)", THRESHOLDS, index=2)
             use_risk = st.checkbox("Use the last community risk aggregate for ranking")
@@ -219,6 +236,7 @@ def _render(service, selection, scenario_handlers):
     }
     if submitted or show_coverage or show_closure or show_risk or show_ranking:
         st.session_state.pop("gis_result", None)
+        st.session_state.pop(ask_gis.TURN, None)
         try:
             if query.strip():
                 result = dispatch(service, query, origin=place, facility_class=facility_class,
@@ -245,12 +263,36 @@ def _render(service, selection, scenario_handlers):
                 service.root, result["scenario_id"], evidence_question,
             )
             st.session_state["gis_result"] = result
+            threshold = (ranking_threshold if "ranking" in result
+                         else st.session_state.get("gis_coverage_threshold") if "coverage" in result
+                         else None)
+            if route := result.get("route"):
+                origin = route["origin"]
+                matching_places = [
+                    item for item in service.places.values()
+                    if (item["longitude"], item["latitude"]) == (origin["longitude"], origin["latitude"])
+                ]
+                if len(matching_places) == 1:
+                    place = matching_places[0]
+                elif not place or (place["longitude"], place["latitude"]) != (origin["longitude"], origin["latitude"]):
+                    place = origin
+            ask_gis.sync_manual_result(result, place, threshold=threshold, facility_class=facility_class)
         except (GISError, ScenarioError) as exc:
             st.error(str(exc))
         except (OSError, ValueError, KeyError) as exc:
             st.error(f"GIS scenario could not run. {exc}")
 
-    result = st.session_state.get("gis_result", {})
+    ask_gis.controls(service.root, risk_input)
+    response = ask_gis.response_panel(service.root, risk_input)
+    ask_gis.context_panel(service.sources)
+    if response:
+        result = ask_gis.scenario_result(response)
+        risk = result.get("risk", {})
+        if risk.get("aggregation_level") == "community":
+            st.session_state["gis_community_risk"] = community_risk_from_aggregate(risk)
+            st.session_state["gis_community_risk_score_method"] = risk["model"]["score_method"]
+    else:
+        result = st.session_state.get("gis_result", {})
     primary, alternate = result.get("route"), result.get("alternate")
     coverage_rows = None
     overlays = list(result.get("layers", []))
@@ -269,8 +311,13 @@ def _render(service, selection, scenario_handlers):
                 st.info("Scenario selected. Results will appear when its backend is connected.")
             for warning in result.get("warnings", []):
                 st.warning(warning)
-            if result.get("coverage") is not None:
-                coverage_rows, coverage_overlay = coverage_panel(service.root, result["coverage"])
+            coverage = result.get("coverage")
+            snapshot = result.get("coverage_snapshot")
+            if coverage is not None or snapshot is not None:
+                coverage_rows, coverage_overlay = coverage_panel(
+                    service.root, snapshot if snapshot is not None else coverage,
+                    snapshot=snapshot is not None,
+                )
                 if coverage_overlay:
                     overlays.append(coverage_overlay)
             if result.get("rows"):
@@ -282,18 +329,27 @@ def _render(service, selection, scenario_handlers):
                 if key in result:
                     overlays.extend(panel(result[key]))
         gis_results.show_document_evidence(result.get("cited_documents"))
-    draw_map(service, primary, alternate, overlays, place, coverage_rows=coverage_rows)
+    draw_map(service, primary, alternate, overlays, ask_gis.context()["active_place"],
+             coverage_rows=coverage_rows)
 
     spatial = [s for s in service.sources.values() if s.geometry_type != "none"]
     if spatial:
         ids = [s.dataset_id for s in spatial]
         current = selection.gis_source_id
+        def select_source():
+            ask_gis.context()["source_ids"] = [st.session_state["gis_spatial_source"]]
+
         layer_id = st.selectbox("Spatial source", ids, index=ids.index(current) if current in ids else 0,
+                                key="gis_spatial_source", on_change=select_source,
                                 format_func=lambda key: service.sources[key].title)
         selection.gis_source_id = layer_id
         record = service.describe_spatial_layer(layer_id)
         st.write(record["rag_summary"])
+        source_date = record["source_date"] or "Source date unknown"
+        st.caption(f"{record['source_name']} · {source_date} · {record['data_status']}")
         st.caption(record["source_date_note"])
+        for index, url in enumerate(record["source_urls"], 1):
+            st.link_button(f"Open spatial source {index}", url)
         for limitation in record["limitations"]:
             st.write(limitation)
         if record["warning"]:

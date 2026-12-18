@@ -282,8 +282,8 @@ def _coverage(data, place):
             "within_threshold": counts[COVERED], "over_threshold": counts[OUTSIDE],
             "unreachable": counts[UNREACHABLE], "unassessed": counts[UNASSESSED],
             "snap_limit_m": data["snap_limit_m"], "review_date": data["metadata"]["review_date"],
-            "selected_community": row and {"name": row["Community"], "status": row["Coverage"],
-                                           "estimated_minutes": row["Estimated minutes"]}}
+            "selected_community": row and {"name": row["Community"], "name_ar": place.get("community_name_ar"),
+                                           "status": row["Coverage"], "estimated_minutes": row["Estimated minutes"]}}
 
 
 def _closure(data, _place):
