@@ -12,6 +12,7 @@ from emergency_health_access.gis.errors import ScenarioError
 from emergency_health_access.gis.routing import FACILITY_CLASSES, GISError, routing_service
 from emergency_health_access.gis.scenario_requests import SCENARIOS, dispatch
 from emergency_health_access.registry.gis_catalog import CatalogError
+from emergency_health_access.ui import components as ui
 from emergency_health_access.ui.pages import ask_gis, gis_results
 
 
@@ -169,6 +170,12 @@ def render(*, root, selection, scenario_handlers=None, **_):
 
 
 def _render(service, selection, scenario_handlers):
+    ui.intro("Find the nearest facility, check coverage, compare a road closure, analyse access "
+             "risk or rank candidate centres. Ask in Arabic or English, or use the manual controls.")
+    st.markdown('<div class="eha-rtl eha-intro" lang="ar" dir="rtl">مساعد التخطيط للوصول الصحي الطارئ في الضفة الغربية — '
+            'اسأل بالعربية أو الإنجليزية، أو استخدم أدوات التحكم اليدوية.</div>', unsafe_allow_html=True)
+    ui.badges([(name, "brand") for name in SCENARIOS.values()] +
+              [("Modelled travel times, not live", "warning")])
     st.caption("Historical and modelled GIS analysis. Distances and times use the supplied road graph.")
     mode = st.radio("Origin input", ["Locality", "Coordinates", "Map selection"], horizontal=True)
     place = None

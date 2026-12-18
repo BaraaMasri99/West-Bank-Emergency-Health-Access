@@ -40,6 +40,8 @@ class AppShellTest(unittest.TestCase):
     def test_page_navigation_and_session_selections(self):
         app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
         self.assertFalse(app.exception)
+        self.assertEqual(app.title[0].value, "Overview")
+        app.sidebar.radio[1].set_value("Data Explorer").run()
         app.button[0].click().run()
         self.assertTrue(app.session_state.selections.dataset_id)
         for page in ("Training & Tuning", "Results & Explainability", "Registry & Prediction"):

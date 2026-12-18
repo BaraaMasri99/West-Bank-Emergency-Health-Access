@@ -85,6 +85,7 @@ class ReleaseDashboardTests(unittest.TestCase):
     def test_packaged_data_valid_upload_invalid_upload_and_recovery(self):
         app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
         self.assertFalse(app.exception)
+        app.sidebar.radio[1].set_value("Data Explorer").run()
         self.assertIn("Select this dataset", [button.label for button in app.button])
         next(r for r in app.radio if r.label == "Dataset source").set_value("Upload household CSV").run()
         app.file_uploader[0].set_value(("synthetic-test.csv", sample_upload(), "text/csv")).run()

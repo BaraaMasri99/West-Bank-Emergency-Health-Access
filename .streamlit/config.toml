@@ -1,0 +1,19 @@
+# Visual theme for the Emergency Health Access app (ui-redesign).
+# Colours match the Figma "Emergency Health Access — UI Redesign" foundations.
+[theme]
+base = "light"
+primaryColor = "#0E7C86"
+backgroundColor = "#F6F8FB"
+secondaryBackgroundColor = "#EEF3F8"
+textColor = "#14212E"
+font = "sans serif"
+borderColor = "#DCE3EA"
+baseRadius = "0.6rem"
+showWidgetBorder = true
+
+[theme.sidebar]
+backgroundColor = "#0F2A43"
+secondaryBackgroundColor = "#16395A"
+textColor = "#E6EEF5"
+primaryColor = "#5FD0D8"
+borderColor = "#24496B"

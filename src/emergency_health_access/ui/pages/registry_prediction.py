@@ -2,6 +2,7 @@ import streamlit as st
 from jsonschema.exceptions import ValidationError
 
 from emergency_health_access.contracts.model_runtime import predict, schema, validate_request
+from emergency_health_access.ui import components as ui
 
 
 def feature_input(field, spec, previous):
@@ -14,6 +15,29 @@ def feature_input(field, spec, previous):
     if spec["type"] == "number":
         return st.number_input(label, min_value=float(minimum), value=float(value))
     return st.number_input(label, min_value=minimum, value=value, step=1)
+
+
+def show_prediction(response, entry):
+    """Summarise the prediction response; the full payload stays available below."""
+    predicted = response["predicted_class"]
+    meaning = entry.get("class_mapping", {}).get(str(predicted), f"Class {predicted}")
+    cards = [("Predicted class", f"{predicted} · {meaning}", None)]
+    if "score" in response:
+        threshold = entry.get("threshold")
+        if response["score_method"] == "predict_proba":
+            cards.append(("Probability of class 1", f"{response['score']:.1%}",
+                          f"Class 1 is predicted when the probability is at least {threshold}."))
+        else:
+            cards.append(("Decision score", f"{response['score']:+.3f}",
+                          f"Decision-function score, not a probability. Class 1 is predicted "
+                          f"when the score is at least {threshold}."))
+    ui.metrics(cards)
+    if response.get("score_method") == "decision_function":
+        st.caption("This model scores with a decision function and does not output probabilities.")
+    for warning in response.get("warnings", []):
+        st.warning(warning)
+    with st.expander("Full prediction response"):
+        st.json(response)
 
 
 def render(*, selection, registry, predictor, preferred_model_id=None, **_):
@@ -41,8 +65,12 @@ def render(*, selection, registry, predictor, preferred_model_id=None, **_):
     previous = (selection.request or {}).get("features", {})
     with st.form("manual_prediction"):
         st.subheader("Manual prediction inputs")
-        features = {field: feature_input(field, spec, previous.get(field))
-                    for field, spec in feature_schema.items()}
+        st.caption("Inputs follow the saved feature schema. Values outside its ranges are rejected.")
+        columns = st.columns(3)
+        features = {}
+        for index, (field, spec) in enumerate(feature_schema.items()):
+            with columns[index % 3]:
+                features[field] = feature_input(field, spec, previous.get(field))
         submitted = st.form_submit_button("Validate inputs" if not runnable
                                           else "Run prediction")
     if not submitted:
@@ -57,7 +85,7 @@ def render(*, selection, registry, predictor, preferred_model_id=None, **_):
         if runnable:
             selection.response = predict(predictor, registry[model_id], request)
             st.success("Prediction completed.")
-            st.json(selection.response)
+            show_prediction(selection.response, registry[model_id])
         else:
             st.success("Prediction inputs validated.")
     except ValidationError as exc:
