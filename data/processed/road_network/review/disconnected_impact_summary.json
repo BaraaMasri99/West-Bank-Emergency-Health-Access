@@ -1,0 +1,9 @@
+{
+  "reviewed_components": 265,
+  "components_with_assessed_communities": 0,
+  "components_with_provisional_centres": 4,
+  "components_without_graph_edges": 0,
+  "components_sharing_largest_graph_component": 0,
+  "method": "GRASS cat is matched to source segment fid as validated by audit_summary.json; community and centre nodes are assigned to the existing endpoint graph; no spatial connection is inferred.",
+  "caveat": "Counts are review priorities, not unique population totals across rows or verified road access."
+}

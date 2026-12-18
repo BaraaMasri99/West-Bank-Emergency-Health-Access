@@ -236,3 +236,8 @@ Assets/
 /ml/SCRUM15/runs/
 /ml/SCRUM7/outputs/
 /test_training_page.py
+
+# Local G2 integration verification outputs and environments
+/.g2-runs/
+/.venv-scrum27/
+/.scrum27-runs/

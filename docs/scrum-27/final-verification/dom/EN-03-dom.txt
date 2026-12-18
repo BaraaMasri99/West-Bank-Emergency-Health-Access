@@ -1,0 +1,188 @@
+- iframe [active]:
+  - log
+  - log
+  - link "Skip to main content":
+    - /url: "#stMain"
+  - region "Sidebar":
+    - heading "Emergency Health Access" [level=1]
+    - paragraph: Mode
+    - radiogroup "Mode":
+      - radio "Machine Learning"
+      - paragraph: Machine Learning
+      - radio "GIS" [checked]
+      - paragraph: GIS
+  - banner:
+    - button "Expand sidebar":
+      - generic: keyboard_double_arrow_right
+    - button "Fork":
+      - generic: Fork
+    - button "source"
+    - button "Main menu":
+  - main:
+    - heading "GIS Assistant" [level=1]:
+      - text: GIS Assistant
+      - link "Link to heading":
+        - /url: "#gis-assistant"
+    - paragraph: Historical and modelled GIS analysis. Distances and times use the supplied road graph.
+    - paragraph: Origin input
+    - radiogroup "Origin input":
+      - radio "Locality" [checked]
+      - paragraph: Locality
+      - radio "Coordinates"
+      - paragraph: Coordinates
+      - radio "Map selection"
+      - paragraph: Map selection
+    - paragraph: Locality
+    - combobox "Locality"
+    - button "Clear value":
+    - button "Open":
+    - generic "Demo or synthetic risk inputs":
+      - generic: keyboard_arrow_right
+      - paragraph: Demo or synthetic risk inputs
+    - paragraph: GIS request
+    - textbox "GIS request":
+      - /placeholder: Nearest hospital from Nablus
+    - generic "Risk, ranking and evidence options":
+      - generic: keyboard_arrow_right
+      - paragraph: Risk, ranking and evidence options
+    - paragraph: Facility class
+    - combobox "Facility class"
+    - button "Open":
+    - checkbox "Show an alternate route if available" [checked]
+    - paragraph: Show an alternate route if available
+    - button "Run GIS request":
+      - paragraph: Run GIS request
+    - button "Show coverage gaps":
+      - paragraph: Show coverage gaps
+    - button "Compare road closure":
+      - paragraph: Compare road closure
+    - button "Analyze access risk":
+      - paragraph: Analyze access risk
+    - button "Rank candidate centres":
+      - paragraph: Rank candidate centres
+    - heading "Ask GIS" [level=3]:
+      - text: Ask GIS
+      - link "Link to heading":
+        - /url: "#ask-gis"
+    - paragraph: Ask in Arabic or English. Questions go to a language-model provider. Keep personal details out of questions and use only demo or synthetic risk records.
+    - paragraph: Ask GIS question
+    - textbox "Ask GIS question":
+      - /placeholder: وين أقرب مستشفى من نابلس؟
+    - button "Ask GIS" [active]:
+      - paragraph: Ask GIS
+    - button "New GIS chat":
+      - paragraph: New GIS chat
+    - generic: "Hypothetical closure VCL_0018 (not observed): communities within 10 minutes go from 455 to 454. In Urif the modelled time goes from 9.4337 to 10.1075 minutes."
+    - paragraph: Hypothetical scenario · Synthetic inputs · Modelled estimate · Historical or estimated data
+    - alert:
+      - paragraph: This closure is hypothetical and was not observed. It is not a current road condition.
+    - alert:
+      - paragraph: Travel times are modelled from assumed road speeds and directions.
+    - generic "Ask GIS sources":
+      - generic: keyboard_arrow_down
+      - paragraph: Ask GIS sources
+    - generic: "[1] Dated West Bank access closures and obstacles · OCHA oPt and PRCS GIS · 2022-2025; source-specific dates vary · real"
+    - paragraph: The package combines dated snapshots; where available, original record date fields are retained.
+    - link "Open Ask GIS source 1":
+      - /url: https://gis.unocha.org/server/rest/services/Hosted/Closures_Nov_2025__view/FeatureServer/0
+      - paragraph: Open Ask GIS source 1
+    - generic: "[2] West Bank road network, OSM-derived through PRCS GIS · PRCS GIS / OpenStreetMap-derived · Source date unknown · real"
+    - paragraph: A direct source snapshot timestamp is not present in the supplied package.
+    - link "Open Ask GIS source 2":
+      - /url: https://gis.palestinercs.org/
+      - paragraph: Open Ask GIS source 2
+    - paragraph: "GIS context · West Bank health baseline · نابْلُس (35.26008, 32.22176) · Modelled road-network time · 2017 population · Sources: Dated West Bank access closures and obstacles, West Bank road network, OSM-derived through PRCS GIS"
+    - heading "Road closure comparison" [level=3]:
+      - text: Road closure comparison
+      - link "Link to heading":
+        - /url: "#road-closure-comparison"
+    - alert:
+      - paragraph: VCL_0018 is a hypothetical closure. Travel times use assumed speeds and directions.
+    - paragraph: Reviewed 2026-12-14 · WGS84 points and routes · Estimated minutes
+    - table:
+      - rowgroup:
+        - row "Threshold (min) Before After":
+          - columnheader "Threshold (min)":
+            - paragraph: Threshold (min)
+          - columnheader "Before":
+            - paragraph: Before
+          - columnheader "After":
+            - paragraph: After
+      - rowgroup:
+        - row "10 455 454":
+          - cell "10":
+            - paragraph: "10"
+          - cell "455":
+            - paragraph: "455"
+          - cell "454":
+            - paragraph: "454"
+        - row "20 613 613":
+          - cell "20":
+            - paragraph: "20"
+          - cell "613":
+            - paragraph: "613"
+          - cell "613":
+            - paragraph: "613"
+        - row "30 640 640":
+          - cell "30":
+            - paragraph: "30"
+          - cell "640":
+            - paragraph: "640"
+          - cell "640":
+            - paragraph: "640"
+    - checkbox "Affected communities only" [checked]
+    - paragraph: Affected communities only
+    - button "Show/hide columns":
+    - button "Download as CSV":
+    - button "Search":
+    - button "Fullscreen":
+    - checkbox "Show baseline and detour service areas"
+    - paragraph: Show baseline and detour service areas
+    - checkbox "Localities" [checked]
+    - paragraph: Localities
+    - checkbox "Routes" [checked]
+    - paragraph: Routes
+    - checkbox "Route endpoints" [checked]
+    - paragraph: Route endpoints
+    - checkbox "Urif baseline route" [checked]
+    - paragraph: Urif baseline route
+    - checkbox "Urif simulated detour" [checked]
+    - paragraph: Urif simulated detour
+    - checkbox "Simulated closed segment" [checked]
+    - paragraph: Simulated closed segment
+    - checkbox "Compared communities" [checked]
+    - paragraph: Compared communities
+    - button "Fullscreen":
+    - region "Map"
+    - list:
+      - text: ©
+      - link "OpenStreetMap":
+        - /url: https://www.openstreetmap.org/copyright
+      - text: contributors ©
+      - link "CARTO":
+        - /url: https://carto.com/about-carto/
+    - button "Zoom In"
+    - button "Zoom Out"
+    - paragraph: Grey · locality | Blue · Urif baseline route | Amber · Urif simulated detour | Red · Simulated closed segment | Purple · Compared communities
+    - paragraph:
+      - link "© OpenStreetMap contributors":
+        - /url: https://www.openstreetmap.org/copyright
+    - paragraph: Spatial source
+    - combobox "Spatial source"
+    - button "Open":
+    - paragraph: "Officially sourced West Bank community points with 2017 population values. Stable join field: community_id."
+    - paragraph: PRCS GIS / PCBS · 2017 · real
+    - paragraph: Population reference year recorded in the supplied package.
+    - link "Open spatial source 1":
+      - /url: https://gis.palestinercs.org/
+      - paragraph: Open spatial source 1
+    - paragraph: Population values refer to 2017 and are not current headcounts.
+    - paragraph: Community identifiers are source-derived; do not infer missing population values.
+    - alert:
+      - paragraph: Historical population only; do not present as a current estimate.
+- link:
+  - /url: https://streamlit.io/cloud
+- link "App Creator Avatar":
+  - /url: https://share.streamlit.io/user/hamzahbisheh2006-ship-it
+  - img "App Creator Avatar"
+- iframe

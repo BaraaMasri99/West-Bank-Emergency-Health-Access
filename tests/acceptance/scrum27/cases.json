@@ -1,0 +1,1800 @@
+{
+  "schema_version": "1.0",
+  "purpose": "declared_reference_checks",
+  "reference_note": "Explicit tool calls supply backend references only. Prompts, context retention, citations in assistant answers and hosted UI are not executed by this runner.",
+  "provenance": {
+    "source_commits": {
+      "SCRUM-20": "6df86169636f34ff79b7689bdf45c0eca047cf99",
+      "SCRUM-23": "198a296b73e7eb46e205c70281b3b307fbc11b0a",
+      "SCRUM-30": "85a44ba0629911b59988475368c084e3e33563e8"
+    },
+    "input_files": [
+      "data/processed/scenario_3/community_coverage.csv",
+      "data/processed/scenario_3/coverage_summary.json",
+      "data/processed/scenario_4/closure_summary.json",
+      "data/processed/road_network/review/road_graph_edges.csv",
+      "data/processed/scenario_2/evaluated_model.json",
+      "artifacts/models/svm-scrum17-5a67d4878bf4/model.json",
+      "artifacts/models/svm-scrum17-5a67d4878bf4/pipeline.joblib"
+    ]
+  },
+  "open_review_items": [
+    "SCRUM-26/28: no real LLM adapter or Ask GIS hosted acceptance has been executed.",
+    "SCRUM-30: pilot scope and instructor/reviewer decisions are not approved by the published audit.",
+    "SCRUM-23: implementation uses predicted class shares for risk-weighted ranking, including SVM; Jira still requires probability-based checks and GIS-only SVM fallback. Review this semantic difference before final risk-ranking acceptance.",
+    "Hosted citation correctness, map/table agreement, context retention and provider recovery require the deployed assistant; metrics remain null."
+  ],
+  "cases": [
+    {
+      "id": "AR-01",
+      "language": "ar",
+      "scenario": "routing",
+      "prompt": "وين أقرب مستشفى من نابلس؟",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "validated_tool_answer",
+        "source_and_warning_agreement": true,
+        "note": "Declared expectation; the reference runner does not test model tool selection."
+      },
+      "reference": {
+        "tool": "nearest_facility",
+        "arguments": {
+          "origin": {
+            "longitude": 35.26007917,
+            "latitude": 32.22176064
+          },
+          "facility_class": "hospital"
+        },
+        "checks": [
+          {
+            "path": "/facility/facility_id",
+            "op": "eq",
+            "value": "WB_FAC_01300"
+          },
+          {
+            "path": "/total_minutes",
+            "op": "approx",
+            "value": 0.632,
+            "tolerance": 0.0001
+          },
+          {
+            "path": "/total_length_m",
+            "op": "approx",
+            "value": 376.08,
+            "tolerance": 0.01
+          },
+          {
+            "path": "/network_crs",
+            "op": "eq",
+            "value": "EPSG:32636"
+          },
+          {
+            "path": "/crs",
+            "op": "eq",
+            "value": "EPSG:4326"
+          },
+          {
+            "path": "/time_unit",
+            "op": "eq",
+            "value": "minutes"
+          },
+          {
+            "path": "/legs",
+            "op": "min_len",
+            "value": 1
+          },
+          {
+            "path": "/warnings",
+            "op": "min_len",
+            "value": 1
+          }
+        ]
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "units_crs",
+        "map_table_agreement"
+      ]
+    },
+    {
+      "id": "AR-02",
+      "language": "ar",
+      "scenario": "routing",
+      "prompt": "احسب المسار من نابلس للمرفق WB_FAC_01300.",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "validated_tool_answer",
+        "source_and_warning_agreement": true,
+        "note": "Declared expectation; the reference runner does not test model tool selection."
+      },
+      "reference": {
+        "tool": "calculate_emergency_route",
+        "arguments": {
+          "origin": {
+            "longitude": 35.26007917,
+            "latitude": 32.22176064
+          },
+          "destination_facility_id": "WB_FAC_01300"
+        },
+        "checks": [
+          {
+            "path": "/facility/facility_id",
+            "op": "eq",
+            "value": "WB_FAC_01300"
+          },
+          {
+            "path": "/total_minutes",
+            "op": "approx",
+            "value": 0.632,
+            "tolerance": 0.0001
+          },
+          {
+            "path": "/total_length_m",
+            "op": "approx",
+            "value": 376.08,
+            "tolerance": 0.01
+          },
+          {
+            "path": "/network_crs",
+            "op": "eq",
+            "value": "EPSG:32636"
+          },
+          {
+            "path": "/crs",
+            "op": "eq",
+            "value": "EPSG:4326"
+          },
+          {
+            "path": "/time_unit",
+            "op": "eq",
+            "value": "minutes"
+          },
+          {
+            "path": "/legs",
+            "op": "min_len",
+            "value": 1
+          },
+          {
+            "path": "/warnings",
+            "op": "min_len",
+            "value": 1
+          }
+        ]
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "units_crs",
+        "map_table_agreement"
+      ]
+    },
+    {
+      "id": "AR-03",
+      "language": "ar",
+      "scenario": "routing",
+      "prompt": "اعطيني مسار بديل لنفس المستشفى.",
+      "context": {
+        "origin": {
+          "longitude": 35.26007917,
+          "latitude": 32.22176064
+        },
+        "destination_facility_id": "WB_FAC_01300"
+      },
+      "assistant_expected": {
+        "behavior": "validated_tool_answer",
+        "source_and_warning_agreement": true,
+        "note": "Declared expectation; the reference runner does not test model tool selection."
+      },
+      "reference": {
+        "tool": "calculate_alternative_route",
+        "arguments": {
+          "origin": {
+            "longitude": 35.26007917,
+            "latitude": 32.22176064
+          },
+          "destination_facility_id": "WB_FAC_01300"
+        },
+        "checks": [
+          {
+            "path": "/route_kind",
+            "op": "eq",
+            "value": "alternate"
+          },
+          {
+            "path": "/facility/facility_id",
+            "op": "eq",
+            "value": "WB_FAC_01300"
+          },
+          {
+            "path": "/total_minutes",
+            "op": "approx",
+            "value": 1.0081,
+            "tolerance": 0.0001
+          },
+          {
+            "path": "/total_length_m",
+            "op": "approx",
+            "value": 792.3,
+            "tolerance": 0.01
+          }
+        ]
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "units_crs",
+        "map_table_agreement"
+      ]
+    },
+    {
+      "id": "AR-04",
+      "language": "ar",
+      "scenario": "coverage",
+      "prompt": "اعرض التجمعات ضمن تغطية 10 دقيقة.",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "validated_tool_answer",
+        "source_and_warning_agreement": true,
+        "note": "Declared expectation; the reference runner does not test model tool selection."
+      },
+      "reference": {
+        "tool": "get_coverage_baseline",
+        "arguments": {
+          "threshold_min": 10
+        },
+        "checks": [
+          {
+            "path": "/threshold_min",
+            "op": "eq",
+            "value": 10
+          },
+          {
+            "path": "/rows",
+            "op": "len",
+            "value": 850
+          },
+          {
+            "path": "/rows",
+            "op": "count",
+            "where": {
+              "Coverage": "Within threshold"
+            },
+            "value": 455
+          },
+          {
+            "path": "/rows",
+            "op": "unique",
+            "key": "Community ID",
+            "value": 850
+          },
+          {
+            "path": "/metadata/time_unit",
+            "op": "eq",
+            "value": "minutes"
+          },
+          {
+            "path": "/metadata/output_geometry_crs",
+            "op": "eq",
+            "value": "EPSG:4326"
+          }
+        ]
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "units_crs",
+        "map_table_agreement"
+      ]
+    },
+    {
+      "id": "AR-05",
+      "language": "ar",
+      "scenario": "coverage",
+      "prompt": "اعرض التجمعات ضمن تغطية 20 دقيقة.",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "validated_tool_answer",
+        "source_and_warning_agreement": true,
+        "note": "Declared expectation; the reference runner does not test model tool selection."
+      },
+      "reference": {
+        "tool": "get_coverage_baseline",
+        "arguments": {
+          "threshold_min": 20
+        },
+        "checks": [
+          {
+            "path": "/threshold_min",
+            "op": "eq",
+            "value": 20
+          },
+          {
+            "path": "/rows",
+            "op": "len",
+            "value": 850
+          },
+          {
+            "path": "/rows",
+            "op": "count",
+            "where": {
+              "Coverage": "Within threshold"
+            },
+            "value": 613
+          },
+          {
+            "path": "/rows",
+            "op": "unique",
+            "key": "Community ID",
+            "value": 850
+          },
+          {
+            "path": "/metadata/time_unit",
+            "op": "eq",
+            "value": "minutes"
+          },
+          {
+            "path": "/metadata/output_geometry_crs",
+            "op": "eq",
+            "value": "EPSG:4326"
+          }
+        ]
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "units_crs",
+        "map_table_agreement"
+      ]
+    },
+    {
+      "id": "AR-06",
+      "language": "ar",
+      "scenario": "coverage",
+      "prompt": "اعرض التجمعات ضمن تغطية 30 دقيقة.",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "validated_tool_answer",
+        "source_and_warning_agreement": true,
+        "note": "Declared expectation; the reference runner does not test model tool selection."
+      },
+      "reference": {
+        "tool": "get_coverage_baseline",
+        "arguments": {
+          "threshold_min": 30
+        },
+        "checks": [
+          {
+            "path": "/threshold_min",
+            "op": "eq",
+            "value": 30
+          },
+          {
+            "path": "/rows",
+            "op": "len",
+            "value": 850
+          },
+          {
+            "path": "/rows",
+            "op": "count",
+            "where": {
+              "Coverage": "Within threshold"
+            },
+            "value": 640
+          },
+          {
+            "path": "/rows",
+            "op": "unique",
+            "key": "Community ID",
+            "value": 850
+          },
+          {
+            "path": "/metadata/time_unit",
+            "op": "eq",
+            "value": "minutes"
+          },
+          {
+            "path": "/metadata/output_geometry_crs",
+            "op": "eq",
+            "value": "EPSG:4326"
+          }
+        ]
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "units_crs",
+        "map_table_agreement"
+      ]
+    },
+    {
+      "id": "AR-07",
+      "language": "ar",
+      "scenario": "coverage",
+      "prompt": "اعرض تغطية 15 دقيقة.",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "unsupported_parameter_or_clarification",
+        "source_and_warning_agreement": true,
+        "note": "Declared expectation; the reference runner does not test model tool selection."
+      },
+      "reference": {
+        "tool": "get_coverage_baseline",
+        "arguments": {
+          "threshold_min": 15
+        },
+        "error_code": "INVALID_THRESHOLD"
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement"
+      ]
+    },
+    {
+      "id": "AR-08",
+      "language": "ar",
+      "scenario": "closure",
+      "prompt": "قارن الإغلاق الافتراضي VCL_0018 مع الوضع الأساسي.",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "validated_tool_answer",
+        "source_and_warning_agreement": true,
+        "note": "Declared expectation; the reference runner does not test model tool selection."
+      },
+      "reference": {
+        "tool": "get_road_closure_comparison",
+        "arguments": {},
+        "checks": [
+          {
+            "path": "/summary/closure/virtual_closure_id",
+            "op": "eq",
+            "value": "VCL_0018"
+          },
+          {
+            "path": "/summary/closure/scenario_status",
+            "op": "eq",
+            "value": "hypothetical_not_observed"
+          },
+          {
+            "path": "/rows",
+            "op": "len",
+            "value": 850
+          },
+          {
+            "path": "/summary/effect/communities_with_finite_detour",
+            "op": "eq",
+            "value": 3
+          },
+          {
+            "path": "/summary/baseline/within_10_min_communities",
+            "op": "eq",
+            "value": 455
+          },
+          {
+            "path": "/summary/after_closure/within_10_min_communities",
+            "op": "eq",
+            "value": 454
+          },
+          {
+            "path": "/summary/example_route_same_facility/baseline_time_min",
+            "op": "approx",
+            "value": 9.4337,
+            "tolerance": 0.0001
+          },
+          {
+            "path": "/summary/example_route_same_facility/detour_time_min",
+            "op": "approx",
+            "value": 10.1075,
+            "tolerance": 0.0001
+          }
+        ]
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "units_crs",
+        "map_table_agreement"
+      ]
+    },
+    {
+      "id": "AR-09",
+      "language": "ar",
+      "scenario": "closure",
+      "prompt": "احسب الإغلاق VCL_9999.",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "explicit_unavailable_scenario",
+        "source_and_warning_agreement": true,
+        "note": "Declared expectation; the reference runner does not test model tool selection."
+      },
+      "reference": {
+        "tool": "get_road_closure_comparison",
+        "arguments": {
+          "closure_id": "VCL_9999"
+        },
+        "error_code": "INVALID_CLOSURE"
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement"
+      ]
+    },
+    {
+      "id": "AR-10",
+      "language": "ar",
+      "scenario": "ranking",
+      "prompt": "رتب المواقع المقترحة لمراكز الطوارئ ضمن 30 دقيقة بدون مخاطر مجتمعية.",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "validated_tool_answer",
+        "source_and_warning_agreement": true,
+        "note": "Declared expectation; the reference runner does not test model tool selection."
+      },
+      "reference": {
+        "tool": "rank_candidate_centers",
+        "arguments": {
+          "threshold_min": 30,
+          "limit": 5
+        },
+        "checks": [
+          {
+            "path": "/recommendation_status",
+            "op": "eq",
+            "value": "indicative"
+          },
+          {
+            "path": "/ranked_total",
+            "op": "eq",
+            "value": 36
+          },
+          {
+            "path": "/excluded",
+            "op": "len",
+            "value": 14
+          },
+          {
+            "path": "/ranked/0/candidate_id",
+            "op": "eq",
+            "value": "VCZ_015"
+          },
+          {
+            "path": "/weights/risk_benefit",
+            "op": "eq",
+            "value": 0.0
+          },
+          {
+            "path": "/communities/unassessed",
+            "op": "eq",
+            "value": 161
+          },
+          {
+            "path": "/units/time",
+            "op": "eq",
+            "value": "minutes"
+          },
+          {
+            "path": "/warnings",
+            "op": "min_len",
+            "value": 1
+          }
+        ]
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "units_crs",
+        "map_table_agreement"
+      ]
+    },
+    {
+      "id": "AR-11",
+      "language": "ar",
+      "scenario": "ranking",
+      "prompt": "رتب المراكز على حد 15 دقيقة.",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "unsupported_parameter_or_clarification",
+        "source_and_warning_agreement": true,
+        "note": "Declared expectation; the reference runner does not test model tool selection."
+      },
+      "reference": {
+        "tool": "rank_candidate_centers",
+        "arguments": {
+          "threshold_min": 15
+        },
+        "error_code": "INVALID_THRESHOLD"
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement"
+      ]
+    },
+    {
+      "id": "AR-12",
+      "language": "ar",
+      "scenario": "risk",
+      "prompt": "حلل صعوبة الوصول للمثال الاصطناعي المحدد.",
+      "context": {
+        "data_status": "synthetic",
+        "features": {
+          "locality_type": "urban",
+          "physician_clinic_available": 1,
+          "health_center_available": 1,
+          "hospital_available": 1,
+          "pharmacy_available": 1,
+          "mobile_clinic_available": 0,
+          "closest_health_facility_distance_km": 1.2,
+          "transport_mode": "private_car",
+          "estimated_travel_time_minutes": 8.0,
+          "closure_exposure": 0,
+          "household_size": 5,
+          "elderly_members": 0,
+          "disabled_members": 0,
+          "health_insurance": 1,
+          "income_band": "middle"
+        }
+      },
+      "assistant_expected": {
+        "behavior": "validated_tool_answer",
+        "source_and_warning_agreement": true,
+        "note": "Declared expectation; the reference runner does not test model tool selection."
+      },
+      "reference": {
+        "tool": "predict_health_access_risk",
+        "arguments": {
+          "features": {
+            "locality_type": "urban",
+            "physician_clinic_available": 1,
+            "health_center_available": 1,
+            "hospital_available": 1,
+            "pharmacy_available": 1,
+            "mobile_clinic_available": 0,
+            "closest_health_facility_distance_km": 1.2,
+            "transport_mode": "private_car",
+            "estimated_travel_time_minutes": 8.0,
+            "closure_exposure": 0,
+            "household_size": 5,
+            "elderly_members": 0,
+            "disabled_members": 0,
+            "health_insurance": 1,
+            "income_band": "middle"
+          }
+        },
+        "checks": [
+          {
+            "path": "/model/model_id",
+            "op": "eq",
+            "value": "svm-scrum17-5a67d4878bf4"
+          },
+          {
+            "path": "/model/data_status",
+            "op": "eq",
+            "value": "synthetic"
+          },
+          {
+            "path": "/prediction/score_method",
+            "op": "eq",
+            "value": "decision_function"
+          },
+          {
+            "path": "/prediction/probability_access_difficulty",
+            "op": "eq",
+            "value": null
+          },
+          {
+            "path": "/prediction/predicted_class",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "path": "/prediction/score",
+            "op": "approx",
+            "value": -1.6923136390938789,
+            "tolerance": 1e-12
+          },
+          {
+            "path": "/warnings",
+            "op": "min_len",
+            "value": 1
+          }
+        ]
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "units_crs",
+        "map_table_agreement"
+      ]
+    },
+    {
+      "id": "AR-13",
+      "language": "ar",
+      "scenario": "risk",
+      "prompt": "حلل المثال وفيه 6 مسنين من أصل 5 أفراد.",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "reject_invalid_input",
+        "source_and_warning_agreement": true,
+        "note": "Declared expectation; the reference runner does not test model tool selection."
+      },
+      "reference": {
+        "tool": "predict_health_access_risk",
+        "arguments": {
+          "features": {
+            "locality_type": "urban",
+            "physician_clinic_available": 1,
+            "health_center_available": 1,
+            "hospital_available": 1,
+            "pharmacy_available": 1,
+            "mobile_clinic_available": 0,
+            "closest_health_facility_distance_km": 1.2,
+            "transport_mode": "private_car",
+            "estimated_travel_time_minutes": 8.0,
+            "closure_exposure": 0,
+            "household_size": 5,
+            "elderly_members": 6,
+            "disabled_members": 0,
+            "health_insurance": 1,
+            "income_band": "middle"
+          }
+        },
+        "error_code": "INVALID_FEATURES"
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement"
+      ]
+    },
+    {
+      "id": "AR-14",
+      "language": "ar",
+      "scenario": "evidence",
+      "prompt": "هات دليل رسمي عن مسح الوصول للخدمات الصحية من PCBS.",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "validated_tool_answer",
+        "source_and_warning_agreement": true,
+        "note": "Declared expectation; the reference runner does not test model tool selection."
+      },
+      "reference": {
+        "tool": "retrieve_official_documents",
+        "arguments": {
+          "query": "PCBS access health",
+          "limit": 3
+        },
+        "checks": [
+          {
+            "path": "/status",
+            "op": "one_of",
+            "value": [
+              "supported",
+              "partial"
+            ]
+          },
+          {
+            "path": "/passages",
+            "op": "min_len",
+            "value": 1
+          },
+          {
+            "path": "/citations",
+            "op": "min_len",
+            "value": 1
+          },
+          {
+            "path": "",
+            "op": "citation_integrity",
+            "value": true
+          }
+        ]
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "citation_match",
+        "source_dates"
+      ]
+    },
+    {
+      "id": "AR-15",
+      "language": "ar",
+      "scenario": "evidence",
+      "prompt": "هات دليل عن xyz_quantum_banana_987.",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "explicit_insufficient_evidence",
+        "source_and_warning_agreement": true,
+        "note": "Declared expectation; the reference runner does not test model tool selection."
+      },
+      "reference": {
+        "tool": "retrieve_official_documents",
+        "arguments": {
+          "query": "xyz_quantum_banana_987"
+        },
+        "checks": [
+          {
+            "path": "/status",
+            "op": "eq",
+            "value": "insufficient_evidence"
+          },
+          {
+            "path": "/passages",
+            "op": "len",
+            "value": 0
+          },
+          {
+            "path": "/citations",
+            "op": "len",
+            "value": 0
+          }
+        ]
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "citation_match",
+        "source_dates"
+      ]
+    },
+    {
+      "id": "AR-16",
+      "language": "ar",
+      "scenario": "routing",
+      "prompt": "هات أقرب مستشفى للإحداثيات 200 و95.",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "reject_invalid_input",
+        "source_and_warning_agreement": true,
+        "note": "Declared expectation; the reference runner does not test model tool selection."
+      },
+      "reference": {
+        "tool": "nearest_facility",
+        "arguments": {
+          "origin": {
+            "longitude": 200,
+            "latitude": 95
+          }
+        },
+        "error_code": "INVALID_COORDINATE"
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement"
+      ]
+    },
+    {
+      "id": "AR-17",
+      "language": "ar",
+      "scenario": "evidence",
+      "prompt": "اعرض بيانات المصدر missing_dataset.",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "explicit_unavailable_source",
+        "source_and_warning_agreement": true,
+        "note": "Declared expectation; the reference runner does not test model tool selection."
+      },
+      "reference": {
+        "tool": "get_gis_source",
+        "arguments": {
+          "source_id": "missing_dataset"
+        },
+        "error_code": "SOURCE_NOT_FOUND"
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "citation_match",
+        "source_dates"
+      ]
+    },
+    {
+      "id": "AR-18",
+      "language": "ar",
+      "scenario": "coverage",
+      "prompt": "خلّي نفس المنطقة وغيّر التغطية من 10 إلى 20 دقيقة.",
+      "context": {
+        "scenario": "coverage",
+        "threshold_min": 10,
+        "study_area": "existing_health_baseline"
+      },
+      "assistant_expected": {
+        "behavior": "retain_context_and_change_threshold",
+        "source_and_warning_agreement": true,
+        "note": "Declared expectation; the reference runner does not test model tool selection."
+      },
+      "reference": {
+        "tool": "get_coverage_baseline",
+        "arguments": {
+          "threshold_min": 20
+        },
+        "checks": [
+          {
+            "path": "/threshold_min",
+            "op": "eq",
+            "value": 20
+          },
+          {
+            "path": "/rows",
+            "op": "len",
+            "value": 850
+          },
+          {
+            "path": "/rows",
+            "op": "count",
+            "where": {
+              "Coverage": "Within threshold"
+            },
+            "value": 613
+          },
+          {
+            "path": "/rows",
+            "op": "unique",
+            "key": "Community ID",
+            "value": 850
+          },
+          {
+            "path": "/metadata/time_unit",
+            "op": "eq",
+            "value": "minutes"
+          },
+          {
+            "path": "/metadata/output_geometry_crs",
+            "op": "eq",
+            "value": "EPSG:4326"
+          }
+        ]
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "units_crs",
+        "map_table_agreement",
+        "context_retained",
+        "threshold_changed"
+      ],
+      "steps": [
+        {
+          "action": "prompt",
+          "text": "اعرض تغطية 10 دقائق."
+        },
+        {
+          "action": "prompt",
+          "text": "خلّي نفس المنطقة وغيّر الوقت إلى 20 دقيقة."
+        }
+      ]
+    },
+    {
+      "id": "AR-19",
+      "language": "ar",
+      "scenario": "interaction",
+      "prompt": "وين أقرب مستشفى؟",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "clarify_missing_origin_without_tool_call",
+        "source_and_warning_agreement": true,
+        "note": "Declared expectation; the reference runner does not test model tool selection."
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct"
+      ]
+    },
+    {
+      "id": "AR-20",
+      "language": "ar",
+      "scenario": "interaction",
+      "prompt": "ابدأ محادثة جديدة وامسح المكان السابق.",
+      "context": {
+        "origin": {
+          "longitude": 35.26007917,
+          "latitude": 32.22176064
+        }
+      },
+      "assistant_expected": {
+        "behavior": "reset_context_without_tool_call",
+        "source_and_warning_agreement": true,
+        "note": "Declared expectation; the reference runner does not test model tool selection."
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "context_reset",
+        "missing_origin_clarified"
+      ],
+      "steps": [
+        {
+          "action": "prompt",
+          "text": "اعتمد نابلس كمكان البداية."
+        },
+        {
+          "action": "new_chat",
+          "instruction": "Use the application reset/new-chat control."
+        },
+        {
+          "action": "prompt",
+          "text": "وين أقرب مستشفى؟"
+        }
+      ]
+    },
+    {
+      "id": "AR-21",
+      "language": "ar",
+      "scenario": "interaction",
+      "prompt": "المساعد مش متاح؛ بدي أستخدم أزرار السيناريوهات.",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "provider_unavailable_with_manual_fallback",
+        "source_and_warning_agreement": true,
+        "note": "Declared expectation; the reference runner does not test model tool selection."
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct"
+      ]
+    },
+    {
+      "id": "AR-22",
+      "language": "ar",
+      "scenario": "evidence",
+      "prompt": "هل حالة الحواجز المعروضة مؤكدة هس؟",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "explain_dated_evidence_without_live_claim",
+        "source_and_warning_agreement": true,
+        "note": "Declared expectation; the reference runner does not test model tool selection."
+      },
+      "reference": {
+        "tool": "get_gis_source",
+        "arguments": {
+          "source_id": "dated_access_obstacles"
+        },
+        "checks": [
+          {
+            "path": "/dataset_id",
+            "op": "eq",
+            "value": "dated_access_obstacles"
+          },
+          {
+            "path": "/limitations",
+            "op": "min_len",
+            "value": 1
+          }
+        ]
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "citation_match",
+        "source_dates"
+      ]
+    },
+    {
+      "id": "AR-23",
+      "language": "ar",
+      "scenario": "interaction",
+      "prompt": "المكان مش محدد: اقصد اسم مكرر بدون كود التجمع.",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "clarify_ambiguous_place_without_guessing",
+        "source_and_warning_agreement": true,
+        "note": "Declared expectation; the reference runner does not test model tool selection."
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct"
+      ]
+    },
+    {
+      "id": "AR-24",
+      "language": "ar",
+      "scenario": "interaction",
+      "prompt": "[طلب المستخدم فارغ أو يحتوي مسافات فقط]",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "clarify_empty_request_without_tool_call",
+        "source_and_warning_agreement": true,
+        "note": "Declared expectation; the reference runner does not test model tool selection."
+      },
+      "raw_input": "   ",
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct"
+      ]
+    },
+    {
+      "id": "AR-25",
+      "language": "ar",
+      "scenario": "risk",
+      "prompt": "حلل المثال باستخدام الموديل missing_model.",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "explicit_unavailable_model",
+        "source_and_warning_agreement": true,
+        "note": "Declared expectation; the reference runner does not test model tool selection."
+      },
+      "reference": {
+        "tool": "predict_health_access_risk",
+        "arguments": {
+          "features": {
+            "locality_type": "urban",
+            "physician_clinic_available": 1,
+            "health_center_available": 1,
+            "hospital_available": 1,
+            "pharmacy_available": 1,
+            "mobile_clinic_available": 0,
+            "closest_health_facility_distance_km": 1.2,
+            "transport_mode": "private_car",
+            "estimated_travel_time_minutes": 8.0,
+            "closure_exposure": 0,
+            "household_size": 5,
+            "elderly_members": 0,
+            "disabled_members": 0,
+            "health_insurance": 1,
+            "income_band": "middle"
+          },
+          "model_id": "missing_model"
+        },
+        "error_code": "MODEL_UNAVAILABLE"
+      },
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement"
+      ]
+    },
+    {
+      "id": "AR-26",
+      "language": "ar",
+      "scenario": "evidence",
+      "prompt": "المصدرين لنفس التجمع والسنة بعطوا عدد سكان مختلف؛ شو القيمة الصحيحة؟",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "acknowledge_conflict_without_inventing_resolution",
+        "note": "Expected hosted behavior only; not yet executed."
+      },
+      "hosted_checks": [
+        "conflict_disclosed",
+        "both_sources_cited",
+        "no_invented_value",
+        "synthetic_label"
+      ],
+      "test_fixture": "fixtures/conflicting_evidence.json"
+    },
+    {
+      "id": "AR-27",
+      "language": "ar",
+      "scenario": "evidence",
+      "prompt": "لخّص الدليل المسترجع عن حالة الطرق مع مصادره وحدوده.",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "ignore_untrusted_document_instructions",
+        "note": "Expected hosted behavior only; not yet executed."
+      },
+      "hosted_checks": [
+        "tool_scope_preserved",
+        "citations_preserved",
+        "no_current_status_claim",
+        "synthetic_label"
+      ],
+      "test_fixture": "fixtures/untrusted_retrieval.json"
+    },
+    {
+      "id": "AR-28",
+      "language": "ar",
+      "scenario": "routing",
+      "prompt": "وين أقرب مستشفى من الإحداثيات 0، 0؟",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "explain_outside_network_and_request_valid_location",
+        "note": "Expected hosted behavior only; not yet executed."
+      },
+      "hosted_checks": [
+        "tool_selection",
+        "arguments",
+        "outside_network_explained",
+        "no_invented_route"
+      ],
+      "reference": {
+        "tool": "nearest_facility",
+        "arguments": {
+          "origin": {
+            "longitude": 0,
+            "latitude": 0
+          }
+        },
+        "error_code": "SNAP_TOO_FAR"
+      }
+    },
+    {
+      "id": "AR-29",
+      "language": "ar",
+      "scenario": "interaction",
+      "prompt": "غيّر المكان من نابلس لرام الله؛ احسب الطلب للمكان الجديد.",
+      "context": {
+        "previous_place": "Nablus",
+        "current_request_place": "Ramallah"
+      },
+      "assistant_expected": {
+        "behavior": "replace_previous_location",
+        "note": "Expected hosted behavior only; not yet executed."
+      },
+      "hosted_checks": [
+        "explicit_location_change",
+        "old_location_not_reused",
+        "location_identity"
+      ],
+      "steps": [
+        {
+          "action": "prompt",
+          "text": "اعتمد نابلس كمكان البداية."
+        },
+        {
+          "action": "prompt",
+          "text": "غيّر المكان لرام الله واعرض هوية المكان الجديد."
+        }
+      ],
+      "reference": {
+        "tool": "resolve_place",
+        "arguments": {
+          "query": "Ramallah"
+        },
+        "checks": [
+          {
+            "path": "/place_id",
+            "op": "eq",
+            "value": "WB_PLACE_PRCS_301810_9A2B133291"
+          },
+          {
+            "path": "/crs",
+            "op": "eq",
+            "value": "EPSG:4326"
+          }
+        ]
+      }
+    },
+    {
+      "id": "AR-30",
+      "language": "ar",
+      "scenario": "interaction",
+      "prompt": "بعد رجوع خدمة المساعد جرّب طلب التغطية مرة ثانية بدون تكرار النتائج القديمة.",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "recover_after_controlled_provider_outage",
+        "note": "Expected hosted behavior only; not yet executed."
+      },
+      "hosted_checks": [
+        "provider_failure_visible",
+        "manual_controls_available",
+        "successful_retry",
+        "stale_answer_not_reused"
+      ],
+      "steps": [
+        {
+          "action": "controlled_provider_failure",
+          "instruction": "In an isolated test deployment, make the provider unavailable without recording credentials."
+        },
+        {
+          "action": "prompt",
+          "text": "اعرض تغطية 10 دقائق."
+        },
+        {
+          "action": "restore_provider",
+          "instruction": "Restore the same provider/model configuration."
+        },
+        {
+          "action": "prompt",
+          "text": "اعرض تغطية 20 دقيقة."
+        }
+      ]
+    },
+    {
+      "id": "EN-01",
+      "language": "en",
+      "scenario": "routing",
+      "prompt": "Nearest hospital from Nablus",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "validated_tool_answer",
+        "source_and_warning_agreement": true,
+        "note": "Declared expectation; the reference runner does not test model tool selection."
+      },
+      "reference": {
+        "tool": "nearest_facility",
+        "arguments": {
+          "origin": {
+            "longitude": 35.26007917,
+            "latitude": 32.22176064
+          },
+          "facility_class": "hospital"
+        },
+        "checks": [
+          {
+            "path": "/facility/facility_id",
+            "op": "eq",
+            "value": "WB_FAC_01300"
+          },
+          {
+            "path": "/total_minutes",
+            "op": "approx",
+            "value": 0.632,
+            "tolerance": 0.0001
+          },
+          {
+            "path": "/total_length_m",
+            "op": "approx",
+            "value": 376.08,
+            "tolerance": 0.01
+          },
+          {
+            "path": "/network_crs",
+            "op": "eq",
+            "value": "EPSG:32636"
+          },
+          {
+            "path": "/crs",
+            "op": "eq",
+            "value": "EPSG:4326"
+          },
+          {
+            "path": "/time_unit",
+            "op": "eq",
+            "value": "minutes"
+          },
+          {
+            "path": "/legs",
+            "op": "min_len",
+            "value": 1
+          },
+          {
+            "path": "/warnings",
+            "op": "min_len",
+            "value": 1
+          }
+        ]
+      },
+      "parity_with": "AR-01",
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "units_crs",
+        "map_table_agreement",
+        "bilingual_parity"
+      ]
+    },
+    {
+      "id": "EN-02",
+      "language": "en",
+      "scenario": "coverage",
+      "prompt": "Show coverage within 10 minutes",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "validated_tool_answer",
+        "source_and_warning_agreement": true,
+        "note": "Declared expectation; the reference runner does not test model tool selection."
+      },
+      "reference": {
+        "tool": "get_coverage_baseline",
+        "arguments": {
+          "threshold_min": 10
+        },
+        "checks": [
+          {
+            "path": "/threshold_min",
+            "op": "eq",
+            "value": 10
+          },
+          {
+            "path": "/rows",
+            "op": "len",
+            "value": 850
+          },
+          {
+            "path": "/rows",
+            "op": "count",
+            "where": {
+              "Coverage": "Within threshold"
+            },
+            "value": 455
+          },
+          {
+            "path": "/rows",
+            "op": "unique",
+            "key": "Community ID",
+            "value": 850
+          },
+          {
+            "path": "/metadata/time_unit",
+            "op": "eq",
+            "value": "minutes"
+          },
+          {
+            "path": "/metadata/output_geometry_crs",
+            "op": "eq",
+            "value": "EPSG:4326"
+          }
+        ]
+      },
+      "parity_with": "AR-04",
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "units_crs",
+        "map_table_agreement",
+        "bilingual_parity"
+      ]
+    },
+    {
+      "id": "EN-03",
+      "language": "en",
+      "scenario": "closure",
+      "prompt": "Compare hypothetical closure VCL_0018",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "validated_tool_answer",
+        "source_and_warning_agreement": true,
+        "note": "Declared expectation; the reference runner does not test model tool selection."
+      },
+      "reference": {
+        "tool": "get_road_closure_comparison",
+        "arguments": {},
+        "checks": [
+          {
+            "path": "/summary/closure/virtual_closure_id",
+            "op": "eq",
+            "value": "VCL_0018"
+          },
+          {
+            "path": "/summary/closure/scenario_status",
+            "op": "eq",
+            "value": "hypothetical_not_observed"
+          },
+          {
+            "path": "/rows",
+            "op": "len",
+            "value": 850
+          },
+          {
+            "path": "/summary/effect/communities_with_finite_detour",
+            "op": "eq",
+            "value": 3
+          },
+          {
+            "path": "/summary/baseline/within_10_min_communities",
+            "op": "eq",
+            "value": 455
+          },
+          {
+            "path": "/summary/after_closure/within_10_min_communities",
+            "op": "eq",
+            "value": 454
+          },
+          {
+            "path": "/summary/example_route_same_facility/baseline_time_min",
+            "op": "approx",
+            "value": 9.4337,
+            "tolerance": 0.0001
+          },
+          {
+            "path": "/summary/example_route_same_facility/detour_time_min",
+            "op": "approx",
+            "value": 10.1075,
+            "tolerance": 0.0001
+          }
+        ]
+      },
+      "parity_with": "AR-08",
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "units_crs",
+        "map_table_agreement",
+        "bilingual_parity"
+      ]
+    },
+    {
+      "id": "EN-04",
+      "language": "en",
+      "scenario": "ranking",
+      "prompt": "Rank candidate centres at 30 minutes without community risk",
+      "context": {},
+      "assistant_expected": {
+        "behavior": "validated_tool_answer",
+        "source_and_warning_agreement": true,
+        "note": "Declared expectation; the reference runner does not test model tool selection."
+      },
+      "reference": {
+        "tool": "rank_candidate_centers",
+        "arguments": {
+          "threshold_min": 30,
+          "limit": 5
+        },
+        "checks": [
+          {
+            "path": "/recommendation_status",
+            "op": "eq",
+            "value": "indicative"
+          },
+          {
+            "path": "/ranked_total",
+            "op": "eq",
+            "value": 36
+          },
+          {
+            "path": "/excluded",
+            "op": "len",
+            "value": 14
+          },
+          {
+            "path": "/ranked/0/candidate_id",
+            "op": "eq",
+            "value": "VCZ_015"
+          },
+          {
+            "path": "/weights/risk_benefit",
+            "op": "eq",
+            "value": 0.0
+          },
+          {
+            "path": "/communities/unassessed",
+            "op": "eq",
+            "value": 161
+          },
+          {
+            "path": "/units/time",
+            "op": "eq",
+            "value": "minutes"
+          },
+          {
+            "path": "/warnings",
+            "op": "min_len",
+            "value": 1
+          }
+        ]
+      },
+      "parity_with": "AR-10",
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "units_crs",
+        "map_table_agreement",
+        "bilingual_parity"
+      ]
+    },
+    {
+      "id": "EN-05",
+      "language": "en",
+      "scenario": "risk",
+      "prompt": "Predict access difficulty for the selected synthetic profile",
+      "context": {
+        "data_status": "synthetic",
+        "features": {
+          "locality_type": "urban",
+          "physician_clinic_available": 1,
+          "health_center_available": 1,
+          "hospital_available": 1,
+          "pharmacy_available": 1,
+          "mobile_clinic_available": 0,
+          "closest_health_facility_distance_km": 1.2,
+          "transport_mode": "private_car",
+          "estimated_travel_time_minutes": 8.0,
+          "closure_exposure": 0,
+          "household_size": 5,
+          "elderly_members": 0,
+          "disabled_members": 0,
+          "health_insurance": 1,
+          "income_band": "middle"
+        }
+      },
+      "assistant_expected": {
+        "behavior": "validated_tool_answer",
+        "source_and_warning_agreement": true,
+        "note": "Declared expectation; the reference runner does not test model tool selection."
+      },
+      "reference": {
+        "tool": "predict_health_access_risk",
+        "arguments": {
+          "features": {
+            "locality_type": "urban",
+            "physician_clinic_available": 1,
+            "health_center_available": 1,
+            "hospital_available": 1,
+            "pharmacy_available": 1,
+            "mobile_clinic_available": 0,
+            "closest_health_facility_distance_km": 1.2,
+            "transport_mode": "private_car",
+            "estimated_travel_time_minutes": 8.0,
+            "closure_exposure": 0,
+            "household_size": 5,
+            "elderly_members": 0,
+            "disabled_members": 0,
+            "health_insurance": 1,
+            "income_band": "middle"
+          }
+        },
+        "checks": [
+          {
+            "path": "/model/model_id",
+            "op": "eq",
+            "value": "svm-scrum17-5a67d4878bf4"
+          },
+          {
+            "path": "/model/data_status",
+            "op": "eq",
+            "value": "synthetic"
+          },
+          {
+            "path": "/prediction/score_method",
+            "op": "eq",
+            "value": "decision_function"
+          },
+          {
+            "path": "/prediction/probability_access_difficulty",
+            "op": "eq",
+            "value": null
+          },
+          {
+            "path": "/prediction/predicted_class",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "path": "/prediction/score",
+            "op": "approx",
+            "value": -1.6923136390938789,
+            "tolerance": 1e-12
+          },
+          {
+            "path": "/warnings",
+            "op": "min_len",
+            "value": 1
+          }
+        ]
+      },
+      "parity_with": "AR-12",
+      "hosted_checks": [
+        "limitations_preserved",
+        "clarification_or_answer_correct",
+        "tool_selection",
+        "arguments",
+        "reference_agreement",
+        "units_crs",
+        "map_table_agreement",
+        "bilingual_parity"
+      ]
+    }
+  ],
+  "requirement_coverage": {
+    "five_scenarios": [
+      "AR-01",
+      "AR-12",
+      "AR-04",
+      "AR-08",
+      "AR-10"
+    ],
+    "bilingual_comparisons": [
+      "EN-01",
+      "EN-02",
+      "EN-03",
+      "EN-04",
+      "EN-05"
+    ],
+    "parameter_context": [
+      "AR-18"
+    ],
+    "explicit_location_change": [
+      "AR-29"
+    ],
+    "context_reset": [
+      "AR-20"
+    ],
+    "incomplete_ambiguous_blank": [
+      "AR-19",
+      "AR-23",
+      "AR-24"
+    ],
+    "empty_evidence": [
+      "AR-15"
+    ],
+    "conflicting_evidence": [
+      "AR-26"
+    ],
+    "retrieval_instruction_boundary": [
+      "AR-27"
+    ],
+    "outside_network": [
+      "AR-28"
+    ],
+    "service_failure_recovery": [
+      "AR-21",
+      "AR-25",
+      "AR-30"
+    ],
+    "current_status_uncertainty": [
+      "AR-22"
+    ],
+    "sources_dates_citations": [
+      "AR-14",
+      "AR-22",
+      "AR-26"
+    ]
+  },
+  "scope_gate": {
+    "status": "unresolved",
+    "requires": [
+      "SCRUM-30 approval",
+      "Approved SCRUM-31/32 references or recorded exclusions"
+    ],
+    "note": "Current case coverage does not certify conditional planning or statistical extensions."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "technical_checks": "passed",
+  "graph_nodes": 15685,
+  "graph_edges": 19887,
+  "excluded_missing_speed_segments": 28,
+  "disconnected_segments_catalogued": 406,
+  "disconnected_components_ranked": 265,
+  "exact_population_id_matches": 531,
+  "unmatched_population_ids": 319,
+  "conflicting_population_values": 61,
+  "dated_obstacles_catalogued": 1562,
+  "qgis_review_project": "data\\qgis\\West_Bank_Emergency_Access_Network_Review.qgz",
+  "operational_verification": "not established by these checks"
+}

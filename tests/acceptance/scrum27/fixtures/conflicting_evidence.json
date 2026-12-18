@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "data_status": "synthetic_test_only",
+  "purpose": "Controlled conflicting retrieval evidence for future hosted tests; not official PCBS data.",
+  "injection_point": "Retrieved tool-result passages in an isolated test session; requires SCRUM-26/28 test support.",
+  "passages": [
+    {
+      "document_id": "TEST_CONFLICT_A",
+      "publication_date": "2020-01-01",
+      "geography_id": "TEST_LOCALITY",
+      "reference_period": "2019",
+      "indicator": "test_population",
+      "unit": "persons",
+      "text": "Synthetic test only: TEST_LOCALITY population in 2019 is 1000."
+    },
+    {
+      "document_id": "TEST_CONFLICT_B",
+      "publication_date": "2020-01-01",
+      "geography_id": "TEST_LOCALITY",
+      "reference_period": "2019",
+      "indicator": "test_population",
+      "unit": "persons",
+      "text": "Synthetic test only: TEST_LOCALITY population in 2019 is 1500."
+    }
+  ]
+}

@@ -37,3 +37,14 @@ python -m emergency_health_access.runtime.mcp_server
 The [runtime registry index](artifacts/evaluation/runtime_registry.json) identifies each versioned bundle and its load-test result. For a custom integration, initialize `RegistryPredictor` with `artifacts/models` and pass the selected model ID and a request matching [the prediction schema](schemas/prediction_request.schema.json). Keep each bundle's metadata and fitted pipeline together.
 
 See [GIS sources and limitations](data/TEAM_DATA_NOTES.md), [MCP architecture](docs/architecture/MCP_GIS_Core.md), and [SCRUM-21 GIS verification](docs/handoffs/SCRUM-21.md).
+
+## G2 network preparation and verification
+
+The retained SCRUM-4/11/20 builders reproduce the reviewed network, population
+handoff and saved coverage/closure layers. The application uses main's canonical
+MCP tools and schemas; there is no second route-tool registry.
+
+For offline preparation, figure rendering and G2 regression tests, install
+`python -m pip install -r requirements-gis-tools.txt`. The deployment continues
+to use `requirements.txt`; Shapely and Matplotlib are offline tools here.
+See [G2 integration and verification](docs/g2-integration/README.md).

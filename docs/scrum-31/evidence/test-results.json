@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "task": "SCRUM-31 preparation only",
+  "recorded_at_utc": "2026-12-17T06:12:15.609317+00:00",
+  "branch": "SCRUM-31-g2-follow-up-to-scrum-4-and-scrum-11-deliver-ap",
+  "baseline_commit": "57fed5aa7a4581ad0d8aa68c214c69f866299d16",
+  "python_version": "3.14.6",
+  "unit_and_regression_suites": [
+    {
+      "suite": "scrum31_readiness",
+      "command": "python -B -m unittest discover -s tests/acceptance/scrum31 -p test_readiness.py -q",
+      "tests": 15,
+      "duration_seconds": 7.284,
+      "passed": true,
+      "console_sha256": "ba0e1207408763c07525a77019b717afdab871d79820482c1a6cad1f843eeb4e",
+      "completed_at_utc": "2026-12-17T06:11:38.640158+00:00",
+      "warnings": []
+    },
+    {
+      "suite": "existing_g2_regression",
+      "command": "python -B -m unittest tests.gis.test_scrum4_routing tests.gis.test_scrum20_coverage_closure -q",
+      "tests": 41,
+      "duration_seconds": 47.739,
+      "passed": true,
+      "console_sha256": "c5ab593baaea7e186254c6c067208d7ec62acc4737da90338a3bd264f630b01f",
+      "completed_at_utc": "2026-12-17T06:01:11.597942+00:00",
+      "warnings": [
+        "DeprecationWarning",
+        "ResourceWarning"
+      ]
+    }
+  ],
+  "total_passing_tests": 56,
+  "qgis": {
+    "comparisons": 66,
+    "passed_comparisons": 64,
+    "failed_comparisons": 2,
+    "exit_code": 1,
+    "failure_kind": "facility catalogue dimensional CRS mismatch; findings preserved"
+  },
+  "scope_gate": {
+    "exit_code": 2,
+    "ready_for_done": false,
+    "status": "pending_recorded_scope_and_approved_sources"
+  },
+  "integrity": {
+    "all_audited_inputs_unchanged": true,
+    "qgis_reference_matches_final_python_report": true,
+    "code_hashes_match": true,
+    "preexisting_modified_files_preserved": [
+      "data/qgis/West_Bank_Emergency_Access_Review.qgz",
+      "docs/scrum-11/figures/01_estimated_coverage.png"
+    ]
+  },
+  "report_sha256": {
+    "readiness.json": "6374626959d8fb18564481aa906b88456c68b75bb0bbb2ff2fe0e3063a420251",
+    "qgis-reference.json": "732204ca01c4c1a9aac5e2157c0125740d0b36cfc21da609f9712967722cb743"
+  },
+  "pushed": false
+}
